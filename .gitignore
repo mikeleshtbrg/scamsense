@@ -28,6 +28,7 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
+.venv-gen/
 venv/
 .pytest_cache/
 .ipynb_checkpoints/
