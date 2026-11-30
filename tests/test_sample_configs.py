@@ -119,6 +119,13 @@ def test_no_event_only_shortcuts(configs):
         assert any(e["type"] == "trade_offer" for c in configs if c["label"] == lab for e in c["events"])
 
 
+def test_refusing_victim_sends_nothing(configs):
+    refusing = [c for c in configs if c["victim_reaction"] == "refuses_or_blocks"]
+    assert refusing
+    assert not any(e["type"] == "trade_offer" and e["attrs"]["sender"] == "warn"
+                   for c in refusing for e in c["events"])
+
+
 def test_exact_counts_sums():
     assert sum(exact_counts(7, {"a": 0.4, "b": 0.3, "c": 0.3}).values()) == 7
 

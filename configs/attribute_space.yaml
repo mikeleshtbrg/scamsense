@@ -64,5 +64,6 @@ events:
   legit_offer: 0.85          # some honest chats end before an offer (talks fall through)
   legit_offer_changed: 0.0    # off: with no scam class using trade_offer_changed, it would only mark legit
   post_hook_offer:          # the victim sends the item after the hook, so trade_offer is not a legit giveaway
+                              # (never when victim_reaction=refuses_or_blocks)
     fake_middleman: 0.60
     fake_payment: 0.60

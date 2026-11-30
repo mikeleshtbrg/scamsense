@@ -28,11 +28,11 @@
   "events_by_label": {
     "fake_middleman": {
       "friend_request": 900,
-      "trade_offer": 464
+      "trade_offer": 340
     },
     "fake_payment": {
       "friend_request": 448,
-      "trade_offer": 470
+      "trade_offer": 349
     },
     "impersonation": {
       "friend_request": 1027

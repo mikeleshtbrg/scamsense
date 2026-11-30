@@ -147,8 +147,10 @@ def build_events(rng: random.Random, cfg: dict, ev_cfg: dict) -> list[dict]:
     post = ev_cfg["post_hook_offer"]
     if label in post and hook < length and rng.random() < post[label]:
         # the victim sends the item after the hook (to the "middleman" / before payment clears)
-        events.append(_at(rng.randint(hook + 1, length),
-                          {"type": "trade_offer", "attrs": {"sender": "warn", "value": value}}))
+        offer_at = rng.randint(hook + 1, length)  # drawn for everyone: same random stream
+        if cfg["victim_reaction"] != "refuses_or_blocks":  # a victim who refuses sends nothing
+            events.append(_at(offer_at,
+                              {"type": "trade_offer", "attrs": {"sender": "warn", "value": value}}))
 
     for ev in events:
         validate_event(ev["type"], ev["attrs"])
