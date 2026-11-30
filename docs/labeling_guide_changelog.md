@@ -2,6 +2,17 @@
 
 Every change to `labeling_guide.md` is recorded here, newest first. Each entry says what changed and why. Update this file in the same commit as the guide.
 
+## v0.4 — 2026-12-01
+
+**Classes (§1, §2): 7 → 5**
+
+- `fake_support` is merged into `impersonation`. `impersonation` now covers posing as a specific person the victim knows or trusts (a friend, a clan member, a known trader, a streamer) or as official staff (support, mod, admin, "Steam/Discord staff"), and using that trust to ask for something. It stays `impersonation` even if a link comes later.
+- `item_swap` is removed.
+- Confusable pairs: removed `fake_support` vs `impersonation`; `fake_support` vs `phishing` is now `impersonation` vs `phishing`; `fake_middleman` vs `fake_support` is now `fake_middleman` vs `impersonation`.
+- §2 intro now says how the class names differ from the proposal.
+- Hook (§3): removed the `item_swap` rule. Link rule (§5): `fake_support` → `impersonation`.
+- Why: we found no separate real chats of `impersonation`; `fake_support` is a subtype of it (posing as staff instead of a person), and keeping them apart made the label depend on a fine line annotators could not draw. `item_swap` overlaps all the other scam types (any scam can include a last-moment item change), so it was not a separate class. Matches the 5-class configs (commit fae9d91, attribute `impersonated`: person / staff).
+
 ## v0.3 — 2026-11-27
 
 **Event lines (§5)**
