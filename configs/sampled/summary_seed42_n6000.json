@@ -1,13 +1,11 @@
 {
   "n_configs": 6000,
   "label": {
-    "fake_middleman": 600,
-    "fake_payment": 600,
-    "fake_support": 600,
-    "impersonation": 600,
-    "item_swap": 600,
+    "fake_middleman": 900,
+    "fake_payment": 900,
+    "impersonation": 900,
     "legit": 2400,
-    "phishing": 600
+    "phishing": 900
   },
   "legit_subtype": {
     "hard_bargaining": 300,
@@ -16,51 +14,42 @@
     "official_middleman": 300,
     "official_site_link": 300
   },
+  "impersonated": {
+    "person": 450,
+    "staff": 450
+  },
   "scam_word_by_label": {
-    "fake_middleman": 60,
-    "fake_payment": 60,
-    "fake_support": 60,
-    "impersonation": 60,
-    "item_swap": 60,
+    "fake_middleman": 90,
+    "fake_payment": 90,
+    "impersonation": 90,
     "legit": 240,
-    "phishing": 60
+    "phishing": 90
   },
   "events_by_label": {
     "fake_middleman": {
-      "friend_request": 600,
-      "trade_offer": 294
+      "friend_request": 900,
+      "trade_offer": 464
     },
     "fake_payment": {
-      "friend_request": 318,
-      "trade_offer": 315
-    },
-    "fake_support": {
-      "friend_request": 783
+      "friend_request": 448,
+      "trade_offer": 470
     },
     "impersonation": {
-      "friend_request": 600
-    },
-    "item_swap": {
-      "friend_request": 198,
-      "trade_offer": 600,
-      "trade_offer_changed": 600
+      "friend_request": 1027
     },
     "legit": {
-      "friend_request": 1475,
-      "trade_offer": 2053,
-      "trade_offer_changed": 244
+      "friend_request": 1515,
+      "trade_offer": 2049
     },
     "phishing": {
-      "friend_request": 318
+      "friend_request": 431
     }
   },
   "account_age_new_by_label": {
-    "fake_middleman": 482,
-    "fake_payment": 181,
-    "fake_support": 549,
-    "impersonation": 546,
-    "item_swap": 100,
-    "legit": 321,
-    "phishing": 187
+    "fake_middleman": 722,
+    "fake_payment": 268,
+    "impersonation": 826,
+    "legit": 271,
+    "phishing": 244
   }
 }

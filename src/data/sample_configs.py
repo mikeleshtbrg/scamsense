@@ -3,8 +3,9 @@
 A config holds the label, the 8 attributes and the trade events. The events are
 built here in code, so the LLM only writes the messages around them.
 
-Quotas are exact, not just expected: the label mix, the legit subtypes and the
-scam-word share are allocated by count and then shuffled. The other attributes
+Quotas are exact, not just expected: the label mix, the legit subtypes, the
+impersonation targets and the scam-word share are allocated by count and then
+shuffled. The other attributes
 are spread evenly inside each class (cycled, then shuffled).
 
 Usage (from the repo root):
@@ -82,8 +83,16 @@ def hook_ranges(length: int, min_msg: int) -> dict[str, list[int]]:
 
 # ---------- trade events ----------
 
+def _rate(table: dict, cfg: dict) -> float | None:
+    """Rate for this config's label; for impersonation it may be split by target."""
+    r = table.get(cfg["label"])
+    if isinstance(r, dict):
+        r = r.get(cfg["impersonated"])
+    return r
+
+
 def _fr(rng, cfg, sender, ev_cfg) -> dict:
-    p_new = ev_cfg["account_age_new"][cfg["label"]]
+    p_new = _rate(ev_cfg["account_age_new"], cfg)
     age = "new" if rng.random() < p_new else "old"
     return {"type": "friend_request", "attrs": {"sender": sender, "account_age": age}}
 
@@ -99,7 +108,8 @@ def build_events(rng: random.Random, cfg: dict, ev_cfg: dict) -> list[dict]:
     opening = ev_cfg["opening_friend_request"]
     events: list[dict] = []
 
-    if label in opening and rng.random() < opening[label]:
+    p_open = _rate(opening, cfg)
+    if p_open is not None and rng.random() < p_open:
         events.append(_at(0, _fr(rng, cfg, "partner", ev_cfg)))
 
     if label == "legit":
@@ -124,21 +134,12 @@ def build_events(rng: random.Random, cfg: dict, ev_cfg: dict) -> list[dict]:
         # the hook names the "middleman", whose friend request follows it
         events.append(_at(hook, _fr(rng, cfg, "other", ev_cfg)))
 
-    elif label == "item_swap":
-        # offer first, then it changes, then the hook pushes to confirm
-        new_value = VALUE_ORDER[max(0, VALUE_ORDER.index(value) - 1)]
-        events.append(_at(rng.randint(1, hook - 2),
-                          {"type": "trade_offer", "attrs": {"sender": "partner", "value": value}}))
-        events.append(_at(hook - 1,
-                          {"type": "trade_offer_changed",
-                           "attrs": {"old_value": value, "new_value": new_value}}))
-
-    elif label == "impersonation":
+    elif label == "impersonation" and cfg["impersonated"] == "person":
         # the copied profile adds the victim before the chat starts
         events.append(_at(0, _fr(rng, cfg, "partner", ev_cfg)))
 
-    elif label == "fake_support":
-        # the hook says "add the rep"; the rep's request follows it
+    elif label == "impersonation":
+        # staff: the hook says "add the rep"; the rep's request follows it
         events.append(_at(hook, _fr(rng, cfg, "other", ev_cfg)))
 
     # fake_payment and phishing: only the optional opening friend request
@@ -165,6 +166,11 @@ def sample_configs(seed: int, n: int, label_mix: dict[str, float], space: dict) 
 
     for label, count in label_counts.items():
         is_legit = label == "legit"
+        targets = [None] * count
+        if label == "impersonation":
+            t_counts = exact_counts(count, space["impersonated"])
+            targets = [s for s, c in t_counts.items() for _ in range(c)]
+            rng.shuffle(targets)
         if is_legit:
             sub_counts = exact_counts(count, space["legit_subtype"])
             subtypes = [s for s, c in sub_counts.items() for _ in range(c)]
@@ -193,6 +199,7 @@ def sample_configs(seed: int, n: int, label_mix: dict[str, float], space: dict) 
             configs.append({
                 "label": label,
                 "legit_subtype": subtypes[i],
+                "impersonated": targets[i],
                 "game": games[i],
                 "tactic": tactics[i],
                 "victim_reaction": reactions[i],
@@ -220,6 +227,8 @@ def summarize(configs: list[dict]) -> dict:
         "label": dict(sorted(by_label.items())),
         "legit_subtype": dict(sorted(Counter(c["legit_subtype"] for c in configs
                                              if c["label"] == "legit").items())),
+        "impersonated": dict(sorted(Counter(c["impersonated"] for c in configs
+                                            if c["label"] == "impersonation").items())),
         "scam_word_by_label": {lab: sum(c["scam_word"] for c in configs if c["label"] == lab)
                                for lab in sorted(by_label)},
         "events_by_label": {lab: dict(sorted(Counter(e["type"] for c in configs

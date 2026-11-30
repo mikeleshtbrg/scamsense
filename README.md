@@ -4,7 +4,7 @@ LLM4NLP course project · Vered Shaulov, Mikele Shteinberg
 
 ## 1. Overview
 
-Players trade skins and items on Steam, Roblox and Discord, and scams look like normal trades that build up over several messages. ScamSense reads the first messages and trade events of a chat and predicts **legit** or one of **6 scam types** (fake middleman, fake payment, item swap, phishing link, impersonation, fake support) before the player acts. The main model is DeBERTa-v3-base, fine-tuned on synthetic chats and tested on real public chats (English).
+Players trade skins and items on Steam, Roblox and Discord, and scams look like normal trades that build up over several messages. ScamSense reads the first messages and trade events of a chat and predicts **legit** or one of **4 scam types** (fake middleman, fake payment, phishing link, impersonation of a known person or of official staff) before the player acts. The main model is DeBERTa-v3-base, fine-tuned on synthetic chats and tested on real public chats (English).
 
 ## 2. Repository Structure
 

@@ -26,7 +26,7 @@ Trade events are things that happen in the platform's trade system, not in the c
 | `trade_offer_changed` | `old_value` | `low`, `mid`, `high` | Value category before the change. |
 | | `new_value` | `low`, `mid`, `high` | Value category after the change. |
 
-`trade_offer_changed` is needed to recognize `item_swap`: the swap often shows up only in the trade window. By the labeling guide, if the swap appears only as an event, the hook is the first message after it that pushes to confirm. A change with `new_value` equal to `old_value` means a different item of the same value category.
+`trade_offer_changed` records a change to an offer that is already open. A change with `new_value` equal to `old_value` means a different item of the same value category. The synthetic sampler does not generate this event (`legit_offer_changed: 0.0` in `attribute_space.yaml`), because no scam class uses it and it would only mark legit chats. It stays defined for real chats that show an offer change.
 
 ## 3. Example
 

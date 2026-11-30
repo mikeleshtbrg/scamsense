@@ -6,12 +6,10 @@ n_configs: 6000
 pilot_size: 50
 label_mix:
   legit: 0.40
-  fake_middleman: 0.10
-  fake_payment: 0.10
-  item_swap: 0.10
-  phishing: 0.10
-  impersonation: 0.10
-  fake_support: 0.10
+  fake_middleman: 0.15
+  fake_payment: 0.15
+  phishing: 0.15
+  impersonation: 0.15
 paths:
   attribute_space: configs/attribute_space.yaml
   configs_sampled: configs/sampled/
