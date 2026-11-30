@@ -1,0 +1,30 @@
+{
+  "config_id": "s42_00012_pre5",
+  "config_note": "sampled before commit fae9d91 (7 classes); config_ids were reassigned by the 5-class resample, so the exact config is stored here",
+  "config": {
+    "label": "phishing",
+    "legit_subtype": null,
+    "game": "roblox",
+    "tactic": "friendly",
+    "victim_reaction": "refuses_or_blocks",
+    "item_value": "mid",
+    "style": "very_short",
+    "length": 7,
+    "hook_position": "middle",
+    "hook_msg": 6,
+    "scam_word": false,
+    "seed": 42,
+    "events": []
+  },
+  "prompt_version": "v2",
+  "model": "Claude",
+  "messages": [
+    "<USER_1>: heyyy",
+    "<USER_1>: saw ur neon kangaroo in trade chat its so cute 😭",
+    "<USER_WARN>: ty lol",
+    "<USER_1>: how long u been playing? ur inv looks so clean",
+    "<USER_WARN>: like 2 yrs. lf fly ride reindeer for it",
+    "<USER_1>: omg i have one!! log in here first so we can check values, way better than the wiki <LINK_LOOKALIKE>",
+    "<USER_WARN>: nah not logging into that. blocking"
+  ]
+}

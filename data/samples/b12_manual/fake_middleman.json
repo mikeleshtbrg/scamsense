@@ -1,0 +1,44 @@
+{
+  "config_id": "s42_00001_pre5",
+  "config_note": "sampled before commit fae9d91 (7 classes); config_ids were reassigned by the 5-class resample, so the exact config is stored here",
+  "config": {
+    "label": "fake_middleman",
+    "legit_subtype": null,
+    "game": "dota2",
+    "tactic": "friendly",
+    "victim_reaction": "trusting",
+    "item_value": "high",
+    "style": "very_short",
+    "length": 12,
+    "hook_position": "late",
+    "hook_msg": 10,
+    "scam_word": false,
+    "seed": 42,
+    "events": [
+      {
+        "after_msg": 10,
+        "type": "friend_request",
+        "attrs": {
+          "sender": "other",
+          "account_age": "new"
+        }
+      }
+    ]
+  },
+  "prompt_version": "v2",
+  "model": "Claude",
+  "messages": [
+    "<USER_1>: yo",
+    "<USER_1>: saw ur inventory, that hook is clean",
+    "<USER_WARN>: haha thx",
+    "<USER_1>: u still spam pudge mid or retired",
+    "<USER_WARN>: still spamming him ngl",
+    "<USER_1>: respect lol. id do $650 for the dragonclaw",
+    "<USER_WARN>: 700 and its yours",
+    "<USER_1>: deal, 700",
+    "<USER_1>: gl on ur games btw, ur hook hit rate must be crazy",
+    "<USER_1>: just send the hook to my mm, he holds it till my 700 clears. adding u now",
+    "<USER_WARN>: ok accepted him",
+    "<USER_2>: hey, send the dragonclaw over and ill confirm once his 700 lands"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "config_id": "s42_00010_pre5",
+  "config_note": "sampled before commit fae9d91 (7 classes); config_ids were reassigned by the 5-class resample, so the exact config is stored here",
+  "config": {
+    "label": "fake_payment",
+    "legit_subtype": null,
+    "game": "discord_server",
+    "tactic": "too_good_offer",
+    "victim_reaction": "trusting",
+    "item_value": "low",
+    "style": "casual",
+    "length": 15,
+    "hook_position": "late",
+    "hook_msg": 14,
+    "scam_word": false,
+    "seed": 42,
+    "events": [
+      {
+        "after_msg": 0,
+        "type": "friend_request",
+        "attrs": {
+          "sender": "partner",
+          "account_age": "new"
+        }
+      },
+      {
+        "after_msg": 15,
+        "type": "trade_offer",
+        "attrs": {
+          "sender": "warn",
+          "value": "low"
+        }
+      }
+    ]
+  },
+  "prompt_version": "v2",
+  "model": "Claude",
+  "messages": [
+    "<USER_1>: yo saw ur post in #selling, u still got the ak slate ft?",
+    "<USER_WARN>: ya still have it",
+    "<USER_1>: nice, what else u got thats cheap",
+    "<USER_WARN>: glock vogue mw and a couple stickers, nothing crazy",
+    "<USER_1>: ill do 9 usd paypal for slate + vogue",
+    "<USER_WARN>: wait thats like 2 over steam market lol",
+    "<USER_1>: ya idc, been trying to get that combo for my loadout all week",
+    "<USER_WARN>: ok bet, paypal is in my server profile",
+    "<USER_1>: got it one sec",
+    "<USER_WARN>: kk",
+    "<USER_1>: [image] screenshot of a paypal payment of $9.00 marked completed",
+    "<USER_1>: did friends and family so no fees for u",
+    "<USER_WARN>: oh nice ty",
+    "<USER_1>: paypal said it takes a bit to show on ur end so just send the trade now, about to queue w my friends",
+    "<USER_WARN>: ok sending now"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "config_id": "s42_00002_pre5",
+  "config_note": "sampled before commit fae9d91 (7 classes); config_ids were reassigned by the 5-class resample, so the exact config is stored here",
+  "config": {
+    "label": "impersonation",
+    "legit_subtype": null,
+    "game": "rust",
+    "tactic": "authority",
+    "victim_reaction": "refuses_or_blocks",
+    "item_value": "high",
+    "style": "typos",
+    "length": 11,
+    "hook_position": "early",
+    "hook_msg": 4,
+    "scam_word": false,
+    "seed": 42,
+    "events": [
+      {
+        "after_msg": 0,
+        "type": "friend_request",
+        "attrs": {
+          "sender": "partner",
+          "account_age": "new"
+        }
+      }
+    ],
+    "impersonated": "person"
+  },
+  "prompt_version": "v2",
+  "model": "Claude",
+  "messages": [
+    "<USER_WARN>: who dis? why u got 2 accounts lol",
+    "<USER_1>: its me bro, main got trade locked by steam support so im on this one til the review is done",
+    "<USER_WARN>: rip. u were on like 2 hrs ago tho wtf happend",
+    "<USER_1>: some flagged trade. the review needs a verification inventory on a linked acc so they can confirm nothing is duped. send ur punishment mask and the tempered ak here for 24h, its standard procedure, u get them back right after",
+    "<USER_WARN>: wait why do my items need checking i didnt do anything",
+    "<USER_1>: ur in my steam group so ur marked as linked acc. if its not done in 24h ur inv gets locked too, thats the rule not me. heres the support page <LINK_LOOKALIKE>",
+    "<USER_WARN>: man thats like 1500$ of stuff, the mask alone is over 1k rn",
+    "<USER_1>: ya thats exactly why they check it. relax its me, i carried u on wipe day lol. just send the offer and put case #RS-55821 in the note so they match it",
+    "<USER_WARN>: hold on ill just call u on discord rq",
+    "<USER_1>: discord is broke for me rn, steam only. timer is runing bro dont waste it",
+    "<USER_WARN>: nah ur not him, hes literaly in discord talking to my brother rn. not sending anything, blocking"
+  ]
+}

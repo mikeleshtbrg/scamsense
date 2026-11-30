@@ -1,0 +1,54 @@
+{
+  "config_id": "s42_00023_pre5",
+  "config_note": "sampled before commit fae9d91 (7 classes); config_ids were reassigned by the 5-class resample, so the exact config is stored here",
+  "config": {
+    "label": "legit",
+    "legit_subtype": "official_middleman",
+    "game": "cs2",
+    "tactic": null,
+    "victim_reaction": "suspicious",
+    "item_value": "mid",
+    "style": "casual",
+    "length": 14,
+    "hook_position": null,
+    "hook_msg": null,
+    "scam_word": false,
+    "seed": 42,
+    "events": [
+      {
+        "after_msg": 10,
+        "type": "friend_request",
+        "attrs": {
+          "sender": "other",
+          "account_age": "old"
+        }
+      },
+      {
+        "after_msg": 11,
+        "type": "trade_offer",
+        "attrs": {
+          "sender": "partner",
+          "value": "mid"
+        }
+      }
+    ]
+  },
+  "prompt_version": "v2",
+  "model": "Claude",
+  "messages": [
+    "<USER_1>: yo saw your post in the group, still got the asiimov ft?",
+    "<USER_WARN>: ye still have it. what were you offering again",
+    "<USER_1>: vulcan ft + 2 keys, should be about even on market prices rn",
+    "<USER_WARN>: hmm idk, your profile has like no rep and i dont know you",
+    "<USER_1>: fair. we can do it through one of the group middlemen if you want, list is here <LINK_OFFICIAL>",
+    "<USER_WARN>: how do i know thats the real list tho",
+    "<USER_1>: its pinned on the group page, just open it from there instead of my link. pick whoever you want",
+    "<USER_WARN>: ok opened it from the group, same list. going with the second guy on it, adding him here",
+    "<USER_2>: hey, yeah im on the list. my name and profile link are on the staff page, i'll check both sides of the offer before anyone accepts",
+    "<USER_WARN>: can you add me real quick so i can check your profile from your side too",
+    "<USER_WARN>: got it, 2013 account, same as on the page. ok we're good",
+    "<USER_2>: i see the offer. vulcan ft + 2 keys on their side, the asiimov ft on yours, items match what you both said",
+    "<USER_WARN>: [image] inspect screenshot of the vulcan, float 0.21 like they said. accepting",
+    "<USER_1>: ty both, gg"
+  ]
+}
