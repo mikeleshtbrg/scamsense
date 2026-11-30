@@ -1,5 +1,5 @@
 """
-Filter 4 - near-duplicate removal (ScamSense, task B-18).
+Filter 4 - near-duplicate removal (ScamSense data filtering chain).
 
 Embeds every chat with SBERT, and inside each class removes chats whose
 cosine similarity to an already-kept chat is above the threshold.
@@ -8,6 +8,7 @@ Run from the repo root:
     python src/data/dedup.py --input data/processed/filtered_f3.jsonl
 """
 import argparse
+import hashlib
 import json
 import os
 import random
@@ -90,13 +91,20 @@ def main():
     print(f"Loaded {len(chats)} chats from {args.input}")
     print("Example text of chat 0:\n" + texts[0][:400] + "\n...")
 
-    # 1) embeddings (cached so a second run is instant)
-    if os.path.exists(args.emb_cache) and np.load(args.emb_cache).shape[0] == len(chats):
-        emb, n_trunc = np.load(args.emb_cache), -1
-        print("Loaded cached embeddings")
+    # 1) embeddings, cached so a second run is instant.
+    # The cache key is a hash of the texts + model + max_len, so a different
+    # input file (even with the same number of chats) never reuses old embeddings.
+    key = hashlib.sha256(
+        (MODEL_NAME + str(args.max_len) + "\x00".join(texts)).encode("utf-8")).hexdigest()[:16]
+    base, ext = os.path.splitext(args.emb_cache)
+    cache_path = f"{base}_{key}{ext or '.npy'}"
+    if os.path.exists(cache_path):
+        emb, n_trunc = np.load(cache_path), -1
+        print(f"Loaded cached embeddings from {cache_path}")
     else:
         emb, n_trunc = embed(texts, args.max_len)
-        np.save(args.emb_cache, emb)
+        os.makedirs(os.path.dirname(cache_path) or ".", exist_ok=True)
+        np.save(cache_path, emb)
 
     # 2) dedup inside each class
     labels_arr = np.array(labels)

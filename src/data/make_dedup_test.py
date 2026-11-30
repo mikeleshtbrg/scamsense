@@ -1,5 +1,5 @@
 """
-Build a small test file for filter 4 (B-18) from the B-12 manual samples.
+Build a small test file for the dedup filter from data/samples/b12_manual/.
 Adds 2 planted duplicates so we can see that dedup finds them:
   - an exact copy of the first chat
   - a near-copy of the first chat with one word changed in every message
