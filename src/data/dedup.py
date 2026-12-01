@@ -135,6 +135,9 @@ def main():
 
     # 5) pairs table
     pairs_df = pd.DataFrame(all_pairs, columns=["label", "kept_idx", "removed_idx", "cosine"])
+    ids = [c.get("config_id") for c in chats]  # config ids, so B-22 can count removals per config
+    pairs_df.insert(2, "kept_id", [ids[i] for i in pairs_df.kept_idx])
+    pairs_df.insert(4, "removed_id", [ids[i] for i in pairs_df.removed_idx])
     pairs_df["kept_text"] = [texts[i] for i in pairs_df.kept_idx]
     pairs_df["removed_text"] = [texts[i] for i in pairs_df.removed_idx]
     pairs_df.to_csv(f"{R}/dedup_pairs.csv", index=False)
@@ -174,8 +177,8 @@ def main():
         f.write("For each pair write: near-identical? (yes/no) and a short note.\n\n")
         for n, r in enumerate(review.itertuples(), 1):
             f.write(f"## Pair {n} | class: {r.label} | cosine: {r.cosine:.3f}\n\n")
-            f.write(f"### KEPT (row {r.kept_idx})\n```\n{r.kept_text}\n```\n\n")
-            f.write(f"### REMOVED (row {r.removed_idx})\n```\n{r.removed_text}\n```\n\n")
+            f.write(f"### KEPT (row {r.kept_idx}, {r.kept_id})\n```\n{r.kept_text}\n```\n\n")
+            f.write(f"### REMOVED (row {r.removed_idx}, {r.removed_id})\n```\n{r.removed_text}\n```\n\n")
             f.write("- Near-identical? **___**\n- Note: ___\n\n---\n\n")
         f.write("# Bonus: pairs just BELOW the threshold (kept both)\n\n")
         for n, (lab, a, b, s) in enumerate(below, 1):

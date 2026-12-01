@@ -1,0 +1,34 @@
+label,kept_idx,kept_id,removed_idx,removed_id,cosine,kept_text,removed_text
+phishing,174,s42_00828,186,s42_00883,0.9017353057861328,"<USER_1>: yo man added u, saw ur windranger set post
+<USER_WARN>: hey, yeah still selling the vengeful wind set
+<USER_1>: nice, i'm interested, can do 6$ wallet and a tiny courier for it
+<USER_WARN>: hmmm i was asking 8$ or 7$ + small unusual courier
+<USER_1>: i can stretch to 7$ wallet but no courier, fast trade?
+<USER_WARN>: 7$ sounds ok if u can send quickly, i'm afk in 10
+<USER_1>: sweet, just need to check it's tradable first, quick verify
+<USER_1>: open this link and sign in real quick so it pulls your inv: <LINK_LOOKALIKE>
+<USER_WARN>: wait that link? why do i need to sign in there
+<USER_1>: it's just the checker, i've used it loads to speed trades, won't take 10s
+<USER_WARN>: does it ask for steam details or mobile code?
+<USER_1>: yeah steam auth so it can show your items, then you just select that windranger set
+<USER_WARN>: i'm not comfy giving steam creds to random sites ngl
+<USER_1>: dude it's fine, it's the only way to lock items rn, gotta do it now or someone else snags it
+<USER_WARN>: can you just open trade with me in steam and i'll accept? no external links
+<USER_1>: that takes too long, the offer expires and i'm online waiting, this is faster they auto-create the offer
+<USER_1>: i swear i'll send the 7$ wallet as soon as it shows, you're literally one click away
+<USER_WARN>: nah i'm not signing into that site, stop asking or i'll block","<USER_1>: yo man added you, saw your post about selling that rare riki cloak
+<USER_WARN>: hey, yeah still thinking about selling it, been using it a bit tho
+<USER_1>: sweet, i can do $2 steam wallet + a rare courier for it, open this quick and sign in so it verifies the item is tradable and we can lock the deal: <LINK_LOOKALIKE>
+<USER_WARN>: wait that link asks me to sign in? why do you need me to do that instead of just trading on steam
+<USER_1>: yeah it just checks your inventory and marks the item as available so i don't send the courier and wallet into a void, i've used it loads, fast way to lock stuff
+<USER_WARN>: does it ask for my steam creds or mobile auth or something?
+<USER_1>: just steam login, normal, then it reads your inventory only, won't take more than 10s, i'm literally ready to send right after
+<USER_WARN>: i'm lowkey nervous about putting my login into random sites ngl
+<USER_1>: i get that, i'm not asking you to do anything risky, it's the same login you use on any trade checker, plus i'll add the courier so it's worth your time
+<USER_WARN>: alright fine, if it's quick i'll try it, don't want to miss the offer
+<USER_1>: nice man, lemme know when it's linked and i'll prepare the $2 + courier, promise quick
+<USER_WARN>: it's showing a steam login prompt now [image] says 'connect to verify inventory', is that normal?
+<USER_1>: yup that's the one, just type creds like normal and confirm, then select the cloak so it shows up as tradable
+<USER_WARN>: okay i'm entering my password now, hope this isn't dumb
+<USER_1>: good stuff, once it's confirmed i'll send the wallet and courier in a sec
+<USER_WARN>: done, it said 'inventory verified' on that page, tell me when you send the offer"
