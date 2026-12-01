@@ -185,6 +185,7 @@ def image_column(rng: random.Random, label: str, n: int, img: dict) -> list[str]
 def sample_configs(seed: int, n: int, label_mix: dict[str, float], space: dict) -> list[dict]:
     rng = random.Random(seed)
     img_rng = random.Random(f"image-{seed}")  # own stream: the other attributes stay as they were
+    pre_rng = random.Random(f"pretext-{seed}")  # same for the phishing pretext
     label_counts = exact_counts(n, label_mix)
     configs: list[dict] = []
 
@@ -216,6 +217,8 @@ def sample_configs(seed: int, n: int, label_mix: dict[str, float], space: dict) 
                                                      space["length"]["max"] + 1)))
         scam_words = exact_flags(rng, count, space["scam_word_rate"])
         images = image_column(img_rng, label, count, space["image"])
+        pretexts = (even_column(pre_rng, count, space["pretext"]) if label == "phishing"
+                    else [None] * count)
 
         for i in range(count):
             hook_msg = None
@@ -235,6 +238,7 @@ def sample_configs(seed: int, n: int, label_mix: dict[str, float], space: dict) 
                 "hook_msg": hook_msg,
                 "scam_word": scam_words[i],
                 "image": images[i],
+                "pretext": pretexts[i],
             })
 
     rng.shuffle(configs)
@@ -265,6 +269,8 @@ def summarize(configs: list[dict]) -> dict:
             lab: round(sum(any(e["type"] == "trade_offer" for e in c["events"])
                            for c in configs if c["label"] == lab) / by_label[lab], 3)
             for lab in sorted(by_label)},
+        "pretext": dict(sorted(Counter(c["pretext"] for c in configs
+                                       if c["label"] == "phishing").items())),
         "image_by_label": {lab: dict(sorted(Counter(c["image"] for c in configs
                                                     if c["label"] == lab).items()))
                            for lab in sorted(by_label)},

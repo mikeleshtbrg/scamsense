@@ -42,3 +42,16 @@ def test_masks_from_real_chats_are_rejected():
 def test_build_chat_accepts_valid_output():
     chat, reasons = build_chat(json.dumps({"messages": MSGS}), CFG)
     assert chat is not None and reasons == []
+
+
+def test_raw_links_are_rejected():
+    for link in ["paypal.me/username", "https://steamcommunity.com/id/x", "www.site.gg", "backpack.tf"]:
+        msgs = list(MSGS)
+        msgs[2] = f"<USER_1>: check {link}"
+        assert any("raw link" in p for p in text_problems(msgs, CFG)), link
+
+
+def test_normal_text_is_not_a_raw_link():
+    msgs = list(MSGS)
+    msgs[2] = "<USER_1>: ok. ty.. 5 keys? gg wp"
+    assert text_problems(msgs, CFG) == []

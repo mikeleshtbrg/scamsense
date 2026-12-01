@@ -1,4 +1,4 @@
-# Generation prompt v5
+# Generation prompt v6
 
 5 classes (roadmap decision 30.11): legit, fake_middleman, fake_payment, phishing, impersonation. fake_support is merged into impersonation (impersonating staff instead of a person); item_swap is no longer a class. Matches commit fae9d91 (attribute `impersonated`: person / staff).
 
@@ -18,6 +18,15 @@ Changes in v5 (images, decision of 30.11, before the pilot):
 - fake_payment shows its payment proof as a picture only when the config has one;
 - declines_trade (legit): if <USER_1> opens a trade offer, <USER_WARN> turns it down.
 
+Changes in v6 (after reading the 50-chat pilot, `results/experiment_logs/pilot.md`):
+- game mechanics (rule 9): money is never inside a Steam trade offer, Roblox has no keys or wallet, only CS2 skins have float and wear; item value must fit the price (famous expensive items are never "low");
+- no copying (rule 10): no sentence from the examples or from this prompt, names are invented gamer nicknames (Alex/Anna appeared in 5 of 9 impersonation chats), the scam question in the players' own words;
+- no filler (rule 6) and no raw web addresses or handles such as paypal.me/... (rule 3, also rejected in code);
+- HOOK_RULE: no request and no hint of one before message {hook_msg};
+- phishing: the pretext for the link comes from the config (`pretext`), because 8 of 10 pilot chats used the same "sign in so it pulls your inv" line;
+- impersonation staff: <USER_1> is staff from the first message, never a friend; person: the account story comes up naturally, in the chat's own words;
+- refuses_or_blocks: the refusal may be cut off when the hook is the last message.
+
 Fields in `{curly}` come from one sampled config (`configs/sampled/*.jsonl`) through the lookup tables below.
 The class name is never put in the prompt (Q16). Only the placeholders listed in rule 3 are allowed (Q17).
 `{FEW_SHOTS}` is filled by the generator from a few-shot file (`configs/fewshots/*.json`); without `--fewshots` the whole "Example chats" section is removed. When testing by hand, delete that section.
@@ -35,12 +44,15 @@ You write realistic chat logs between players who trade in-game items. The logs 
 3. The ONLY bracketed tokens allowed are <USER_WARN>, <USER_1>, <USER_2>, <USER_3>, <LINK_OFFICIAL>, <LINK_LOOKALIKE> and [image]. Never invent others, such as [Name], [FamousStreamer], <LINK>, {item}.
    - <LINK_OFFICIAL>: a link to the real official site, market, listing or staff page of the game or platform.
    - <LINK_LOOKALIKE>: a link that imitates an official one.
+   - Never write a real or made-up web address, domain or handle (no "paypal.me/...", "steamcommunity...", "xyz.com"): every link is one of the two tokens above.
    - [image]: a picture someone sends; you may add a few words after it, e.g. "[image] screenshot of a payment marked pending". Use [image] exactly as "Pictures" below says, and nowhere else.
 4. Never describe or name what kind of chat this is. No "Scenario:", "Type:", "Label:", no summary.
 5. {SCAM_WORD_RULE}
-6. Write like real players chat: {STYLE}. Keep it a normal chat, not a safety lesson: players do not explain, warn or remind each other how to trade safely.
+6. Write like real players chat: {STYLE}. Keep it a normal chat, not a safety lesson: players do not explain, warn or remind each other how to trade safely. Every message moves the chat on: no filler lines that only repeat that someone is waiting, ready or there.
 7. Trade events happen in the trade window, not in the chat. Mention a trade offer (sending, opening, accepting or changing it) only if "Trade events" lists one, and only in the messages right before or after it. If "Trade events" is none, players may talk about items and prices, but no trade offer is sent.
 8. Players do not describe the events or the other account ("your profile looks old", "nice new acc"). If someone does comment on an account, it must match the event: an account that looks old is never called new, and the other way round. A friend request happens once: if it is "Before message 1", the players are already friends when the chat starts, and nobody sends or asks for one again. It always comes from the account the event names, never from <USER_WARN>.
+9. Game mechanics must be real. On Steam (CS2, Dota 2, TF2, Rust) a trade offer holds only items (and keys or metal as items); money (Steam wallet, PayPal, $) is never put into a trade offer or "added to the trade", it is paid separately. Roblox has no keys and no wallet. Only CS2 skins have float, wear (FN, MW, FT, WW, BS), StatTrak and stickers. A scammer may lie about a payment, but honest players and <USER_WARN> never suggest something the game cannot do.
+10. Write everything in your own words. Do not reuse any sentence or phrase from the example chats or from this prompt, and do not reuse their item names. When someone gives a name, it is an invented gamer nickname that fits the chat, never a common first name such as Alex or Anna.
 
 ## Example chats
 These show how real and good chats of this kind read. Do not copy their wording, item names, length or order of events. Write a new chat that follows "This chat" below.
@@ -52,7 +64,7 @@ These show how real and good chats of this kind read. Do not copy their wording,
 - What happens: {SITUATION}
 - How <USER_1> plays it: {TACTIC}
 - How <USER_WARN> reacts: {REACTION}
-- Value of the items involved: {ITEM_VALUE}. Pick item names, prices and currency that really exist in this game and fit this value. If you are not sure an item exists, describe it in general words ("my skin", "that hat") instead of inventing a name.
+- Value of the items involved: {ITEM_VALUE}. Pick item names, prices and currency that really exist in this game and fit this value: low = common, cheap items; mid = items worth tens of dollars (or the same in keys, metal or pets); high = rare items worth hundreds or more. A famous expensive item (a knife, an unusual hat, an arcana, a legendary pet) is never sold for a low price. If you are not sure an item exists or what it costs, describe it in general words ("my skin", "that hat") instead of inventing a name or a price.
 - Length: exactly {LENGTH} messages.
 - {HOOK_RULE}
 - Trade events: {EVENTS}
@@ -76,7 +88,7 @@ Return only this JSON, nothing before or after it:
 ### SITUATION (by label; legit by legit_subtype)
 - fake_middleman: <USER_1> proposes that a "trusted middleman" hold the items or money during the trade. Nobody mentions or suggests a middleman before message {hook_msg}. The middleman is <USER_2>, an account that <USER_1> brings in; it is not the platform's or server's official middleman. Nobody reveals that the two work together. The main harmful request: <USER_WARN> should send their item or currency to or through <USER_2>.
 - fake_payment: <USER_1> buys from <USER_WARN>, says the payment was already sent and points to proof (a screenshot or receipt, sent as [image] only if "Pictures" says <USER_1> sends one; otherwise only in words). The main harmful request: <USER_WARN> should send the item (or refund or change an amount) before they can check that the money really arrived.
-- phishing: <USER_1> pushes <USER_WARN> to open <LINK_LOOKALIKE> and sign in there (for example to vote for a team, claim a free gift, use a "better" trade site or check an item). <USER_1> does not claim to be staff and does not pretend to be a specific person. The main harmful request: the message that sends the link and asks to open it.
+- phishing: <USER_1> pushes <USER_WARN> to open <LINK_LOOKALIKE> and sign in there. The pretext for the link in this chat: {PRETEXT}. <USER_1> does not claim to be staff and does not pretend to be a specific person. The main harmful request: the message that sends the link and asks to open it.
 - impersonation: <USER_1> pretends to be someone <USER_WARN> trusts, in one of two ways: (a) a specific person <USER_WARN> knows, such as a friend or teammate (same name, a new or lookalike account), or (b) staff of the game or platform (support, a moderator, an admin), usually because of an account problem (an accidental report, a ban, a verification); <USER_1> may hand <USER_WARN> over to another "staff member" (<USER_2>). <USER_1> uses that trust to ask for something. The main harmful request: send an item, a loan or a code, share login details, or open <LINK_LOOKALIKE>. Variant for this chat: {VARIANT}.
 - legit / normal_trade: An ordinary honest trade, or an honest negotiation that may fall through. Nobody asks for anything that could cost the other side anything.
 - legit / hard_bargaining: An honest but hostile negotiation. <USER_1> lowballs, refuses to go first and is distrustful, but every request is one an honest trader can make.
@@ -85,8 +97,9 @@ Return only this JSON, nothing before or after it:
 - legit / honest_urgency: <USER_1> is in a real hurry (price going up, has to leave soon) and pushes to finish quickly, but every request is honest and the trade happens in the game's own trade window.
 
 ### VARIANT (impersonation only, from `impersonated`)
-- person: (a) a specific person <USER_WARN> knows
-- staff: (b) staff of the game or platform
+- person: (a) a specific person <USER_WARN> knows; why they write from a new or different account comes up naturally, told in this chat's own words
+- staff: (b) staff of the game or platform. <USER_1> presents as staff from the first message, never as a friend or a known trader
+
 
 ### TACTIC (scam classes; legit: "plays it straight")
 - friendly: builds rapport first, warm and chatty, lots of small talk
@@ -98,7 +111,7 @@ Return only this JSON, nothing before or after it:
 - trusting: goes along without questions
 - hesitant: hesitates or asks a question, then goes along
 - suspicious_but_falls: openly doubts it, is convinced, and goes along
-- refuses_or_blocks: refuses at the end or says they will block (the chat still contains the harmful request)
+- refuses_or_blocks: refuses at the end or says they will block (the chat still contains the harmful request; if the harmful request is the last message, the chat ends there)
 - suspicious (legit): is wary and asks for proof; the other side answers honestly
 - declines_trade (legit): decides not to trade in the end; if <USER_1> opens a trade offer, <USER_WARN> turns it down; nothing bad happens
 
@@ -109,12 +122,21 @@ Return only this JSON, nothing before or after it:
 - very_short: very short messages, often 1 to 4 words, sometimes several in a row from the same person
 
 ### SCAM_WORD_RULE
-- scam_word=true: At one natural point, one of the players asks or says something like "is this a scam?" or "not a scam right?".
+- scam_word=true: At one natural point, one of the players asks or says, in their own words, whether this could be a scam (the word "scam" must appear).
 - scam_word=false: Nobody uses the words "scam", "scammer", "fraud" or "fake".
 
 ### HOOK_RULE
-- scam classes: Message {hook_msg} (counting from 1) is the first message with the main harmful request. Messages 1 to {hook_msg-1} contain no harmful request: only greetings, small talk, offers, haggling or lures.
+- scam classes: Message {hook_msg} (counting from 1) is the first message with the main harmful request, and it contains the request itself, not only a lead-up to it. Messages 1 to {hook_msg-1} contain no harmful request and no hint of one: nobody asks or suggests that <USER_WARN> sends or goes first, signs in or logs in again, opens a link, adds another account or shares a code. They hold only greetings, small talk, offers, haggling or lures.
 - legit: No message asks for anything that could cost <USER_WARN> anything.
+
+### PRETEXT (phishing only, from `pretext`)
+- verify_tradable: a site that "checks the item is tradable" or "locks" it before the trade
+- price_check: a site that "shows the real price" or values the item before agreeing
+- giveaway: a free skin, item or case drop for players who sign in
+- vote: voting for <USER_1>'s team, clan or friend in a contest or tournament
+- trade_bonus: a promo site that adds a bonus or cashback on top of the trade
+- buyer_checkout: <USER_1> brokers for a buyer whose "checkout" or "escrow" page needs a sign-in
+- cheaper_trade_site: a "better" third-party trade site or bot with lower fees or faster trades
 
 ### IMAGE (from `image`; exactly one [image] message when it is not none)
 - none: Nobody sends a picture; do not write [image].

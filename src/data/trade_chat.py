@@ -31,6 +31,11 @@ LABEL_LEAK = re.compile(
     r"|\b(scenario|label)\s*:",
     re.IGNORECASE,
 )
+# A web address or a handle like paypal.me/name: links must be placeholders.
+RAW_LINK = re.compile(
+    r"https?://|www\.|\b[\w-]+\.(com|net|org|gg|io|me|ru|xyz|trade|tf|shop)\b(/\S*)?",
+    re.IGNORECASE,
+)
 SCAM_WORD = re.compile(r"\bscam", re.IGNORECASE)
 BANNED_WITHOUT_SCAM_WORD = re.compile(r"\b(scam\w*|fraud\w*|fake\w*)", re.IGNORECASE)
 
@@ -98,6 +103,9 @@ def text_problems(messages: list[str], cfg: dict) -> list[str]:
     leak = LABEL_LEAK.search(text)
     if leak:
         problems.append(f"label leak: {leak.group(0)!r}")
+    raw = RAW_LINK.search(text)
+    if raw:
+        problems.append(f"raw link instead of a placeholder: {raw.group(0)!r}")
     if cfg["scam_word"]:
         if not SCAM_WORD.search(text):
             problems.append("scam_word=true but nobody mentions 'scam'")

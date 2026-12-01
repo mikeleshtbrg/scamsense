@@ -188,3 +188,10 @@ def test_images_do_not_change_other_attributes():
     b = sample_configs(SEED, 300, GEN["label_mix"], space)
     strip = lambda cs: [{k: v for k, v in c.items() if k != "image"} for c in cs]
     assert strip(a) == strip(b)
+
+
+def test_phishing_pretexts_even_and_only_phishing(configs):
+    pre = Counter(c["pretext"] for c in configs if c["label"] == "phishing")
+    assert set(pre) == set(SPACE["pretext"])
+    assert max(pre.values()) - min(pre.values()) <= 1
+    assert all(c["pretext"] is None for c in configs if c["label"] != "phishing")

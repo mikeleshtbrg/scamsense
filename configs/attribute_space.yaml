@@ -3,7 +3,8 @@
 #
 # Each config has the label plus 8 attributes:
 #   legit_subtype (legit) or impersonated (impersonation), game, tactic,
-#   victim_reaction, item_value, style, length + hook_position, scam_word, image
+#   victim_reaction, item_value, style, length + hook_position, scam_word, image,
+#   pretext (phishing)
 # Attributes that do not apply to a class are null (see comments below).
 
 legit_subtype:            # legit only; null for scam classes
@@ -42,6 +43,17 @@ hook_position: [early, middle, late]   # scam classes only; null for legit
 hook_min_msg: 3           # at least 2 messages before the hook, so there is something to warn on
 
 scam_word_rate: 0.10      # exactly this share of every class mentions "scam" etc.
+
+pretext:                  # phishing only; null for every other class. Why <USER_1> sends the link.
+                          # Spread evenly, drawn with its own random stream (added after the pilot:
+                          # without it 8 of 10 phishing chats used the same "verify tradable" line).
+  - verify_tradable
+  - price_check
+  - giveaway
+  - vote
+  - trade_bonus
+  - buyer_checkout
+  - cheaper_trade_site
 
 # Images (decided 30.11): chats with an [image] message. Exact counts per class, drawn with
 # a separate random stream, so adding images does not change any other attribute.

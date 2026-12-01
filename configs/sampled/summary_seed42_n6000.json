@@ -52,6 +52,15 @@
     "legit": 0.858,
     "phishing": 0.0
   },
+  "pretext": {
+    "buyer_checkout": 128,
+    "cheaper_trade_site": 128,
+    "giveaway": 129,
+    "price_check": 129,
+    "trade_bonus": 128,
+    "verify_tradable": 129,
+    "vote": 129
+  },
   "image_by_label": {
     "fake_middleman": {
       "none": 360,

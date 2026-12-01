@@ -22,6 +22,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from src.data.sample_configs import GEN_CFG, ROOT, load_yaml
+from src.data.trade_chat import RAW_LINK
 from src.utils.log import read_log
 
 LABELS = ["legit", "fake_middleman", "fake_payment", "phishing", "impersonation"]
@@ -32,8 +33,7 @@ FLAGS = {
     "copied middleman line": (re.compile(r"hold the item and the money", re.I), None),
     "staff named Alex/Anna": (re.compile(r"\b(alex|anna)\b", re.I), None),
     "'new acc' opener (impersonation person)": (re.compile(r"new acc", re.I), "person"),
-    "raw URL instead of a link placeholder": (
-        re.compile(r"https?://|www\.|\b[\w-]+\.(com|net|org|gg|io|ru|xyz|trade)\b", re.I), None),
+    "raw URL instead of a link placeholder": (RAW_LINK, None),
     "CS2 terms outside CS2": (
         re.compile(r"\bfloat\b|field[- ]tested|factory new|minimal wear|well[- ]worn"
                    r"|battle[- ]scarred|stat ?trak", re.I), "not_cs2"),

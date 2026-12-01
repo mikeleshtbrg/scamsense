@@ -127,3 +127,8 @@ def test_pilot_is_fixed_and_apart_from_rounds(configs):
     assert len(pilot) == 50 and len({c["config_id"] for c in pilot}) == 50
     rounds = {c["config_id"] for r in (1, 2, 3) for c in pick_round(configs, r, 10)}
     assert not rounds & {c["config_id"] for c in pilot}
+
+
+def test_phishing_prompt_names_the_pretext(configs):
+    cfg = {**first(configs, label="phishing"), "pretext": "vote"}
+    assert "contest or tournament" in build_prompt(cfg, *load_prompt_file())
