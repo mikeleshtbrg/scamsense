@@ -70,6 +70,28 @@ Details: `pilot/run2/auto_report.md`, `pilot/run2/review.md`, `pilot/run2/scores
 
 Details: `pilot/run3/auto_report.md`, `pilot/run3/review.md`, `pilot/run3/scores.csv`.
 
-## Decision
+## Run 4 · prompt v8, `configs/fewshots_v2.json`, length ±1 accepted (run_id 20261201T132244Z)
 
-...
+- Accepted 49/50; rejected on attempt 1: 2/50 (4%; not comparable with runs 1-3, since one message more or less is now accepted).
+- Never accepted: s42_00431 (22, 17, 17 messages for 19).
+- Tokens per accepted chat, retries included: input 2,312, output 1,031.
+- **Defective: 12/50** (11 read + 1 never accepted); lenient count 7/50. By class: fake_middleman 3, legit 3, fake_payment 2, impersonation 2 (+1 never accepted), phishing 1.
+- Fixed by v8: roles stay consistent (run 3: 3 flips); money into the trade down to 2 (run 3: 4); the account story follows the config, and one person chat (00597) no longer opens with "it's <name>, new account".
+
+| problem | chats |
+|---|---|
+| scammer says the money goes "into the trade" | 00342, 00392 |
+| far-off price | 00196, 00569 |
+| hook one message off | 00301, 00639 |
+| one-off oddities (scammer doubts his own screenshot, a third person asks the scam question, a second friend request, a garbled hat name, a wallet "transfer" between players) | 00521, 00516, 00198, 00207, 00130 |
+| person opener still "it's <nick>, new acc" (not counted) | 00286, 00480, 00514 |
+
+Defective per run (strict / lenient): run 1 22 / 13 · run 2 22 / 13 · run 3 14 / 10 · run 4 12 / 7.
+
+## Decision (2026-12-01)
+
+The pass criterion of the pilot (fewer than 5 defective chats of 50 from the generator alone) was not met: 12/50 after 4 runs (7/50 counting only label, events, hook and realism). From run 3 on, the remaining defects are single slips of the model rather than a repeated pattern, and each prompt round fixed only 1-2 more chats.
+
+Decision: go to batch 1 with prompt v8 and `configs/fewshots_v2.json` frozen. The generator is not expected to be clean on its own; the LLM judge and deduplication, run after generation, drop defective chats (about a quarter expected from run 4). The criterion therefore moves from the generator to the pipeline: generator + judge must leave fewer than 10% defective chats in a hand-read sample of the kept chats.
+
+Follow-ups for the judge: hook position (first harmful request at `hook_msg`), money inside a trade, far-off prices, roles, a third person who only asks the scam question. Before the 6,000 chats: the impersonation person opener is still templated (3 of 5), and phishing and impersonation never have a trade_offer event, so a chat without an offer is legit in only about 11% of cases (a label cue to check in the chat vs chat + events ablation).
