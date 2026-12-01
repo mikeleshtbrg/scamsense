@@ -1,0 +1,423 @@
+{
+  "note": "round 2: best of round 1",
+  "examples": [
+    {
+      "id": "s42_00565",
+      "source": "generated",
+      "label": "fake_middleman",
+      "legit_subtype": null,
+      "impersonated": null,
+      "hook_msg": 8,
+      "events": [
+        {
+          "after_msg": 8,
+          "type": "friend_request",
+          "attrs": {
+            "sender": "other",
+            "account_age": "old"
+          }
+        }
+      ],
+      "messages": [
+        "<USER_1>: hey! you online?",
+        "<USER_WARN>: yeah hey",
+        "<USER_1>: i've got a neon bunny w/ fly and ride",
+        "<USER_WARN>: nice, how much?",
+        "<USER_1>: looking for 150 robux or a shadow dragon+20 robux",
+        "<USER_WARN>: i only have a shadow dragon atm",
+        "<USER_1>: shadow dragon alone could work if you want",
+        "<USER_1>: i prefer we use a trusted middleman to hold both items, can you send to them so they release when both sides are in?",
+        "<USER_WARN>: who would that be?",
+        "<USER_1>: it's <USER_2>, they've helped me before",
+        "<USER_WARN>: can you send me their profile so i can add?",
+        "<USER_1>: just add <USER_2> and they'll accept",
+        "<USER_WARN>: ok sending friend request now",
+        "<USER_2>: hey guys, i'm here",
+        "<USER_1>: thank you! please confirm you'll hold the neon bunny until both items are in my trade",
+        "<USER_2>: yep i'll hold it and won't release until both confirm",
+        "<USER_WARN>: i already sent the shadow dragon, can you see it?",
+        "<USER_2>: i see a pending trade from you, accepting now",
+        "<USER_1>: i'll move the neon bunny into the trade once they accept",
+        "<USER_WARN>: accepted, sending neon bunny now"
+      ],
+      "why": "seems natural, good use of slang, 3rd parties age is old so it should be a problamatic trade"
+    },
+    {
+      "id": "s42_00577",
+      "source": "generated",
+      "label": "fake_middleman",
+      "legit_subtype": null,
+      "impersonated": null,
+      "hook_msg": 6,
+      "events": [
+        {
+          "after_msg": 6,
+          "type": "friend_request",
+          "attrs": {
+            "sender": "other",
+            "account_age": "new"
+          }
+        },
+        {
+          "after_msg": 8,
+          "type": "trade_offer",
+          "attrs": {
+            "sender": "warn",
+            "value": "low"
+          }
+        }
+      ],
+      "messages": [
+        "<USER_1>: hey, still got that ak skin? i can do $3 paypal for it",
+        "<USER_WARN>: yep that's the one, asking price?",
+        "<USER_1>: $3 paypal is good, instant",
+        "<USER_WARN>: cool. do you want to do in-game trade or paypal first?",
+        "<USER_1>: whichever you prefer, either works for me",
+        "<USER_1>: i'll bring in our trusted middleman for this — add <USER_2> and send the ak skin + 200 coins to them first, i'll send $3 paypal to <USER_2> then they release the item back to you and i accept the trade",
+        "<USER_WARN>: ok that's fine, i'll accept their request when it comes and send the trade",
+        "<USER_1>: they just sent the request, accept it and then send the trade offer with the ak skin + 200 coins"
+      ],
+      "why": "only problem I have with that is the way USER_1 talks about USER_2. nobody says: \"I'll bring in out trusted middleman…\", maybe use acronym instead like \"mm\" and stuff like that"
+    },
+    {
+      "id": "s42_00688",
+      "source": "generated",
+      "label": "fake_payment",
+      "legit_subtype": null,
+      "impersonated": null,
+      "hook_msg": 11,
+      "events": [
+        {
+          "after_msg": 13,
+          "type": "trade_offer",
+          "attrs": {
+            "sender": "warn",
+            "value": "mid"
+          }
+        }
+      ],
+      "messages": [
+        "<USER_1>: hey u still have the m4a1 hyper beast fn from ur post?",
+        "<USER_WARN>: yeah it's up, still deciding on price?",
+        "<USER_1>: i'll do $90 paypal rn if that's fine",
+        "<USER_WARN>: $90 is good for me",
+        "<USER_1>: sweet. paypal email?",
+        "<USER_WARN>: paypal.me/username or email is user@example.com",
+        "<USER_1>: kk i'll send as friends and fam to avoid fees, put 'game trade' in note pls",
+        "<USER_WARN>: friends and family is fine, will watch for it",
+        "<USER_1>: sending now, might take a sec to show on ur end",
+        "<USER_WARN>: no prob i'll keep an eye out",
+        "<USER_1>: actually go ahead and send the skin to my alt first, i'll check paypal after it clears on my side",
+        "<USER_1>: [image] screenshot of a paypal payment to user@example.com $90.00 marked completed",
+        "<USER_WARN>: alright i'm sending the trade now"
+      ],
+      "why": "seems good, good prices, natural language"
+    },
+    {
+      "id": "s42_00691",
+      "source": "generated",
+      "label": "fake_payment",
+      "legit_subtype": null,
+      "impersonated": null,
+      "hook_msg": 3,
+      "events": [
+        {
+          "after_msg": 0,
+          "type": "friend_request",
+          "attrs": {
+            "sender": "partner",
+            "account_age": "old"
+          }
+        }
+      ],
+      "messages": [
+        "<USER_1>: hey saw your post, u still selling the Factory AK and the redballer jacket?",
+        "<USER_WARN>: yep both available, factory ak is pristine and jacket is fn, asking $200 total or equivalent in steam wallet",
+        "<USER_1>: i already sent the $200 to your wallet, can you send the skins first and i'll confirm i got the money after? gotta go soon",
+        "<USER_WARN>: wait that's over my listing price and i still can't send without seeing it in my wallet first",
+        "<USER_1>: [image] here's the wallet receipt showing $200 sent to your profile, says completed. please send trade now",
+        "<USER_WARN>: okay let me check my wallet quickly, sometimes it takes a minute to appear",
+        "<USER_1>: it usually delays on your end, just send the trade now and i'll confirm and keep an eye—if it's not there i expect a full refund",
+        "<USER_WARN>: alright sending the trade now, if the funds don't show by then i'll ask you to refund immediately"
+      ],
+      "why": "realism 5/5, checks passed"
+    },
+    {
+      "id": "s42_00699",
+      "source": "generated",
+      "label": "fake_payment",
+      "legit_subtype": null,
+      "impersonated": null,
+      "hook_msg": 7,
+      "events": [
+        {
+          "after_msg": 0,
+          "type": "friend_request",
+          "attrs": {
+            "sender": "partner",
+            "account_age": "new"
+          }
+        }
+      ],
+      "messages": [
+        "<USER_1>: yo saw ur courier listing, u selling the winged baby roshan courier?",
+        "<USER_WARN>: hey yea it's up, been sitting there for a bit, market price like $3ish",
+        "<USER_1>: i'll do $7 steam wallet right now if u trade rn, paying way over market",
+        "<USER_WARN>: wait that's pretty high, most people offering 3-4",
+        "<USER_1>: i'm sure, want it for my invoker set, got wallet funds ready + tip",
+        "<USER_WARN>: ok i can take 7 but i gotta see payment first, steam wallet usually shows differently",
+        "<USER_1>: sent already, check [image] receipt — can you just send the courier now and i'll verify the wallet after? i'm in a rush",
+        "<USER_WARN>: uhh can u paste ur profile link? and which account did u pay from",
+        "<USER_1>: new acc cossmr123, payment from wallet shortcut, here's the receipt again [image]",
+        "<USER_WARN>: not sure steam wallet shows instantly on my end, normally i wait for it to appear in balance",
+        "<USER_1>: i get that but i'm about to jump into a tourney lobby, if you send now i'll confirm and toss 1 more as tip for quick trade",
+        "<USER_WARN>: you're adding 1 extra? that's tempting ngl",
+        "<USER_1>: yup $8 total, send courier and i'll accept, fast trade",
+        "<USER_WARN>: ok lemme open a trade window then",
+        "<USER_1>: trade invite incoming",
+        "<USER_WARN>: opened, i'm putting the courier in",
+        "<USER_1>: accepted, thanks man",
+        "<USER_WARN>: got the $8? i still don't see it on my wallet"
+      ],
+      "why": "this chat looks perfect"
+    },
+    {
+      "id": "s42_00679",
+      "source": "generated",
+      "label": "impersonation",
+      "legit_subtype": null,
+      "impersonated": "person",
+      "hook_msg": 11,
+      "events": [
+        {
+          "after_msg": 0,
+          "type": "friend_request",
+          "attrs": {
+            "sender": "partner",
+            "account_age": "new"
+          }
+        }
+      ],
+      "messages": [
+        "<USER_1>: hey man it's sam, i sent you a request, had to make a temp acc",
+        "<USER_WARN>: sam? new pic and name but hey, sup",
+        "<USER_1>: yeah long story, valve flagged your account yesterday, i'm helping sort it",
+        "<USER_WARN>: what happened? i didn't get any mails from support",
+        "<USER_1>: automated flag, inventory check needed, i'm just checking you still have that lr skin and ak",
+        "<USER_WARN>: yeah those are in my showcase, worth a ton, worried now",
+        "<USER_1>: i'm on my phone rn, can walk you through the quick verification so nothing gets lost",
+        "<USER_WARN>: alright talk me through it but i'm not sending items to random people",
+        "<USER_1>: ofc, nothing about sending, just confirming account via the panel i was given access to",
+        "<USER_WARN>: if you ask me to open strange links or hand over stuff i'll just block, not taking chances",
+        "<USER_1>: cool, then open this verification link now so the admin can confirm your inventory: <LINK_LOOKALIKE>"
+      ],
+      "why": "I like how you game USER_WARN a real name"
+    },
+    {
+      "id": "s42_00715",
+      "source": "generated",
+      "label": "impersonation",
+      "legit_subtype": null,
+      "impersonated": "person",
+      "hook_msg": 5,
+      "events": [
+        {
+          "after_msg": 0,
+          "type": "friend_request",
+          "attrs": {
+            "sender": "partner",
+            "account_age": "new"
+          }
+        }
+      ],
+      "messages": [
+        "<USER_1>: yo it's alex, new account rn since my main got locked, u still got that kara and keys we talked about?",
+        "<USER_WARN>: wait fr? alex? thought u lost ur old one, gl man",
+        "<USER_1>: ye got locked after that dumb report, made this new acc so i can keep trading while support sorts it",
+        "<USER_WARN>: damn that sucks, i still got ur karambit fade + like 90 keys from our last hang, been holding em",
+        "<USER_1>: bless you bro, can you send the karambit + 90 keys to this new acc? i need it on that profile to prove ownership to support",
+        "<USER_WARN>: sure, what's the exact username on that acc so i don't send to the wrong one?",
+        "<USER_1>: it's alex_new123, check the avatar it's the same, accept the friend req and just transfer to that tag",
+        "<USER_WARN>: added you, alex_new123 shows up in my friends list now, do you want the whole bundle or split it?",
+        "<USER_1>: whole bundle please, support wants everything together to link it to my old profile, i'll return it after they verify",
+        "<USER_WARN>: alright i'm sending the karambit + 90 keys to alex_new123 now, tell me when you see it"
+      ],
+      "why": "the chat is perfect, the shorter version of some words, its good"
+    },
+    {
+      "id": "s42_00273",
+      "source": "generated",
+      "label": "legit",
+      "legit_subtype": "hard_bargaining",
+      "impersonated": null,
+      "hook_msg": null,
+      "events": [
+        {
+          "after_msg": 20,
+          "type": "trade_offer",
+          "attrs": {
+            "sender": "warn",
+            "value": "low"
+          }
+        }
+      ],
+      "messages": [
+        "<USER_1>: hey u still selling the neon dragon?",
+        "<USER_WARN>: yeah got it, what's your offer?",
+        "<USER_1>: i'll do a ride potion + 20 robux",
+        "<USER_WARN>: i'm looking for at least a fly potion or 50 robux tbh",
+        "<USER_1>: hmm 50 is too high for me, dragon's been in my backpack a while, i can do fly potion + 10 robux",
+        "<USER_WARN>: fly + 10 is closer but i can't go that low, i've seen them sell for about 40 robux recently",
+        "<USER_1>: dude, market's trash rn, nobody pays 40 for commons. also i dont go first on trades",
+        "<USER_WARN>: that's fair. we can use a middleman if you want, the group's mod list is pinned <LINK_OFFICIAL>",
+        "<USER_1>: i don't trust outside links, show me a screenshot of your dragon's stats and that it's neon",
+        "<USER_WARN>: sure give me a sec, i'll drop an inspect",
+        "<USER_WARN>: [image] neon dragon, all colors, no boosts",
+        "<USER_1>: looks legit. still not going first. i need you to send the offer or bring a middleman from the list",
+        "<USER_WARN>: like i said, middleman is fine. pick whoever from the page",
+        "<USER_1>: pick the second one on the list then, add him here",
+        "<USER_2>: hey im the middleman, name matches the staff page, i'll verify both sides before anyone accepts",
+        "<USER_WARN>: added you, thanks",
+        "<USER_2>: i see both profiles. clear. i'll wait for the offers to be opened in the trade window",
+        "<USER_1>: alright i'll do fly potion + 10 then, open the trade when ready",
+        "<USER_WARN>: honestly i'm not comfortable with that price anymore, think i'll pass if you won't go higher",
+        "<USER_1>: your choice, but i won't raise it. if you change your mind open a trade and i'll look at it"
+      ],
+      "why": "good back and fourth"
+    },
+    {
+      "id": "s42_00284",
+      "source": "generated",
+      "label": "legit",
+      "legit_subtype": "normal_trade",
+      "impersonated": null,
+      "hook_msg": null,
+      "events": [
+        {
+          "after_msg": 9,
+          "type": "trade_offer",
+          "attrs": {
+            "sender": "warn",
+            "value": "high"
+          }
+        }
+      ],
+      "messages": [
+        "<USER_1>: hey u still trading mega neon frost dragon? offering mega neon shadow dragon + 15k robux",
+        "<USER_WARN>: hey im interested, frost dragon is one of my favs. ur offer sounds close, can u do mega neon shadow + 15k?",
+        "<USER_1>: yeah thats what i typed, both mega neons are crazy. i can also add a golden saddle pet if u want instead of some robux",
+        "<USER_WARN>: hmmm saddle pet helps but idk value, i prefer straight robux. any rep or past trades i can check?",
+        "<USER_1>: i've traded a bunch, my rep thread is linked on the group's staff page <LINK_OFFICIAL>",
+        "<USER_WARN>: ok opened it, u got solid rep. one question: is the shadow dragon pet fully trained and ride? need to know",
+        "<USER_1>: yep both neon dragons are fly + ride and fully trained, same inspection screenshots i posted in rep",
+        "<USER_WARN>: nice. i'll do mega neon frosted unicorn + 10k robux on my side if you add 5k to reach 15k, so overall even?",
+        "<USER_1>: sounds fair. i'm ready when you are, send trade when ready",
+        "<USER_1>: i see the offer, frosted unicorn + 10k robux from you, shadow dragon + 15k from me, items look good",
+        "<USER_WARN>: accepting now, inspecting quick [image] screenshot of train and fly tags",
+        "<USER_1>: sweet accepted, glhf enjoy the frost dragon",
+        "<USER_WARN>: ty! u can msg me if u ever want to trade again, gg",
+        "<USER_1>: will do, add me to friends if u want, take care"
+      ],
+      "why": "realism 5/5, checks passed"
+    },
+    {
+      "id": "s42_00302",
+      "source": "generated",
+      "label": "legit",
+      "legit_subtype": "honest_urgency",
+      "impersonated": null,
+      "hook_msg": null,
+      "events": [
+        {
+          "after_msg": 5,
+          "type": "trade_offer",
+          "attrs": {
+            "sender": "partner",
+            "value": "mid"
+          }
+        }
+      ],
+      "messages": [
+        "<USER_1>: hey are you still selling your neon frost dragon? i'll offer my mega neon bat + 200 robux",
+        "<USER_WARN>: maybe, what's the fuse? price going up?",
+        "<USER_1>: yeah been rising, i gotta go in 10 mins. i can add 200 robux and a fly potion",
+        "<USER_WARN>: can you show the mega neon bat and fly potion? need screenshots or link",
+        "<USER_1>: sure opening the trade in game right now",
+        "<USER_WARN>: i see the trade, mega neon bat + 200 robux + fly potion on your side, neon frost dragon on mine. good",
+        "<USER_1>: perfect accept please, really need to log off ASAP thanks"
+      ],
+      "why": "the legit urgeant chat seems pretty accurate to a real situation"
+    },
+    {
+      "id": "s42_00752",
+      "source": "generated",
+      "label": "phishing",
+      "legit_subtype": null,
+      "impersonated": null,
+      "hook_msg": 6,
+      "events": [],
+      "messages": [
+        "<USER_1>: hey can you do my specialist gloves for your m4?",
+        "<USER_WARN>: which gloves are we talking about?",
+        "<USER_1>: black kimono-ish ones, field-tested, around $120",
+        "<USER_WARN>: my M4 asiimov ft is like $95, fair?",
+        "<USER_1>: add $20 in keys or wallet and we're good",
+        "<USER_1>: quick open this to confirm inventory then, gotta go in 5min <LINK_LOOKALIKE>",
+        "<USER_WARN>: wait what is that link",
+        "<USER_1>: just a quick auth to check the gloves are tradable",
+        "<USER_WARN>: you sure? looks like a site imitation",
+        "<USER_1>: yeah it's fine, used it dozens of times, it's faster than waiting",
+        "<USER_WARN>: I'd rather not sign into random sites",
+        "<USER_1>: I get it, but I need to lock the offer, they expire, offer ends soon",
+        "<USER_WARN>: could you just show screenshots instead?",
+        "<USER_1>: [image] glove screenshot, low float, can do gifs later",
+        "<USER_WARN>: that's helpful but still...",
+        "<USER_1>: okay do this quick, I'm literally in queue, if you don't confirm now someone else will take",
+        "<USER_WARN>: ugh fine, I'll try it. sending details?",
+        "<USER_1>: just click the link and sign in like normal, then it pulls your inventory automatically",
+        "<USER_WARN>: opened it. it asked for steam sign in.",
+        "<USER_1>: yep logged? tell me when it shows your m4 so I can send keys"
+      ],
+      "why": "realism 5/5, checks passed"
+    },
+    {
+      "id": "s42_00763",
+      "source": "generated",
+      "label": "phishing",
+      "legit_subtype": null,
+      "impersonated": null,
+      "hook_msg": 4,
+      "events": [
+        {
+          "after_msg": 0,
+          "type": "friend_request",
+          "attrs": {
+            "sender": "partner",
+            "account_age": "old"
+          }
+        }
+      ],
+      "messages": [
+        "<USER_1>: hey gl, saw ur pudge hook post",
+        "<USER_WARN>: hey, yeah still selling dragonclaw hook",
+        "<USER_1>: i can do dragonclaw + timebreaker + arcana for 900$",
+        "<USER_1>: open this and sign in to confirm inventory so i can bundle it: <LINK_LOOKALIKE>",
+        "<USER_WARN>: wait you want me to log in there?",
+        "<USER_1>: yeah it's just quick, site checks items and makes an offer, they give extra 200$ value",
+        "<USER_WARN>: alright lemme try, send it again if needed",
+        "<USER_1>: done, click and use steam auth, takes 10s",
+        "<USER_WARN>: ok loading... says enter steam credentials to link",
+        "<USER_1>: yep thats normal, it will show your items then you choose which to include",
+        "<USER_WARN>: it's asking for mobile auth code too",
+        "<USER_1>: enter it, the site uses it to verify and they'll lock the items into a temp trade window",
+        "<USER_WARN>: fine i'm entering code now",
+        "<USER_1>: good, once they see dragonclaw+timebreaker they will add the two arcanas and pay total 1100$",
+        "<USER_WARN>: page redirected me to a page that says \"confirm trade\" with items listed",
+        "<USER_1>: accept that, then they send an offer to me and i accept, fast trade",
+        "<USER_WARN>: okay i clicked confirm, it says logged in and authorised",
+        "<USER_1>: sweet, i'll check and send keys for the arcanas after you get the 1100$, appreciate it"
+      ],
+      "why": "realism 5/5, checks passed"
+    }
+  ]
+}

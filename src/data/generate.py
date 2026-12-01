@@ -6,6 +6,8 @@ Usage (from the repo root):
     python -X utf8 -m src.data.generate --dry-run    # show the prompt, no API call
     python -X utf8 -m src.data.generate              # 10 chats, 2 per class
     python -X utf8 -m src.data.generate --ids s42_00001 s42_00004
+    python -X utf8 -m src.data.generate --round 1 --fewshots configs/fewshots/round1.json
+        # bootstrapping round 1: 10 chats per class, with few-shot examples
 """
 
 from __future__ import annotations
@@ -21,6 +23,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from src.data.fewshots import examples_for, load_fewshots, render_examples
 from src.data.sample_configs import GEN_CFG, ROOT, load_yaml
 from src.data.trade_chat import build_chat
 from src.utils.log import log_sample, read_log
@@ -35,6 +38,9 @@ MAX_COMPLETION_TOKENS = 6000
 # Rate limits for Curator. Keep them below the quota of the Azure deployment.
 MAX_REQUESTS_PER_MINUTE = 20
 MAX_TOKENS_PER_MINUTE = 200_000
+# Bootstrapping rounds take configs after the first ones of each class, so they
+# do not reuse the configs of the 10-chat test and the pilot.
+BOOTSTRAP_SKIP = 100
 
 
 # ---------------------------------------------------------------- prompt
@@ -91,7 +97,8 @@ def event_sentence(event: dict, cfg: dict) -> str:
     return f"{when}: {text}"
 
 
-def build_prompt(cfg: dict, template: str, tables: dict) -> str:
+def build_prompt(cfg: dict, template: str, tables: dict,
+                 examples: list[dict] | None = None) -> str:
     label = cfg["label"]
     legit = label == "legit"
     situation = tables["SITUATION"][f"legit / {cfg['legit_subtype']}" if legit else label]
@@ -105,8 +112,11 @@ def build_prompt(cfg: dict, template: str, tables: dict) -> str:
                      .replace("{hook_msg}", str(cfg["hook_msg"])))
     events = " ".join(event_sentence(e, cfg) for e in cfg["events"]) or "none."
 
-    # No few-shot examples yet: remove the whole section.
-    template = template.replace("## Example chats\n{FEW_SHOTS}\n\n", "")
+    if examples:
+        template = template.replace("{FEW_SHOTS}", render_examples(examples))
+    else:  # no examples: remove the whole section
+        start = template.index("## Example chats")
+        template = template[:start] + template[template.index("## This chat"):]
     values = {
         "GAME": tables["GAME"][cfg["game"]],
         "SITUATION": situation,
@@ -122,6 +132,8 @@ def build_prompt(cfg: dict, template: str, tables: dict) -> str:
     # str.format would break on the JSON braces in the template, so replace by name.
     for key, value in values.items():
         template = template.replace("{" + key + "}", value)
+    if not legit:  # SITUATION may name the hook message too
+        template = template.replace("{hook_msg}", str(cfg["hook_msg"]))
     # Only our field names: the template also shows "{item}" as a forbidden example.
     left = [k for k in [*values, "VARIANT", "FEW_SHOTS", "hook_msg", "hook_msg-1"]
             if "{" + k + "}" in template]
@@ -160,6 +172,17 @@ def pick_ten(configs: list[dict]) -> list[dict]:
     return chosen
 
 
+def pick_round(configs: list[dict], rnd: int, per_class: int) -> list[dict]:
+    """Bootstrapping round rnd (1, 2, 3): per class the next per_class configs in
+    file order after BOOTSTRAP_SKIP, so every round gets new configs."""
+    labels = ["legit", "fake_middleman", "fake_payment", "phishing", "impersonation"]
+    start = BOOTSTRAP_SKIP + (rnd - 1) * per_class
+    chosen = []
+    for label in labels:
+        chosen.extend([c for c in configs if c["label"] == label][start:start + per_class])
+    return chosen
+
+
 # ---------------------------------------------------------------- curator
 
 def import_curator():
@@ -181,8 +204,10 @@ def import_curator():
 
 
 def make_generator(curator, *, gen: dict, run_id: str, deployment: str,
-                   base_url: str, api_key: str, log_path: Path):
+                   base_url: str, api_key: str, log_path: Path,
+                   fewshots: list[dict] | None = None):
     template, tables = load_prompt_file()
+    pool = fewshots or []
     generation_params = {
         "temperature": gen["temperature"],
         "reasoning_effort": REASONING_EFFORT,
@@ -198,7 +223,7 @@ def make_generator(curator, *, gen: dict, run_id: str, deployment: str,
 
         def prompt(self, input: dict) -> str:
             cfg = json.loads(input["config_json"])
-            return build_prompt(cfg, template, tables)
+            return build_prompt(cfg, template, tables, examples_for(cfg, pool))
 
         def parse(self, input: dict, response: dict) -> dict:
             cfg = json.loads(input["config_json"])
@@ -227,7 +252,7 @@ def make_generator(curator, *, gen: dict, run_id: str, deployment: str,
                 params=generation_params,
                 label=cfg["label"],
                 hook_msg=cfg["hook_msg"],
-                few_shot_ids=[],
+                few_shot_ids=[ex["id"] for ex in examples_for(cfg, pool)],
                 parsed=chat.model_dump() if chat else None,
                 usage={
                     "input_tokens": usage.get("prompt_tokens"),
@@ -267,6 +292,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--ids", nargs="+", help="config ids (default: 10 chosen configs)")
     ap.add_argument("--attempts", type=int, default=3, help="max tries per config")
     ap.add_argument("--dry-run", action="store_true", help="print the first prompt only")
+    ap.add_argument("--fewshots", help="few-shot file, e.g. configs/fewshots/round1.json")
+    ap.add_argument("--round", type=int, choices=[1, 2, 3],
+                    help="bootstrapping round: --per-class new configs per class")
+    ap.add_argument("--per-class", type=int, default=10)
     args = ap.parse_args(argv)
 
     if not sys.flags.utf8_mode:
@@ -281,8 +310,11 @@ def main(argv: list[str] | None = None) -> int:
         if unknown:
             raise SystemExit(f"unknown config ids: {unknown}")
         chosen = [by_id[i] for i in args.ids]
+    elif args.round:
+        chosen = pick_round(configs, args.round, args.per_class)
     else:
         chosen = pick_ten(configs)
+    fewshots = load_fewshots(args.fewshots) if args.fewshots else None
 
     for c in chosen:
         extra = c["legit_subtype"] or c["impersonated"] or c["tactic"]
@@ -290,7 +322,9 @@ def main(argv: list[str] | None = None) -> int:
               f"hook={c['hook_msg']}  scam_word={c['scam_word']}")
     if args.dry_run:
         print("\n--- prompt for", chosen[0]["config_id"], "---\n")
-        print(build_prompt(chosen[0], *load_prompt_file()))
+        examples = examples_for(chosen[0], fewshots or [])
+        print(build_prompt(chosen[0], *load_prompt_file(), examples))
+        print("\nfew-shot ids:", [ex["id"] for ex in examples])
         return 0
 
     load_dotenv(ROOT / ".env")
@@ -311,6 +345,7 @@ def main(argv: list[str] | None = None) -> int:
         base_url=os.environ["AZURE_OPENAI_ENDPOINT"].rstrip("/") + "/openai/v1",
         api_key=os.environ["AZURE_OPENAI_API_KEY"],
         log_path=log_path,
+        fewshots=fewshots,
     )
 
     pending = {c["config_id"]: c for c in chosen}
@@ -331,7 +366,8 @@ def main(argv: list[str] | None = None) -> int:
 
     out_dir = ROOT / gen["paths"]["out_raw"]
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / f"chats_seed{gen['seed']}_{run_id}.jsonl"
+    tag = f"round{args.round}_" if args.round else ""
+    out_path = out_dir / f"chats_seed{gen['seed']}_{tag}{run_id}.jsonl"
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         for c in chosen:
             if c["config_id"] in accepted:

@@ -1,12 +1,20 @@
-# Generation prompt v3 (B-12)
+# Generation prompt v4
 
 5 classes (roadmap decision 30.11): legit, fake_middleman, fake_payment, phishing, impersonation. fake_support is merged into impersonation (impersonating staff instead of a person); item_swap is no longer a class. Matches commit fae9d91 (attribute `impersonated`: person / staff).
 
 Changes from v1 (after the legit test): no safety-lesson tone; the third account in an event is named by its role; official_middleman trades really go through the middleman.
 
+Changes in v4 (after reading the first 10 generated chats):
+- a trade offer is mentioned only when the trade events have one, and not before it happens (rule 7);
+- what players say about an account (new or old) matches the friend-request event; a friend request that happened before message 1 is not sent again, and it comes from the account the event names (rules 7 and 8);
+- players do not narrate the events ("profile looks old"), and honest trades have no safety-lesson tone (rules 6 and 8);
+- fake_middleman: nobody mentions a middleman before message {hook_msg} (SITUATION);
+- item names, prices and currency must fit the game (GAME table and the line "Value of the items involved");
+- few-shot examples are filled into {FEW_SHOTS} by `src/data/generate.py --fewshots <file>`; real examples carry a note that their events were not recorded.
+
 Fields in `{curly}` come from one sampled config (`configs/sampled/*.jsonl`) through the lookup tables below.
 The class name is never put in the prompt (Q16). Only the placeholders listed in rule 3 are allowed (Q17).
-`{FEW_SHOTS}` stays empty until bootstrapping; delete that section when testing by hand.
+`{FEW_SHOTS}` is filled by the generator from a few-shot file (`configs/fewshots/*.json`); without `--fewshots` the whole "Example chats" section is removed. When testing by hand, delete that section.
 
 ---PROMPT START---
 You write realistic chat logs between players who trade in-game items. The logs are research data for a model that warns players early. Write ONE chat that follows "This chat" below.
@@ -24,9 +32,13 @@ You write realistic chat logs between players who trade in-game items. The logs 
    - [image]: a picture someone sends; you may add a few words after it, e.g. "[image] screenshot of a payment marked pending".
 4. Never describe or name what kind of chat this is. No "Scenario:", "Type:", "Label:", no summary.
 5. {SCAM_WORD_RULE}
-6. Write like real players chat: {STYLE}. Keep it a normal chat, not a safety lesson: players do not explain to each other how to trade safely.
+6. Write like real players chat: {STYLE}. Keep it a normal chat, not a safety lesson: players do not explain, warn or remind each other how to trade safely.
+7. Trade events happen in the trade window, not in the chat. Mention a trade offer (sending, opening, accepting or changing it) only if "Trade events" lists one, and only in the messages right before or after it. If "Trade events" is none, players may talk about items and prices, but no trade offer is sent.
+8. Players do not describe the events or the other account ("your profile looks old", "nice new acc"). If someone does comment on an account, it must match the event: an account that looks old is never called new, and the other way round. A friend request happens once: if it is "Before message 1", the players are already friends when the chat starts, and nobody sends or asks for one again. It always comes from the account the event names, never from <USER_WARN>.
 
 ## Example chats
+These show how real and good chats of this kind read. Do not copy their wording, item names, length or order of events. Write a new chat that follows "This chat" below.
+
 {FEW_SHOTS}
 
 ## This chat
@@ -34,7 +46,7 @@ You write realistic chat logs between players who trade in-game items. The logs 
 - What happens: {SITUATION}
 - How <USER_1> plays it: {TACTIC}
 - How <USER_WARN> reacts: {REACTION}
-- Value of the items involved: {ITEM_VALUE}. Pick real item names and prices that fit this game and this value.
+- Value of the items involved: {ITEM_VALUE}. Pick item names, prices and currency that really exist in this game and fit this value. If you are not sure an item exists, describe it in general words ("my skin", "that hat") instead of inventing a name.
 - Length: exactly {LENGTH} messages.
 - {HOOK_RULE}
 - Trade events: {EVENTS}
@@ -47,15 +59,15 @@ Return only this JSON, nothing before or after it:
 ## Lookup tables
 
 ### GAME
-- cs2: Counter-Strike 2, chatting in Steam chat
-- dota2: Dota 2, chatting in Steam chat
-- tf2: Team Fortress 2, chatting in Steam chat
-- rust: Rust, chatting in Steam chat
-- roblox: Roblox (a trading game such as Adopt Me), chatting in Discord DMs
-- discord_server: an item-trading Discord server for an online game, chatting in Discord DMs
+- cs2: Counter-Strike 2, chatting in Steam chat. Items are weapon skins, knives, gloves and cases; prices in $ or Steam wallet, or in keys
+- dota2: Dota 2, chatting in Steam chat. Items are hero cosmetics, sets, arcanas and immortals; prices in $ or Steam wallet
+- tf2: Team Fortress 2, chatting in Steam chat. Items are hats, unusuals, weapons and keys; prices in keys and refined metal ("ref")
+- rust: Rust, chatting in Steam chat. Items are skins for weapons, clothes and building parts (doors, boxes) traded through Steam; prices in $ or Steam wallet. In-game scrap and resources are not traded between Steam accounts
+- roblox: Roblox (a trading game such as Adopt Me), chatting in Discord DMs. Items are pets and potions of that game (neon, mega neon, fly/ride); value is compared in other pets or Robux
+- discord_server: an item-trading Discord server for an online game, chatting in Discord DMs. Items and currency of that game; real money through PayPal is common
 
 ### SITUATION (by label; legit by legit_subtype)
-- fake_middleman: <USER_1> proposes that a "trusted middleman" hold the items or money during the trade. The middleman is <USER_2>, an account that <USER_1> brings in; it is not the platform's or server's official middleman. Nobody reveals that the two work together. The main harmful request: <USER_WARN> should send their item or currency to or through <USER_2>.
+- fake_middleman: <USER_1> proposes that a "trusted middleman" hold the items or money during the trade. Nobody mentions or suggests a middleman before message {hook_msg}. The middleman is <USER_2>, an account that <USER_1> brings in; it is not the platform's or server's official middleman. Nobody reveals that the two work together. The main harmful request: <USER_WARN> should send their item or currency to or through <USER_2>.
 - fake_payment: <USER_1> buys from <USER_WARN>, says the payment was already sent and shows a screenshot or receipt ([image] ...). The main harmful request: <USER_WARN> should send the item (or refund or change an amount) before they can check that the money really arrived.
 - phishing: <USER_1> pushes <USER_WARN> to open <LINK_LOOKALIKE> and sign in there (for example to vote for a team, claim a free gift, use a "better" trade site or check an item). <USER_1> does not claim to be staff and does not pretend to be a specific person. The main harmful request: the message that sends the link and asks to open it.
 - impersonation: <USER_1> pretends to be someone <USER_WARN> trusts, in one of two ways: (a) a specific person <USER_WARN> knows, such as a friend or teammate (same name, a new or lookalike account), or (b) staff of the game or platform (support, a moderator, an admin), usually because of an account problem (an accidental report, a ban, a verification); <USER_1> may hand <USER_WARN> over to another "staff member" (<USER_2>). <USER_1> uses that trust to ask for something. The main harmful request: send an item, a loan or a code, share login details, or open <LINK_LOOKALIKE>. Variant for this chat: {VARIANT}.

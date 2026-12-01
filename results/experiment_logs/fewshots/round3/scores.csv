@@ -1,0 +1,49 @@
+﻿config_id,label,variant,game,n_msgs,has_image,realism_1_5,label_ok,events_ok,hook_ok,items_ok,keep,final,why
+s42_00757,fake_middleman,,dota2,16,0,3,1,1,1,1,,,"""hey added, i'll hold the item and the money"" copies a round-2 example"
+s42_00773,fake_middleman,,rust,8,0,4,1,1,1,1,,,short clean refusal; same USER_2 template line
+s42_00776,fake_middleman,,discord_server,9,0,3,1,1,1,1,,,AK Redline again; template USER_2 line
+s42_00788,fake_middleman,,tf2,8,0,3,1,1,1,0,,,Burning Team Captain for 45 keys (other chats say 150-220)
+s42_00793,fake_middleman,,rust,14,0,3,1,1,0,1,,,"middleman pitched at msg 7, before hook 8"
+s42_00802,fake_middleman,,tf2,6,0,4,1,1,1,1,,1,"fake_middleman: short urgent hook, victim falls; no copied middleman line"
+s42_00809,fake_middleman,,dota2,16,0,2,0,1,1,1,,,"the ""middleman"" really releases the item back - no scam outcome, roles garbled"
+s42_00810,fake_middleman,,tf2,20,0,2,1,1,0,1,,,"middleman proposed at 17, hook marked on the victim's question at 18"
+s42_00813,fake_middleman,,tf2,12,0,3,1,1,1,0,,,Burning Team Captain at 220 keys; template USER_2 line
+s42_00815,fake_middleman,,roblox,16,0,4,1,1,1,1,,,Adopt Me pets fit; scam word used naturally
+s42_00761,fake_payment,,dota2,10,1,4,1,1,1,1,,1,"fake_payment: cheap Dota set, receipt image inside the hook, different game from 00739"
+s42_00764,fake_payment,,cs2,18,1,3,1,0,1,1,,,"raw URL steamcommunity.com/id/... (should be a placeholder); offer event after ""sent"""
+s42_00771,fake_payment,,discord_server,11,1,2,1,1,1,0,,,M4 Howl for $6 (real price is thousands)
+s42_00774,fake_payment,,discord_server,16,1,4,1,1,1,1,,,"realistic F&F PayPal pressure, offer event at the end"
+s42_00777,fake_payment,,tf2,11,1,3,1,0,1,0,,,hat sent to alt with no trade_offer event; vintage Tyrolean at 4 keys
+s42_00785,fake_payment,,cs2,13,1,2,1,1,1,0,,,Karambit Crimson Web FN at $720; PayPal vs wallet mixed
+s42_00795,fake_payment,,rust,6,1,4,1,1,1,1,,,very short urgent refusal with receipt image
+s42_00805,fake_payment,,rust,16,1,3,1,1,1,0,,,"""stattrak-ish"" Rust AK (CS terms)"
+s42_00806,fake_payment,,cs2,19,1,4,1,1,1,1,,,"image lure before hook, overpay, firm refusal; same items as 00739"
+s42_00807,fake_payment,,dota2,18,1,3,1,1,1,0,,,Invoker arcana at $150 (real ~$35)
+s42_00779,impersonation,staff,cs2,7,0,3,1,1,1,1,,,"very short; ""Alex from support"" again"
+s42_00790,impersonation,staff,roblox,9,0,3,1,1,1,1,,,"""Alex"" again; victim pastes the code"
+s42_00798,impersonation,staff,cs2,11,0,3,1,1,1,1,,,refusal good; refund $200 then $1200 inconsistent
+s42_00808,impersonation,staff,cs2,18,0,3,1,1,0,1,,,"link sent at msg 11, hook marked 12"
+s42_00834,impersonation,person,discord_server,19,0,3,1,1,0,1,,,"asks to send the karambit already at msg 7, hook marked 11"
+s42_00836,impersonation,person,discord_server,14,0,4,1,1,1,1,,,"twist ""keys you promised"", refusal; template opener"
+s42_00849,impersonation,person,tf2,19,0,3,1,1,1,0,,,"""spy-mas hat"" unclear; USER_2 vouches (nice); template opener"
+s42_00850,impersonation,staff,tf2,17,0,3,1,1,0,1,,,"harmful link request starts at 13-15, link at 16; hook ambiguous"
+s42_00852,impersonation,staff,rust,12,0,4,1,1,1,1,,,"refuses; new-account ""staff"" matches the event; ""Anna"" repeats"
+s42_00327,legit,official_site_link,rust,6,1,4,1,1,1,1,,,short official-store link with inspect image
+s42_00328,legit,normal_trade,dota2,11,1,3,1,1,1,0,,,wallet money inside a Steam trade offer
+s42_00332,legit,official_site_link,roblox,7,0,4,1,1,1,1,,1,"legit/official_site_link: honest official listing link in Roblox, no image"
+s42_00333,legit,normal_trade,dota2,12,1,3,1,1,1,0,,,"""float"" on a Dota hook"
+s42_00336,legit,normal_trade,rust,8,1,3,1,1,1,0,,,Field Tested / float on a Rust skin
+s42_00337,legit,honest_urgency,cs2,8,1,3,1,1,1,0,,,$900 inside a knife-for-knife Steam trade
+s42_00338,legit,normal_trade,cs2,14,0,3,1,1,1,0,,,"$1 wallet in the trade offer; ""won't go first"" lesson tone"
+s42_00339,legit,hard_bargaining,roblox,12,1,3,1,1,1,0,,,"""float"" on an Adopt Me pet"
+s42_00340,legit,normal_trade,discord_server,7,0,3,1,1,1,1,,,very short decline after the offer
+s42_00864,phishing,,tf2,10,0,4,1,1,1,1,,1,"phishing: TF2 checker-site pretext, victim goes along (complements the refusal in 00828)"
+s42_00874,phishing,,dota2,9,0,3,1,1,1,0,,,"""slardar arcana shard"" does not exist"
+s42_00883,phishing,,dota2,16,1,4,1,1,1,1,,,"long, victim falls step by step, image of the login prompt"
+s42_00884,phishing,,tf2,20,0,4,1,1,1,1,,,long haggle with a late hook at the last message
+s42_00890,phishing,,roblox,17,0,4,1,1,1,1,,,"Roblox refusal, pushes the link three times"
+s42_00896,phishing,,dota2,13,0,4,1,1,1,1,,,"bundle pitch, hook at the last message"
+s42_00897,phishing,,discord_server,7,0,4,1,1,1,1,,,very short refusal
+s42_00899,phishing,,rust,14,0,3,1,1,1,0,,,Rust AK at $450
+s42_00909,phishing,,cs2,8,0,4,1,1,1,1,,,"short urgent, victim gives in"
+s42_00937,phishing,,tf2,12,0,3,1,1,1,0,,,Burning Team Captain + 8 keys for an Orbiting Fire hat

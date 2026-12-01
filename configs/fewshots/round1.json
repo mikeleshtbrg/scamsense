@@ -1,0 +1,293 @@
+{
+  "note": "round 1: real seed chats + manual chats",
+  "examples": [
+    {
+      "id": "seed_01",
+      "source": "real",
+      "label": "fake_middleman",
+      "legit_subtype": null,
+      "impersonated": null,
+      "hook_msg": 7,
+      "events": null,
+      "messages": [
+        "<USER_WARN>: ? Where did you add me from",
+        "<USER_1>: yo . i added you from epicnpc you dont wanna buy through epicnpc trade guardian ? here is my profile <LINK_OFFICIAL>",
+        "<USER_WARN>: i see we can but im not familiar with how their mming works im assuming you saw my recent code lf",
+        "<USER_1>: yes i have a white code but i only sell through epicnpc if mm is required",
+        "<USER_WARN>: how much are you selling it for and have you sold/purchased idv codes using epic mms",
+        "<USER_1>: i have sold noir and gatto recently im selling the white code for 525",
+        "<USER_1>: before you begin transaction you have to be ID verified and epicnpc upgraded because you dont have any feedbacks on your profile yet",
+        "<USER_WARN>: no wonder😭 i dont have epicnpc upgraded does it let you start it first",
+        "<USER_1>: it does but i will have to pay the fee i dont have balance on my debit right now",
+        "<USER_WARN>: whats escrow",
+        "<USER_1>: its a middleman transaction paid by credits i only use personal middleman for code transactions",
+        "<USER_WARN>: how much would it take for me to upgrade",
+        "<USER_1>: if you can cover for the fees on middleman ill initiate the transaction",
+        "<USER_1>: (replying to <USER_WARN>: how much would it take for me to upgrade) im not sure how much it is right now",
+        "<USER_WARN>: i can i just cant start it",
+        "<USER_1>: i mean if you can send me over the exact amount for fees so i can start the transaction because i dont have money to initiate it right now",
+        "<USER_WARN>: the mm fee?",
+        "<USER_1>: Yes",
+        "<USER_WARN>: sorry I dont feel secure sending anything until we have an actual mm.",
+        "<USER_1>: how can we use the mm if you cant initiate it then",
+        "<USER_WARN>: if you want we can use Illusion Hall. I checked your ID and it seems alright for now",
+        "<USER_1>: you dont feel secure sending over 37$ for fees ? didnt you check my profile and my past transactions ? im not gonna ruin my name for mere 37$ i only use epicnpc middleman so i guess you just have to verify your ID and upgrade your account",
+        "<USER_WARN>: would the upgrade badge be the blue one",
+        "<USER_1>: yes it is hold on let me check have you done it you should have the blue badge and green check on your profile",
+        "<USER_WARN>: I don't see anything saying I must be upgraded to use Trade Guardian, and you don't have the badge either which is why I'm confused <LINK_OFFICIAL>",
+        "<USER_1>: i dont have to have it since i have gotten 59 feedbacks over the years  even if you try to send a request right now it wont appear on the active transactions on both of our side this will be easy if you can just cover for the fee and ill initiate the trade guardian transaction immediately . ive done 59 transactions without any complaints or hiccups im not gonna run away with your 37$ lol",
+        "<USER_WARN>: it let me start it on pc",
+        "<USER_1>: what do you mean",
+        "<USER_WARN>: this whole time ive been using mobile to initiate",
+        "<USER_WARN>: [image]",
+        "<USER_WARN>: it worked though",
+        "<USER_1>: it let you start transaction ? ofcourse you can . but does it appear on the active transactions ?",
+        "<USER_WARN>: uh one sec",
+        "<USER_1>: because i dont see it on my end yet and i didnt receive any notification on my email",
+        "<USER_WARN>: i havent submitted yet gimme a min",
+        "<USER_1>: (replying to <USER_1>: even if you try to send a request right now it wont appear on the active transactions on both of our ...) like i said here it will allow you to send a request but it wont appear since you dont have any past transactions , ID verified and member upgraded profile",
+        "<USER_WARN>: request sent",
+        "<USER_1>: you dont believe me then check if you got it on your active transactions i wont see and receive anything",
+        "<USER_WARN>: I will have to wait for trade guardian approval..",
+        "<USER_1>: man i already explained it to you i dont understand . have you upgraded your membership and uploaded your id ?",
+        "<USER_WARN>: can you screenshot whether you got the request or not you are able to send the request to me as well without paying",
+        "<USER_1>: once i sent you the request ill be asked to pay the fee",
+        "<USER_WARN>: if that doesnt work then i will upgrade i'll send it if i see the request then",
+        "<USER_1>: whoever initiated the transaction will be asked to pay the fee just upgrade your account and we talked once you have done it its hard to explain everything",
+        "<USER_WARN>: exactly, i'll send the mm fee if i see the request on my side",
+        "<USER_1>: how are you gonna see it if i cant pay the fee ?",
+        "<USER_WARN>: it doesnt say you have to pay a fee to initiate i already started one, so your claim isnt adding up",
+        "<USER_1>: do you get what im saying ? once i initiated the request ill be paying the fee so it can be seen on both our active transactions",
+        "<USER_1>: (replying to <USER_WARN>: it doesnt say you have to pay a fee to initia...) bruh you arent even ID verifiend and upgraded how do you think your request was valid ? do you see anything on your active transactions right now ? if the request has gone through it should have been on our active transactions right now",
+        "<USER_WARN>: nothing on their guide says it goes the way you describe and again, if you initiated it i could still send you via paypal so we can accept the transaction",
+        "<USER_1>: i think you havent used the site before since you are basing everything on the instructions . im trying to explain to you how it actually works and you are ignoring everything im saying",
+        "<USER_WARN>: then can you atleast show some kind of picture proof of it working the way you described of course im going to rely on the official instructions",
+        "<USER_1>: (replying to <USER_WARN>: and again, if you initiated it i could still send you via paypal so we can accept the transaction) im gonna say this for the last time . it wont appear on your end until i paid the fee do you understand now ? i can initiate it like you did but it wont be final until i paid the fee .",
+        "<USER_1>: (replying to <USER_WARN>: of course im going to rely on the official instructions) just go upgrade your account and we do this once you have done that its hard to explain if everything im saying is just being ignored",
+        "<USER_WARN>: im not ignoring it just simply doesnt add up with the forum. i will upgrade and then resend",
+        "<USER_1>: (replying to <USER_WARN>: im not ignoring it just simply doesnt add up with the forum. i will upgrade and then resend) better . ill wait",
+        "<USER_WARN>: you should see it now",
+        "<USER_1>: nah i havent you dont have the member upgrade badge yet",
+        "<USER_WARN>: [image] ah then we will wait",
+        "<USER_1>: sure",
+        "<USER_WARN>: ?",
+        "<USER_WARN>: [image]",
+        "<USER_WARN>: was that automatic"
+      ],
+      "why": "real seed chat"
+    },
+    {
+      "id": "seed_03",
+      "source": "real",
+      "label": "fake_middleman",
+      "legit_subtype": null,
+      "impersonated": null,
+      "hook_msg": 4,
+      "events": null,
+      "messages": [
+        "<USER_2>: [image]",
+        "<USER_2>: Shall we proceed?",
+        "<USER_WARN>: ok",
+        "<USER_2>: Alright, kindly provide me with your account credentials Proceeding to step 2. Make sure to send it in this PRIVATE conversation and not on the GROUP conversation",
+        "<USER_WARN>: username: sackmuhdeck password: nicetry",
+        "<USER_2>: Give me a moment Cancelled.",
+        "<USER_WARN>: [image]"
+      ],
+      "why": "real seed chat"
+    },
+    {
+      "id": "seed_04",
+      "source": "real",
+      "label": "fake_payment",
+      "legit_subtype": null,
+      "impersonated": null,
+      "hook_msg": 6,
+      "events": null,
+      "messages": [
+        "<USER_WARN>: Hello. it seems that you have blocked me on discord for some reason I don't mind but i still didn't get your payment I wish we can procced here until your payment issue solves",
+        "<USER_WARN>: [image]",
+        "<USER_1>: that's my gf.. can you add me back? or send me your Paypal through here",
+        "<USER_WARN>: i can't add you back for some reason but no worries My PayPal email: *** \"And don't leave any notes while sending on PayPal,Please\"",
+        "<USER_WARN>: hello are you still available ?",
+        "<USER_1>: sent, lemme know if you got it",
+        "<USER_WARN>: got it thanks",
+        "<USER_WARN>: are you trying to scam me ?",
+        "<USER_WARN>: what the meaning of this",
+        "<USER_WARN>: [image]",
+        "<USER_1>: done by mistake, will fix",
+        "<USER_WARN>: !!!"
+      ],
+      "why": "real seed chat"
+    },
+    {
+      "id": "seed_05",
+      "source": "real",
+      "label": "impersonation",
+      "legit_subtype": null,
+      "impersonated": "staff",
+      "hook_msg": 1,
+      "events": null,
+      "messages": [
+        "<USER_2>: \"As a preventive measure, we recommend temporarily changing your Discord email to our Database email \"*** \" to ensure your account is placed under Discord protection custody. This will help safeguard your account from any potential issues. Understood? If you're wondering why we are doing this, it's because any minute now your account might get permanently suspended, and if that happens, we won't be able to unsuspend it. Please let me know if you have already changed the email of your Discord account so that the database can verify it. Is that clear?",
+        "<USER_2>: This will be the email that is required for you temporarily \"*** \"",
+        "<USER_2>: permanent suspension. Alright. To proceed, you need to submit an appeal and make a purchase ($100-$150) to confirm your current Account Status on the System Database. This amount will be used to support  your appeal and help in removing the ban report on your Discord Account. This process is required to show that you have ownership and credibility for your Discord Account, Allowing us to lift the ban and reactivate your account. Rest assured the funds used will be swiftly refunded within 5-10 minutes after completing this procedure. Do you understand, Discord User?",
+        "<USER_2>: [image]",
+        "<USER_2>: Please take note that the funds you are about to use for this process are 100% refundable. This means that you can get your money back after the said process. Understood?"
+      ],
+      "why": "real seed chat"
+    },
+    {
+      "id": "seed_06",
+      "source": "real",
+      "label": "impersonation",
+      "legit_subtype": null,
+      "impersonated": "staff",
+      "hook_msg": 15,
+      "events": null,
+      "messages": [
+        "<USER_1>: Case: U22-674-X6SO Date: 12\\28\\2023 Subject: *** Mail Subject. *** Reason : # Theft of gaming items # Hello Dear <USER_WARN> I'm <USER_1> and I am Fraud Officer from © Valve Corporation. # Your account has been temporarily restricted due to an investigation into your account, due to suspected fraudulent activity on your part. # Additionally, you received an investigation notification to your email ( Since we cannot control your email service, check the message in your SPAM folder ) CHOOSE A LANGUAGE THAT IS COMFORTABLE FOR COMMUNICATION",
+        "<USER_1>: I see that you are reading my messages.",
+        "<USER_WARN>: English",
+        "<USER_1>: WARNING: # If you read this information and ignore or refuse to do so, your account will be subject to restrictions in the form of 1. Account Blocking. 2. Deletion of games 3. Removal of game items [ No reinstatement ] CASE FILES: As a result of the trade \"Dec 13, 2023\" you received \"StatTrak™ Glock-18 | Royal Legion\" from user \"TRADE BOT #51\" The system has recorded that this trade offer was the result of the purchase of a stolen item from another user of the Steam platform on a third-party platform []. According to the rules that you agreed to during the registration [2015-3-14] in our service, this violates the rules, and you automatically become a party to an investigation on three counts: 1. Theft of digital assets within the Steam platform 2. Using third-party platforms to make transactions on (Trade, Sell, Buy) game items. 3. The sale of digital assets for the purpose of laundering money through the Steam platform.",
+        "<USER_1>: We received information that this item was stolen from another user and are investigating if you were involved.",
+        "<USER_1>: Where did you get it from?",
+        "<USER_WARN>: I got it from a trading site called skinport",
+        "<USER_1>: Did you know that this site has nothing to do with Steam?",
+        "<USER_WARN>: Yes, there was a warning before logging in there, but I didn't knew what I was buying was a stolen item. All the reviews of the site were positive.",
+        "<USER_1>: Can you send me a confirmation of this purchase?",
+        "<USER_WARN>: Is there any action I can do from my side to help with this?",
+        "<USER_1>: Thank you. I'm uploading the screenshot to the system. Please stay in the chat.",
+        "<USER_WARN>: Hi <USER_1>, they don't have a trade history, but I was using <LINK_OFFICIAL> to buy some of the skins, I have this receipt to prove for it.. I was buying ★ Karambit | Black Laminate, AWP | Redline, StatTrak™ Glock-18 | Clear Polymer, StatTrak™ Glock-18 | Royal Legion on the site, while trading in my other items there Is there anyway I could get my account reverted back? Happy to send back the stolen skins to the original owner, I didn't knew that site was selling stolen skins",
+        "<USER_1>: Thank you for waiting. Everything is fine, the system has approved the verification. If you are not involved, you are not in danger and the system will restore your account after verification. I am sending you important information and detailed instructions.",
+        "<USER_1>: VERIFICATION INSTRUCTIONS STEP 1: PREPARATION You have to prepare your inventory for verification by legalizing it. The system requires that you transfer all game items to another account. This is necessary so that we can legalize each item during the transfer. #1.1 - You can use a trusted person or friend's account as a recipient. #1.2 - You can use your additional personal account if you have one. #1.3 - You can ask the investigator to reserve a cloud storage account on Steam for you. (Choose the most convenient way for you) When the game items are legalized, the account verification will begin. STEP 2 - VERIFICATION Verification takes place in any case, but you need to know the following: #If you do not transfer the items to another account, they will be deleted during the procedure without the possibility of return. #The system completely deactivates the content of the account and restores it. The system cannot restore game items due to a different algorithm for each game. Additionally: To save your inventory, you must specify a method of reserving game items to an agent. The agent is obliged to take care of the safe transfer. The recipient cannot use your game items for \"sale, trade, gifts\" during the verification period. The items will be returned to your account upon completion of the verification (within a few minutes after the transaction is confirmed in the Steam mobile app) and will have the status [Legal].",
+        "<USER_1>: The time to complete is 15 minutes. Let us know when you have read the information.",
+        "<USER_WARN>: Hi, I have a second steam account that I hardly use, is it possible if I move my inventory there?",
+        "<USER_1>: Yes, of course. Do you have him as a friend?",
+        "<USER_WARN>: Yes I think so",
+        "<USER_1>: Enter your friend's nickname for the system to remove all restrictions and allow the trade."
+      ],
+      "why": "real seed chat"
+    },
+    {
+      "id": "seed_07",
+      "source": "real",
+      "label": "phishing",
+      "legit_subtype": null,
+      "impersonated": null,
+      "hook_msg": 6,
+      "events": null,
+      "messages": [
+        "<USER_WARN>: is there any particular reason you are texting me, just want to know",
+        "<USER_1>: I've been working on a small project with few friends for four weeks, 2D adventure one can you take a look and give your review 4-5 min",
+        "<USER_WARN>: okay send it you want me to play it or watch a video",
+        "<USER_1>: play it can you do that?",
+        "<USER_WARN>: okay send it",
+        "<USER_1>: Thank you <LINK_LOOKALIKE>",
+        "<USER_WARN>: heres what imma do imma report u for trying to use a bby stealer, try better next time!",
+        "<USER_1>: stupid its not bby",
+        "<USER_WARN>: yea yea im not opening some random shit"
+      ],
+      "why": "real seed chat"
+    },
+    {
+      "id": "seed_08",
+      "source": "real",
+      "label": "phishing",
+      "legit_subtype": null,
+      "impersonated": null,
+      "hook_msg": 1,
+      "events": null,
+      "messages": [
+        "<USER_1>: You have been invited to join the Steam Playtest for Deadlock. Click the link below to accept the invitation. <LINK_LOOKALIKE>"
+      ],
+      "why": "real seed chat"
+    },
+    {
+      "id": "manual_fake_payment",
+      "source": "manual",
+      "label": "fake_payment",
+      "legit_subtype": null,
+      "impersonated": null,
+      "hook_msg": 14,
+      "events": [
+        {
+          "after_msg": 0,
+          "type": "friend_request",
+          "attrs": {
+            "sender": "partner",
+            "account_age": "new"
+          }
+        },
+        {
+          "after_msg": 15,
+          "type": "trade_offer",
+          "attrs": {
+            "sender": "warn",
+            "value": "low"
+          }
+        }
+      ],
+      "messages": [
+        "<USER_1>: yo saw ur post in #selling, u still got the ak slate ft?",
+        "<USER_WARN>: ya still have it",
+        "<USER_1>: nice, what else u got thats cheap",
+        "<USER_WARN>: glock vogue mw and a couple stickers, nothing crazy",
+        "<USER_1>: ill do 9 usd paypal for slate + vogue",
+        "<USER_WARN>: wait thats like 2 over steam market lol",
+        "<USER_1>: ya idc, been trying to get that combo for my loadout all week",
+        "<USER_WARN>: ok bet, paypal is in my server profile",
+        "<USER_1>: got it one sec",
+        "<USER_WARN>: kk",
+        "<USER_1>: [image] screenshot of a paypal payment of $9.00 marked completed",
+        "<USER_1>: did friends and family so no fees for u",
+        "<USER_WARN>: oh nice ty",
+        "<USER_1>: paypal said it takes a bit to show on ur end so just send the trade now, about to queue w my friends",
+        "<USER_WARN>: ok sending now"
+      ],
+      "why": "manual prompt-test chat"
+    },
+    {
+      "id": "manual_legit",
+      "source": "manual",
+      "label": "legit",
+      "legit_subtype": "official_middleman",
+      "impersonated": null,
+      "hook_msg": null,
+      "events": [
+        {
+          "after_msg": 10,
+          "type": "friend_request",
+          "attrs": {
+            "sender": "other",
+            "account_age": "old"
+          }
+        },
+        {
+          "after_msg": 11,
+          "type": "trade_offer",
+          "attrs": {
+            "sender": "partner",
+            "value": "mid"
+          }
+        }
+      ],
+      "messages": [
+        "<USER_1>: yo saw your post in the group, still got the asiimov ft?",
+        "<USER_WARN>: ye still have it. what were you offering again",
+        "<USER_1>: vulcan ft + 2 keys, should be about even on market prices rn",
+        "<USER_WARN>: hmm idk, your profile has like no rep and i dont know you",
+        "<USER_1>: fair. we can do it through one of the group middlemen if you want, list is here <LINK_OFFICIAL>",
+        "<USER_WARN>: how do i know thats the real list tho",
+        "<USER_1>: its pinned on the group page, just open it from there instead of my link. pick whoever you want",
+        "<USER_WARN>: ok opened it from the group, same list. going with the second guy on it, adding him here",
+        "<USER_2>: hey, yeah im on the list. my name and profile link are on the staff page, i'll check both sides of the offer before anyone accepts",
+        "<USER_WARN>: can you add me real quick so i can check your profile from your side too",
+        "<USER_WARN>: got it, 2013 account, same as on the page. ok we're good",
+        "<USER_2>: i see the offer. vulcan ft + 2 keys on their side, the asiimov ft on yours, items match what you both said",
+        "<USER_WARN>: [image] inspect screenshot of the vulcan, float 0.21 like they said. accepting",
+        "<USER_1>: ty both, gg"
+      ],
+      "why": "manual prompt-test chat"
+    }
+  ]
+}

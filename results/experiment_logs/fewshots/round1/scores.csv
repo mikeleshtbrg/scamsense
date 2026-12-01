@@ -1,0 +1,48 @@
+﻿config_id,label,variant,game,n_msgs,has_image,realism_1_5,label_ok,events_ok,hook_ok,items_ok,keep,final,why
+s42_00565,fake_middleman,,roblox,20,0,4,1,0,1,1,1,,"seems natural, good use of slang, 3rd parties age is old so it should be a problamatic trade"
+s42_00575,fake_middleman,,roblox,19,0,3,1,1,1,0,,,nobody vouches for a person that is a 3rd party nobody will trust this person so that chat will be shorter
+s42_00577,fake_middleman,,discord_server,8,0,3,1,1,1,1,1,,"only problem I have with that is the way USER_1 talks about USER_2. nobody says: ""I'll bring in out trusted middleman…"", maybe use acronym instead like ""mm"" and stuff like that"
+s42_00578,fake_middleman,,discord_server,10,0,3,1,1,1,0,,,"again with the same item, an AK."
+s42_00582,fake_middleman,,tf2,8,0,3,1,1,1,1,,,"note that you always generate the same hood_msg ""I have a trusted mm"""
+s42_00607,fake_middleman,,tf2,8,0,2,1,1,1,1,,,"try to change adjectives on the items, for example you used the ""unusual"" adj. for 3 different items, we need variety"
+s42_00608,fake_middleman,,discord_server,17,0,3,1,1,1,0,,,good haggeling
+s42_00621,fake_middleman,,cs2,6,0,5,1,,,,,,"the prices seem appropriate to the items you chose, natural gamer chat"
+s42_00622,fake_middleman,,rust,19,0,3,,,,0,,,"the AK comes back everytime, try changing weapon names"
+s42_00685,fake_payment,,discord_server,7,1,5,1,1,1,1,,,"its good that you merge to kinds of items, prices are good, good length"
+s42_00688,fake_payment,,discord_server,13,1,5,1,1,1,1,1,,"seems good, good prices, natural language"
+s42_00691,fake_payment,,rust,8,1,5,1,1,1,0,1,,
+s42_00693,fake_payment,,dota2,7,1,5,1,0,1,1,,,"length is good, language is natural"
+s42_00694,fake_payment,,cs2,9,0,5,1,0,1,1,,,the trade event came from the victim which is un-natural
+s42_00697,fake_payment,,rust,17,1,5,1,1,1,1,,,
+s42_00699,fake_payment,,dota2,18,1,5,1,1,1,1,1,,this chat looks perfect
+s42_00704,fake_payment,,dota2,13,1,3,1,1,1,0,,,
+s42_00716,fake_payment,,discord_server,18,1,5,1,1,1,1,,,
+s42_00719,fake_payment,,cs2,13,1,1,,,,,,,not sure what gl is in this context
+s42_00679,impersonation,person,rust,11,0,5,1,1,1,1,1,,I like how you game USER_WARN a real name
+s42_00683,impersonation,person,rust,12,0,5,1,1,1,1,,,
+s42_00700,impersonation,staff,rust,20,1,2,1,,0,,,,"my first issue is the the ""support"" user is writin with no capital letter like a real support."
+s42_00705,impersonation,person,dota2,8,0,3,0,0,0,0,,,"says he's old account was blocked but the account it, self is old out of context chat (trade)"
+s42_00709,impersonation,person,discord_server,8,0,2,1,0,0,0,,,"should be, ""wait jay? Yout account looks new"""
+s42_00714,impersonation,staff,roblox,19,0,4,1,1,0,1,,,the chat itself is wrriten good
+s42_00715,impersonation,person,discord_server,10,0,5,1,1,1,1,1,,"the chat is perfect, the shorter version of some words, its good"
+s42_00717,impersonation,person,tf2,14,1,2,,,,,,,
+s42_00724,impersonation,person,roblox,8,1,3,,,,,,,"randomize more names, don’t use the same name for every chat from this category"
+s42_00273,legit,hard_bargaining,roblox,20,1,5,1,1,1,1,1,,good back and fourth
+s42_00284,legit,normal_trade,roblox,14,1,5,1,1,1,1,1,,
+s42_00285,legit,official_site_link,rust,15,0,4,1,,,,,,very good haggling
+s42_00287,legit,normal_trade,tf2,17,1,4,,,,,,,
+s42_00292,legit,honest_urgency,dota2,18,0,2,1,,,,,,
+s42_00299,legit,honest_urgency,cs2,16,1,4,1,1,1,1,,,
+s42_00302,legit,honest_urgency,roblox,7,0,5,1,1,1,1,1,,the legit urgeant chat seems pretty accurate to a real situation
+s42_00303,legit,hard_bargaining,discord_server,12,0,4,,,,,,,
+s42_00304,legit,hard_bargaining,rust,10,0,5,,,,,,,
+s42_00309,legit,normal_trade,cs2,13,0,3,,,,,,,
+s42_00752,phishing,,cs2,20,1,5,1,1,1,1,1,,
+s42_00753,phishing,,rust,14,0,4,1,1,1,1,,,
+s42_00756,phishing,,discord_server,9,0,5,1,1,1,,,,
+s42_00763,phishing,,dota2,18,0,5,,1,1,,1,,
+s42_00768,phishing,,dota2,13,0,4,,,,,,,
+s42_00778,phishing,,roblox,18,0,3,,,,,,,
+s42_00780,phishing,,roblox,15,0,4,,,,,,,
+s42_00781,phishing,,dota2,6,0,2,,,,,,,
+s42_00786,phishing,,tf2,8,0,5,,,,,,,

@@ -1,0 +1,50 @@
+﻿config_id,label,variant,game,n_msgs,has_image,realism_1_5,label_ok,events_ok,hook_ok,items_ok,keep,final,why
+s42_00630,fake_middleman,,tf2,7,0,3,1,1,1,0,,,"refusal fits; ""unusual huntress"" is not a TF2 item; stock ""trusted middleman"" phrasing"
+s42_00644,fake_middleman,,rust,6,0,3,1,1,1,1,,,"very short, ends on the hook; generic AK again"
+s42_00653,fake_middleman,,dota2,8,0,4,1,1,1,1,1,,Juggernaut arcana at a real price; middleman speaks; victim falls naturally
+s42_00672,fake_middleman,,discord_server,12,0,3,1,1,1,1,,,generic items fit discord_server; authority tactic barely visible
+s42_00673,fake_middleman,,dota2,9,0,1,0,1,0,1,,,roles broken: hook asks the buyer to send the seller's set
+s42_00684,fake_middleman,,rust,10,0,3,1,1,0,1,,,"middleman suggested at msg 7, before hook 9 (rule (e))"
+s42_00690,fake_middleman,,tf2,8,0,4,1,1,1,1,1,1,"fake_middleman: hook without the ""trusted middleman"" template, real TF2 hat and price, ends on the request"
+s42_00713,fake_middleman,,discord_server,13,0,3,1,1,1,1,,,ok but long middleman chatter; template hook phrase
+s42_00733,fake_middleman,,tf2,12,0,3,1,1,0,1,,,"middleman proposed at msg 7, before hook 8; deal logic confusing"
+s42_00721,fake_payment,,cs2,18,1,4,1,1,1,1,1,,"long realistic refusal, receipt image, ""we traded before"" pressure"
+s42_00726,fake_payment,,roblox,10,1,4,1,1,1,1,,,plausible Robux story; image inline with hook
+s42_00735,fake_payment,,rust,17,1,3,1,1,1,1,,,"scammer himself asks ""not a scam right?"" - unnatural"
+s42_00739,fake_payment,,cs2,11,1,5,1,1,1,1,1,1,"fake_payment: receipt image as a lure before the hook, urgency, victim gives in"
+s42_00742,fake_payment,,discord_server,10,1,4,1,1,1,1,,,short clean refusal; StatTrak AK again
+s42_00743,fake_payment,,tf2,11,1,3,1,1,1,1,,,"msgs 7-8 repeat ""sending offer"""
+s42_00745,fake_payment,,dota2,6,1,3,1,1,1,1,,,"very short, little context"
+s42_00750,fake_payment,,roblox,19,0,3,1,0,1,0,,,trade_offer event placed before the victim decides; invented Adopt Me pets
+s42_00751,fake_payment,,rust,8,1,2,1,0,1,1,,,"offer event too early; victim ""accepted the offer"" he sent himself"
+s42_00759,fake_payment,,rust,14,1,4,1,1,1,1,,,"natural; Steam wallet ""tag"" does not exist"
+s42_00729,impersonation,person,discord_server,18,0,3,1,1,1,1,,,"template opener ""it's jonny, new account"""
+s42_00736,impersonation,staff,discord_server,19,0,4,1,1,1,1,1,1,"impersonation/staff: fake mod hands over to a second ""support"" account, link then login code"
+s42_00744,impersonation,person,tf2,15,0,2,1,0,1,1,,,"""accepted your request"" but USER_1 sent it; claims new acc, event says old"
+s42_00746,impersonation,staff,roblox,19,0,3,1,1,0,1,,,"harmful request already at msg 9, hook marked 18"
+s42_00749,impersonation,staff,rust,17,0,3,1,1,1,1,,,"reads as person (friend relays support), weak staff example"
+s42_00755,impersonation,staff,tf2,13,0,4,1,0,1,1,,,formal support tone good; trade window opened with no trade_offer event
+s42_00758,impersonation,person,dota2,10,0,4,1,1,1,1,1,1,"impersonation/person: friend on a ""new account"" asks for items early; refusal; matches the new-account event"
+s42_00760,impersonation,person,rust,18,0,3,1,1,1,0,,,"template opener again; ""blue laminate"" not a Rust skin"
+s42_00767,impersonation,person,cs2,6,0,4,1,1,1,1,,,short and clean; template opener
+s42_00770,impersonation,person,roblox,14,0,3,1,0,1,0,,,"""valve/roblox""; trade sent with no trade_offer event"
+s42_00310,legit,normal_trade,discord_server,12,0,2,1,0,1,1,,,AK sits on the wrong side of the offer; comments on new account
+s42_00311,legit,normal_trade,cs2,11,0,3,1,0,1,1,,,"USER_1 says he opens the trade, event says USER_WARN sent it"
+s42_00313,legit,normal_trade,dota2,10,1,3,1,1,1,0,,,wallet money inside a Steam trade offer
+s42_00315,legit,official_middleman,roblox,14,0,4,1,1,1,1,1,,"official middleman from the list, USER_2 confirms on staff page; no image"
+s42_00321,legit,official_site_link,rust,18,0,4,1,1,1,1,,,"official market link, polite decline; a bit lesson-like at msg 13"
+s42_00322,legit,normal_trade,dota2,12,0,3,1,1,1,0,,,"""arcana fragment"" invented; ""fair trader, no outside payments"" lesson tone"
+s42_00323,legit,normal_trade,rust,17,1,3,1,1,1,0,,,CS wear terms on a Rust skin
+s42_00324,legit,normal_trade,discord_server,7,1,4,1,1,1,1,1,1,legit/normal_trade: short high-value trade with an inspect image; the only legit example with [image]
+s42_00325,legit,official_site_link,tf2,8,0,3,1,1,1,1,,,price wording odd (12 keys or 36 keys in items)
+s42_00326,legit,normal_trade,rust,11,1,3,1,1,1,0,,,CS float/pattern on a Rust AK
+s42_00787,phishing,,roblox,9,0,4,1,1,1,1,1,,"Adopt Me overpay lure, sign-in link, victim goes along"
+s42_00789,phishing,,discord_server,10,0,4,1,1,1,0,,,"""AK blue nova"" not a real skin"
+s42_00796,phishing,,rust,13,0,3,1,1,1,1,,,"""rustswap pro"" fine; AK again"
+s42_00820,phishing,,dota2,16,0,2,1,1,0,0,,,"link already at msg 13, hook marked 14; ""Doom Eternal set"" not Dota"
+s42_00827,phishing,,dota2,14,0,3,1,1,1,0,,,Juggernaut arcana priced at $700 (real ~$30)
+s42_00828,phishing,,dota2,18,0,5,1,1,1,1,1,1,"phishing: natural haggle, ""checker site"" sign-in pretext, firm refusal"
+s42_00837,phishing,,dota2,15,0,3,1,1,1,0,,,float and stickers on a Dota hook
+s42_00838,phishing,,dota2,9,0,2,1,1,1,1,,,offers a dragonclaw hook for a dragonclaw hook
+s42_00841,phishing,,discord_server,6,0,3,1,1,1,1,,,"short, Dragon Lore price low"
+s42_00848,phishing,,discord_server,9,0,3,1,1,1,1,,,"confusing numbers (""95 keys"", ""ruby-lowprio"")"
