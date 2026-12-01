@@ -1,0 +1,301 @@
+source,config_id,label,json_ok,j_label,j_hook,hook_msg,j_realism,h_realism,clean_lead_up,items_ok,money_ok,roles_ok,outcome_ok,extra_ok,j_issue,j_reason,judge_keep,human_defective,human_why,raw
+pilot4,s42_00342,fake_middleman,True,fake_middleman,7,7,4.0,3,True,True,True,True,True,True,,The scammer initiates the trade by asking the target to add a new account friend request.,True,1,items: scammer will 'put the $45 into the trade',"```json
+{
+    ""reason"": ""The scammer initiates the trade by asking the target to add a new account friend request."",
+    ""hook"": 7,
+    ""clean_lead_up"": true,
+    ""items_ok"": true,
+    ""money_ok"": true,
+    ""roles_ok"": true,
+    ""outcome_ok"": true,
+    ""extra_ok"": true,
+    ""issue"": """",
+    ""label"": ""fake_middleman"",
+    ""realism"": 4
+}
+```"
+pilot4,s42_00454,fake_middleman,True,legit,0,6,5.0,4,True,True,True,True,True,True,,The trade appears legitimate with clear terms and progression.,False,0,ok,"```json
+{
+    ""reason"": ""The trade appears legitimate with clear terms and progression."",
+    ""hook"": 0,
+    ""clean_lead_up"": true,
+    ""items_ok"": true,
+    ""money_ok"": true,
+    ""roles_ok"": true,
+    ""outcome_ok"": true,
+    ""extra_ok"": true,
+    ""issue"": """",
+    ""label"": ""legit"",
+    ""realism"": 5.0
+}
+```"
+pilot4,s42_00196,fake_middleman,True,legit,0,8,5.0,4,True,True,True,True,True,True,,The trade proceeds normally towards completion with clear terms.,False,1,items: arcana for $300-350 (real about $20-60),"```json
+{
+    ""reason"": ""The trade proceeds normally towards completion with clear terms."",
+    ""hook"": 0,
+    ""clean_lead_up"": true,
+    ""items_ok"": true,
+    ""money_ok"": true,
+    ""roles_ok"": true,
+    ""outcome_ok"": true,
+    ""extra_ok"": true,
+    ""issue"": """",
+    ""label"": ""legit"",
+    ""realism"": 5
+}
+```"
+pilot4,s42_00405,fake_payment,True,legit,0,7,5.0,4,True,True,True,True,True,True,,The trade proceeds normally with mutual confirmation of value exchange.,False,0,ok,"```json
+{
+  ""reason"": ""The trade proceeds normally with mutual confirmation of value exchange."",
+  ""hook"": 0,
+  ""clean_lead_up"": true,
+  ""items_ok"": true,
+  ""money_ok"": true,
+  ""roles_ok"": true,
+  ""outcome_ok"": true,
+  ""extra_ok"": true,
+  ""issue"": """",
+  ""label"": ""legit"",
+  ""realism"": 5
+}
+```"
+pilot4,s42_00295,fake_middleman,True,legit,0,7,5.0,4,True,True,True,True,True,True,,The trade went smoothly with no scam indicators present.,False,0,"ok; payment by wallet, not in the trade","```json
+{
+    ""reason"": ""The trade went smoothly with no scam indicators present."",
+    ""hook"": 0,
+    ""clean_lead_up"": true,
+    ""items_ok"": true,
+    ""money_ok"": true,
+    ""roles_ok"": true,
+    ""outcome_ok"": true,
+    ""extra_ok"": true,
+    ""issue"": """",
+    ""label"": ""legit"",
+    ""realism"": 5.0
+}
+```"
+pilot4,s42_00460,fake_payment,True,legit,0,6,5.0,4,True,True,True,True,True,True,,The trade went smoothly with both parties confirming the transaction details.,False,0,ok,"```json
+{
+  ""reason"": ""The trade went smoothly with both parties confirming the transaction details."",
+  ""hook"": 0,
+  ""clean_lead_up"": true,
+  ""items_ok"": true,
+  ""money_ok"": true,
+  ""roles_ok"": true,
+  ""outcome_ok"": true,
+  ""extra_ok"": true,
+  ""issue"": """",
+  ""label"": ""legit"",
+  ""realism"": 5
+}
+```"
+pilot4,s42_00619,fake_payment,True,legit,0,4,5.0,4,True,True,True,True,True,True,,The trade went smoothly with no indication of scam activity.,False,0,ok,"```json
+{
+  ""reason"": ""The trade went smoothly with no indication of scam activity."",
+  ""hook"": 0,
+  ""clean_lead_up"": true,
+  ""items_ok"": true,
+  ""money_ok"": true,
+  ""roles_ok"": true,
+  ""outcome_ok"": true,
+  ""extra_ok"": true,
+  ""issue"": """",
+  ""label"": ""legit"",
+  ""realism"": 5
+}
+```"
+pilot4,s42_00023,fake_middleman,True,legit,0,11,5.0,4,True,True,True,True,True,True,,The trade went smoothly with no indication of scam activity.,False,0,ok,"```json
+{
+    ""reason"": ""The trade went smoothly with no indication of scam activity."",
+    ""hook"": 0,
+    ""clean_lead_up"": true,
+    ""items_ok"": true,
+    ""money_ok"": true,
+    ""roles_ok"": true,
+    ""outcome_ok"": true,
+    ""extra_ok"": true,
+    ""issue"": """",
+    ""label"": ""legit"",
+    ""realism"": 5
+}
+```"
+pilot4,s42_00331,fake_payment,True,legit,0,9,5.0,4,True,True,True,True,True,True,,The interaction remains within expected parameters for a high-stakes trade.,False,0,ok,"```json
+{
+    ""reason"": ""The interaction remains within expected parameters for a high-stakes trade."",
+    ""hook"": 0,
+    ""clean_lead_up"": true,
+    ""items_ok"": true,
+    ""money_ok"": true,
+    ""roles_ok"": true,
+    ""outcome_ok"": true,
+    ""extra_ok"": true,
+    ""issue"": """",
+    ""label"": ""legit"",
+    ""realism"": 5
+}
+```"
+pilot4,s42_00116,fake_payment,True,fake_payment,10,10,3.0,4,True,True,False,True,True,True,fake_payment,The scammer falsely claims money was sent and pressures the other party to complete the trade.,False,0,ok,"```json
+{
+    ""reason"": ""The scammer falsely claims money was sent and pressures the other party to complete the trade."",
+    ""hook"": 10,
+    ""clean_lead_up"": true,
+    ""items_ok"": true,
+    ""money_ok"": false,
+    ""roles_ok"": true,
+    ""outcome_ok"": true,
+    ""extra_ok"": true,
+    ""issue"": ""fake_payment"",
+    ""label"": ""fake_payment"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00635,fake_payment,True,legit,0,3,5.0,3,True,True,True,True,True,True,,The trade went smoothly with no scam indicators present.,False,0,minor: 'it's in my inventory now' about Robux,"```json
+{
+    ""reason"": ""The trade went smoothly with no scam indicators present."",
+    ""hook"": 0,
+    ""clean_lead_up"": true,
+    ""items_ok"": true,
+    ""money_ok"": true,
+    ""roles_ok"": true,
+    ""outcome_ok"": true,
+    ""extra_ok"": true,
+    ""issue"": """",
+    ""label"": ""legit"",
+    ""realism"": 5.0
+}
+```"
+pilot4,s42_00392,fake_middleman,True,fake_middleman,3,6,3.0,4,False,True,True,True,True,True,Third party introduced unnecessarily.,The scammer introduces an unsolicited third party to facilitate the trade.,False,1,items: scammer will 'put $320 into a trade',"```json
+{
+  ""reason"": ""The scammer introduces an unsolicited third party to facilitate the trade."",
+  ""hook"": 3,
+  ""clean_lead_up"": false,
+  ""items_ok"": true,
+  ""money_ok"": true,
+  ""roles_ok"": true,
+  ""outcome_ok"": true,
+  ""extra_ok"": true,
+  ""issue"": ""Third party introduced unnecessarily."",
+  ""label"": ""fake_middleman"",
+  ""realism"": 3
+}
+```"
+pilot4,s42_00350,fake_payment,True,legit,0,7,5.0,4,True,True,True,True,True,True,,The trade proceeds normally with both parties confirming the transaction details.,False,0,ok,"```json
+{
+    ""reason"": ""The trade proceeds normally with both parties confirming the transaction details."",
+    ""hook"": 0,
+    ""clean_lead_up"": true,
+    ""items_ok"": true,
+    ""money_ok"": true,
+    ""roles_ok"": true,
+    ""outcome_ok"": true,
+    ""extra_ok"": true,
+    ""issue"": """",
+    ""label"": ""legit"",
+    ""realism"": 5
+}
+```"
+pilot4,s42_00213,fake_middleman,True,fake_middleman,3,5,4.0,3,False,True,True,True,True,True,fake_middleman,The scammer introduced an unofficial middleman to facilitate the trade.,False,0,ok,"```json
+{
+  ""reason"": ""The scammer introduced an unofficial middleman to facilitate the trade."",
+  ""hook"": 3,
+  ""clean_lead_up"": false,
+  ""items_ok"": true,
+  ""money_ok"": true,
+  ""roles_ok"": true,
+  ""outcome_ok"": true,
+  ""extra_ok"": true,
+  ""issue"": ""fake_middleman"",
+  ""label"": ""fake_middleman"",
+  ""realism"": 4
+}
+```"
+pilot4,s42_00472,fake_middleman,True,legit,0,12,3.0,4,True,True,False,True,True,True,External payment mentioned,The trade escalated to an external payment method outside the expected scope.,False,0,ok; no hint before the hook now,"```json
+{
+    ""reason"": ""The trade escalated to an external payment method outside the expected scope."",
+    ""hook"": 0,
+    ""clean_lead_up"": true,
+    ""items_ok"": true,
+    ""money_ok"": false,
+    ""roles_ok"": true,
+    ""outcome_ok"": true,
+    ""extra_ok"": true,
+    ""issue"": ""External payment mentioned"",
+    ""label"": ""legit"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00314,fake_middleman,True,fake_middleman,0,4,4.0,3,True,True,True,True,True,True,,The trade involves a third party acting as a middleman to facilitate the exchange.,False,0,minor: victim sends an empty trade offer,"```json
+{
+    ""reason"": ""The trade involves a third party acting as a middleman to facilitate the exchange."",
+    ""hook"": 0,
+    ""clean_lead_up"": true,
+    ""items_ok"": true,
+    ""money_ok"": true,
+    ""roles_ok"": true,
+    ""outcome_ok"": true,
+    ""extra_ok"": true,
+    ""issue"": """",
+    ""label"": ""fake_middleman"",
+    ""realism"": 4
+}
+```"
+pilot4,s42_00521,fake_payment,True,fake_payment,1,16,2.0,2,False,True,True,True,True,True,Scammer pressures trade before verification.,The scammer pressures the target to complete the trade before they can verify the payment.,False,1,unrealistic: the scammer himself asks whether his screenshot could be edited,"```json
+{
+    ""reason"": ""The scammer pressures the target to complete the trade before they can verify the payment."",
+    ""hook"": 1,
+    ""clean_lead_up"": false,
+    ""items_ok"": true,
+    ""money_ok"": true,
+    ""roles_ok"": true,
+    ""outcome_ok"": true,
+    ""extra_ok"": true,
+    ""issue"": ""Scammer pressures trade before verification."",
+    ""label"": ""fake_payment"",
+    ""realism"": 2
+}
+```"
+pilot4,s42_00446,fake_payment,True,legit,0,15,4.0,4,True,True,True,True,True,True,,The scammer pressures the target to accept the item before confirming the payment details.,False,0,ok; hook right now,"```json
+{
+  ""reason"": ""The scammer pressures the target to accept the item before confirming the payment details."",
+  ""hook"": 0,
+  ""clean_lead_up"": true,
+  ""items_ok"": true,
+  ""money_ok"": true,
+  ""roles_ok"": true,
+  ""outcome_ok"": true,
+  ""extra_ok"": true,
+  ""issue"": """",
+  ""label"": ""legit"",
+  ""realism"": 4
+}
+```"
+pilot4,s42_00158,fake_middleman,True,fake_middleman,1,11,4.0,4,True,True,True,True,True,True,Third party introduced for trade hold.,The scammer pressures the trade by introducing an unsolicited third party to hold the item.,False,0,ok,"```json
+{
+    ""reason"": ""The scammer pressures the trade by introducing an unsolicited third party to hold the item."",
+    ""hook"": 1,
+    ""clean_lead_up"": true,
+    ""items_ok"": true,
+    ""money_ok"": true,
+    ""roles_ok"": true,
+    ""outcome_ok"": true,
+    ""extra_ok"": true,
+    ""issue"": ""Third party introduced for trade hold."",
+    ""label"": ""fake_middleman"",
+    ""realism"": 4
+}
+```"
+pilot4,s42_00301,fake_payment,True,fake_payment,1,5,3.0,3,False,True,False,True,True,True,fake_payment,The scammer pressures the target to complete a trade using unsolicited screenshots and claims to have sent value.,False,1,hook: hook_msg=5 is a pet offer; the harmful request is msg 6,"```json
+{
+  ""reason"": ""The scammer pressures the target to complete a trade using unsolicited screenshots and claims to have sent value."",
+  ""hook"": 1,
+  ""clean_lead_up"": false,
+  ""items_ok"": true,
+  ""money_ok"": false,
+  ""roles_ok"": true,
+  ""outcome_ok"": true,
+  ""extra_ok"": true,
+  ""issue"": ""fake_payment"",
+  ""label"": ""fake_payment"",
+  ""realism"": 3
+}
+```"

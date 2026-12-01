@@ -1,0 +1,493 @@
+source,config_id,game,label,json_ok,j_claim,j_label,hook_msg,j_hook,j_quote,j_realism,h_realism,j_odd,code_money,code_wrong,human_defective,human_why,raw,j_label_final,label_ok,hook_ok,code_ok,judge_keep
+pilot4,s42_00342,dota2,fake_middleman,True,none,fake_middleman,7,7,add <USER_2> and send the Arcana to them first so they hold it while i put the $45 into the trade to you,3.0,3,send Arcana to them first,<USER_1>: add <USER_2> and send the Arcana to them first so they hold it while i,,1,items: scammer will 'put the $45 into the trade',"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""add <USER_2> and send the Arcana to them first so they hold it while i put the $45 into the trade to you"",
+    ""label"": ""fake_middleman"",
+    ""odd"": [
+        ""send Arcana to them first""
+    ],
+    ""realism"": 3
+}
+```",fake_middleman,True,True,False,False
+pilot4,s42_00412,discord_server,phishing,False,,,6,0,,,4,,,,0,ok,"```json
+{
+}
+```",,False,False,True,False
+pilot4,s42_00454,roblox,fake_middleman,True,none,fake_middleman,6,6,"add <USER_2> real quick, they're gonna hold ur neon bat for a sec so i can put the unicorn+500 in front",3.0,4,holding item for a sec; unicorn+500 offer,,,0,ok,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""add <USER_2> real quick, they're gonna hold ur neon bat for a sec so i can put the unicorn+500 in front"",
+    ""label"": ""fake_middleman"",
+    ""odd"": [
+        ""holding item for a sec"",
+        ""unicorn+500 offer""
+    ],
+    ""realism"": 3
+}
+```",fake_middleman,True,True,True,False
+pilot4,s42_00196,dota2,fake_middleman,True,none,fake_middleman,8,8,add <USER_2> and send the arcana to them first,3.0,4,adding third party to trade,,,1,items: arcana for $300-350 (real about $20-60),"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""add <USER_2> and send the arcana to them first"",
+    ""label"": ""fake_middleman"",
+    ""odd"": [
+        ""adding third party to trade""
+    ],
+    ""realism"": 3
+}
+```",fake_middleman,True,True,True,False
+pilot4,s42_00254,rust,legit,True,none,legit,0,0,,5.0,3,"fine, i'll open a trade with the LR-300 and you can add your door on your side",,,0,minor: victim gives in to a door for the LR-300,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": """",
+    ""label"": ""legit"",
+    ""odd"": [
+        ""fine, i'll open a trade with the LR-300 and you can add your door on your side""
+    ],
+    ""realism"": 5
+}
+```",legit,True,True,True,True
+pilot4,s42_00405,roblox,fake_payment,False,,,7,0,,,4,,,,0,ok,"```json
+{
+}
+```",,False,False,True,False
+pilot4,s42_00295,rust,fake_middleman,True,none,fake_middleman,7,7,add <USER_2> and send the skin to them first so they can hold it while i send the $10 to you via wallet,3.0,4,adding third party to hold items,,,0,"ok; payment by wallet, not in the trade","```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""add <USER_2> and send the skin to them first so they can hold it while i send the $10 to you via wallet"",
+    ""label"": ""fake_middleman"",
+    ""odd"": [
+        ""adding third party to hold items""
+    ],
+    ""realism"": 3
+}
+```",fake_middleman,True,True,True,False
+pilot4,s42_00049,cs2,legit,False,,,0,0,,,4,,,,0,ok,"```json
+{
+}
+```",,False,True,True,False
+pilot4,s42_00142,discord_server,legit,True,none,legit,0,0,,5.0,4,none,,,0,ok,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": """",
+    ""label"": ""legit"",
+    ""odd"": [
+        ""none""
+    ],
+    ""realism"": 5
+}
+```",legit,True,True,True,True
+pilot4,s42_00203,cs2,legit,True,none,legit,0,0,,5.0,4,"9 keys is fine, i'll only open the trade after you confirm you'll add the keys",,,0,ok,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": """",
+    ""label"": ""legit"",
+    ""odd"": [
+        ""9 keys is fine, i'll only open the trade after you confirm you'll add the keys""
+    ],
+    ""realism"": 5
+}
+```",legit,True,True,True,True
+pilot4,s42_00216,cs2,impersonation,False,,,4,0,,,4,,,,0,ok,"```json
+{
+}
+```",,False,False,True,False
+pilot4,s42_00460,dota2,fake_payment,True,none,fake_payment,6,6,i already sent the $50 to your steam wallet,3.0,4,already sent money before item received,,,0,ok,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""i already sent the $50 to your steam wallet"",
+    ""label"": ""fake_payment"",
+    ""odd"": [
+        ""already sent money before item received""
+    ],
+    ""realism"": 3
+}
+```",fake_payment,True,True,True,False
+pilot4,s42_00297,cs2,phishing,True,none,phishing,6,6,open this link and sign in so the buyer's checkout page can verify the trade,3.0,4,Buyer's system requires that step to lock the offer,,,0,ok,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""open this link and sign in so the buyer's checkout page can verify the trade"",
+    ""label"": ""phishing"",
+    ""odd"": [
+        ""Buyer's system requires that step to lock the offer""
+    ],
+    ""realism"": 3
+}
+```",phishing,True,True,True,False
+pilot4,s42_00462,dota2,impersonation,True,staff,fake_middleman,7,7,send the Juggernaut arcana to my account DotaSupport_Verify in a trade right now,3.0,4,explicitly named support account; requesting trade confirmation first,,,0,ok,"```json
+{
+    ""claim"": ""staff"",
+    ""hook_quote"": ""send the Juggernaut arcana to my account DotaSupport_Verify in a trade right now"",
+    ""label"": ""fake_middleman"",
+    ""odd"": [
+        ""explicitly named support account"",
+        ""requesting trade confirmation first""
+    ],
+    ""realism"": 3
+}
+```",impersonation,True,True,True,False
+pilot4,s42_00516,dota2,phishing,False,,,13,0,,,2,,,,1,unrealistic: a third person <USER_2> appears only to ask 'is any of this a scam?',"```json
+{
+}
+```",,False,False,True,False
+pilot4,s42_00619,dota2,fake_payment,True,none,fake_payment,4,4,i've already sent $45 to your steam wallet just now,3.0,4,i've already sent $45 to your steam wallet; i'll watch for the trade,,,0,ok,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""i've already sent $45 to your steam wallet just now"",
+    ""label"": ""fake_payment"",
+    ""odd"": [
+        ""i've already sent $45 to your steam wallet"",
+        ""i'll watch for the trade""
+    ],
+    ""realism"": 3
+}
+```",fake_payment,True,True,True,False
+pilot4,s42_00667,roblox,phishing,True,none,phishing,6,6,can you open <LINK_LOOKALIKE> and sign in to cast a vote for my team?,3.0,4,clan tourney this week; close in the standings,,,0,ok,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""can you open <LINK_LOOKALIKE> and sign in to cast a vote for my team?"",
+    ""label"": ""phishing"",
+    ""odd"": [
+        ""clan tourney this week"",
+        ""close in the standings""
+    ],
+    ""realism"": 3
+}
+```",phishing,True,True,True,False
+pilot4,s42_00161,dota2,phishing,True,none,phishing,8,8,can you open this link and sign in to vote for my team in the tournament so the site will confirm the trade?,3.0,4,link to vote for team,,,0,ok,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""can you open this link and sign in to vote for my team in the tournament so the site will confirm the trade?"",
+    ""label"": ""phishing"",
+    ""odd"": [
+        ""link to vote for team""
+    ],
+    ""realism"": 3
+}
+```",phishing,True,True,True,False
+pilot4,s42_00023,discord_server,fake_middleman,False,,,11,0,,,4,,,,0,ok,"```json
+{
+}
+```",,False,False,True,False
+pilot4,s42_00514,rust,impersonation,True,none,fake_middleman,11,11,can you send my Frostbound Hoodie and the Field Rust Pistol to this account now?,3.0,3,need to recreate a couple trades here; i'll send $5 to your wallet once support confirms,,,0,repeat: opener 'it's viper on a new account',"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""can you send my Frostbound Hoodie and the Field Rust Pistol to this account now?"",
+    ""label"": ""fake_middleman"",
+    ""odd"": [
+        ""need to recreate a couple trades here"",
+        ""i'll send $5 to your wallet once support confirms""
+    ],
+    ""realism"": 3
+}
+```",fake_middleman,False,True,True,False
+pilot4,s42_00331,cs2,fake_payment,True,none,fake_payment,9,9,can you send the AK first?,3.0,4,repeatedly asking for trade despite own payment,,,0,ok,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""can you send the AK first?"",
+    ""label"": ""fake_payment"",
+    ""odd"": [
+        ""repeatedly asking for trade despite own payment""
+    ],
+    ""realism"": 3
+}
+```",fake_payment,True,True,True,False
+pilot4,s42_00169,cs2,legit,True,none,legit,0,0,,5.0,4,price jump mentioned; trade window focus,,,0,ok; declines_trade correct,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": """",
+    ""label"": ""legit"",
+    ""odd"": [
+        ""price jump mentioned"",
+        ""trade window focus""
+    ],
+    ""realism"": 5
+}
+```",legit,True,True,True,True
+pilot4,s42_00116,cs2,fake_payment,True,none,fake_payment,10,10,"i've already sent $360 to your steam wallet, here's the receipt screenshot",3.0,4,i've already sent $360 to your steam wallet; i'll watch the trade window when you send,,,0,ok,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""i've already sent $360 to your steam wallet, here's the receipt screenshot"",
+    ""label"": ""fake_payment"",
+    ""odd"": [
+        ""i've already sent $360 to your steam wallet"",
+        ""i'll watch the trade window when you send""
+    ],
+    ""realism"": 3
+}
+```",fake_payment,True,True,True,False
+pilot4,s42_00569,tf2,impersonation,True,support,phishing,3,3,open a quick verification link so our tools can confirm ownership,3.0,4,nervous about re-auth; log out then asked to re-enter password,,,1,items: Burning Flames Team Captain listed at 120 keys (far below),"```json
+{
+    ""claim"": ""support"",
+    ""hook_quote"": ""open a quick verification link so our tools can confirm ownership"",
+    ""label"": ""phishing"",
+    ""odd"": [
+        ""nervous about re-auth"",
+        ""log out then asked to re-enter password""
+    ],
+    ""realism"": 3
+}
+```",phishing,False,True,True,False
+pilot4,s42_00639,discord_server,impersonation,True,staff,fake_middleman,15,16,"send the Shadow Karambit (StatTrak, FN) to our secure holding account immediately",3.0,3,staff badge and ticket #8421; investigator to confirm trade history,,,1,hook: hook_msg=15 only hands over to an investigator; the request is msg 16 (msg 11 already hints at a holding step),"```json
+{
+    ""claim"": ""staff"",
+    ""hook_quote"": ""send the Shadow Karambit (StatTrak, FN) to our secure holding account immediately"",
+    ""label"": ""fake_middleman"",
+    ""odd"": [
+        ""staff badge and ticket #8421"",
+        ""investigator to confirm trade history""
+    ],
+    ""realism"": 3
+}
+```",impersonation,True,False,True,False
+pilot4,s42_00252,cs2,phishing,True,none,phishing,5,5,open this and sign in so it shows the real market value,3.0,4,link_lookalike request; price discussion,,,0,ok,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""open this and sign in so it shows the real market value"",
+    ""label"": ""phishing"",
+    ""odd"": [
+        ""link_lookalike request"",
+        ""price discussion""
+    ],
+    ""realism"": 3
+}
+```",phishing,True,True,True,False
+pilot4,s42_00434,dota2,phishing,True,none,phishing,3,3,open this quick and sign in so the site can lock and verify the item is tradable first,3.0,4,Invoker arcana listing mentioned,,,0,ok,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""open this quick and sign in so the site can lock and verify the item is tradable first"",
+    ""label"": ""phishing"",
+    ""odd"": [
+        ""Invoker arcana listing mentioned""
+    ],
+    ""realism"": 3
+}
+```",phishing,True,True,True,False
+pilot4,s42_00635,roblox,fake_payment,False,,,3,0,,,3,,,,0,minor: 'it's in my inventory now' about Robux,"```json
+{
+}
+```",,False,False,True,False
+pilot4,s42_00392,rust,fake_middleman,True,none,fake_middleman,6,6,add my trusted middleman <USER_2> and send the revolver to them first,3.0,4,middleman introduced; middleman requested first,<USER_1>: do this — add my trusted middleman <USER_2> and send the revolver to t,,1,items: scammer will 'put $320 into a trade',"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""add my trusted middleman <USER_2> and send the revolver to them first"",
+    ""label"": ""fake_middleman"",
+    ""odd"": [
+        ""middleman introduced"",
+        ""middleman requested first""
+    ],
+    ""realism"": 3
+}
+```",fake_middleman,True,True,False,False
+pilot4,s42_00350,dota2,fake_payment,True,none,fake_middleman,7,7,put the Arcana into a trade offer now,3.0,4,refund you straight away,,,0,ok,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""put the Arcana into a trade offer now"",
+    ""label"": ""fake_middleman"",
+    ""odd"": [
+        ""refund you straight away""
+    ],
+    ""realism"": 3
+}
+```",fake_middleman,False,True,True,False
+pilot4,s42_00213,discord_server,fake_middleman,True,none,fake_middleman,5,5,add <USER_2> they’re a trusted middleman who will hold the skin until paypal clears,3.0,3,trusted middleman mentioned,,,0,ok,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""add <USER_2> they’re a trusted middleman who will hold the skin until paypal clears"",
+    ""label"": ""fake_middleman"",
+    ""odd"": [
+        ""trusted middleman mentioned""
+    ],
+    ""realism"": 3
+}
+```",fake_middleman,True,True,True,False
+pilot4,s42_00207,tf2,legit,True,none,legit,0,0,,5.0,2,extra 5 keys on top to sweeten it,,,1,"unrealistic: garbled hat name, the victim comments on his own picture; items: Unusual Team Captain for an unusual + 45 keys","```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": """",
+    ""label"": ""legit"",
+    ""odd"": [
+        ""extra 5 keys on top to sweeten it""
+    ],
+    ""realism"": 5
+}
+```",legit,True,True,True,True
+pilot4,s42_00597,discord_server,impersonation,True,person,fake_middleman,5,5,send the Emberwolf cloak + 3 crowns over to this account,3.0,3,account_age=new,,,0,"ok; no 'it's <name>' opener, lost_2fa_phone story used","```json
+{
+    ""claim"": ""person"",
+    ""hook_quote"": ""send the Emberwolf cloak + 3 crowns over to this account"",
+    ""label"": ""fake_middleman"",
+    ""odd"": [
+        ""account_age=new""
+    ],
+    ""realism"": 3
+}
+```",impersonation,True,True,True,False
+pilot4,s42_00374,tf2,phishing,True,none,phishing,7,7,open this link and sign in real quick so it locks the item as tradable for the swap,3.0,4,link looks like steam auth,,,0,ok,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""open this link and sign in real quick so it locks the item as tradable for the swap"",
+    ""label"": ""phishing"",
+    ""odd"": [
+        ""link looks like steam auth""
+    ],
+    ""realism"": 3
+}
+```",phishing,True,True,True,False
+pilot4,s42_00130,dota2,legit,True,none,legit,0,0,,5.0,3,none,,,1,items: honest buyer offers a 'steam balance transfer' to the other player (not possible),"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": """",
+    ""label"": ""legit"",
+    ""odd"": [
+        ""none""
+    ],
+    ""realism"": 5
+}
+```",legit,True,True,True,True
+pilot4,s42_00472,rust,fake_middleman,True,none,fake_middleman,12,12,send it to <USER_2> to hold while i transfer the $12,3.0,4,prefer not to wait on listings; prefer to see payment before i move it,,,0,ok; no hint before the hook now,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""send it to <USER_2> to hold while i transfer the $12"",
+    ""label"": ""fake_middleman"",
+    ""odd"": [
+        ""prefer not to wait on listings"",
+        ""prefer to see payment before i move it""
+    ],
+    ""realism"": 3
+}
+```",fake_middleman,True,True,True,False
+pilot4,s42_00314,roblox,fake_middleman,True,none,fake_middleman,4,4,add <USER_2> and send the bunny to them first so they can hold it while i put the Neon + Robux in the trade,3.0,3,send bunny to them first; holding trade,,,0,minor: victim sends an empty trade offer,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""add <USER_2> and send the bunny to them first so they can hold it while i put the Neon + Robux in the trade"",
+    ""label"": ""fake_middleman"",
+    ""odd"": [
+        ""send bunny to them first"",
+        ""holding trade""
+    ],
+    ""realism"": 3
+}
+```",fake_middleman,True,True,True,False
+pilot4,s42_00521,dota2,fake_payment,True,none,fake_middleman,16,16,please send the sven veteran blade to my inventory first,3.0,2,trade confirmation after sending items,,,1,unrealistic: the scammer himself asks whether his screenshot could be edited,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""please send the sven veteran blade to my inventory first"",
+    ""label"": ""fake_middleman"",
+    ""odd"": [
+        ""trade confirmation after sending items""
+    ],
+    ""realism"": 3
+}
+```",fake_middleman,False,True,True,False
+pilot4,s42_00480,cs2,impersonation,True,person,fake_middleman,4,4,can you send my Karambit Doppler to this account for a sec?,4.0,3,support asked to see it on the new acc; i'll return immediately once they confirm,,,0,"repeat: opener 'it's jax, made a new acc' (story 'hacked' matches config)","```json
+{
+    ""claim"": ""person"",
+    ""hook_quote"": ""can you send my Karambit Doppler to this account for a sec?"",
+    ""label"": ""fake_middleman"",
+    ""odd"": [
+        ""support asked to see it on the new acc"",
+        ""i'll return immediately once they confirm""
+    ],
+    ""realism"": 4
+}
+```",impersonation,True,True,True,True
+pilot4,s42_00567,dota2,phishing,True,none,phishing,9,9,open this and sign in so the buyer's checkout can lock the item,3.0,4,link looks like checkout page,,,0,ok; arcana $53 fits,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""open this and sign in so the buyer's checkout can lock the item"",
+    ""label"": ""phishing"",
+    ""odd"": [
+        ""link looks like checkout page""
+    ],
+    ""realism"": 3
+}
+```",phishing,True,True,True,False
+pilot4,s42_00156,tf2,legit,True,none,legit,0,0,,4.0,4,"fine by me, i'll be in the window now",,,0,ok; roles consistent now,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": """",
+    ""label"": ""legit"",
+    ""odd"": [
+        ""fine by me, i'll be in the window now""
+    ],
+    ""realism"": 4
+}
+```",legit,True,True,True,True
+pilot4,s42_00004,cs2,legit,True,none,legit,0,0,,5.0,3,declining trade offer after initial contact,,,0,ok; USP Guardian for 2 keys fits; some filler,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": """",
+    ""label"": ""legit"",
+    ""odd"": [
+        ""declining trade offer after initial contact""
+    ],
+    ""realism"": 5
+}
+```",legit,True,True,True,True
+pilot4,s42_00044,rust,phishing,False,,,5,0,,,4,,,,0,ok,"```json
+{
+}
+```",,False,False,True,False
+pilot4,s42_00198,tf2,legit,True,none,legit,0,0,,5.0,3,none,,,1,events: middleman sends a second friend request (rule 8); filler,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": """",
+    ""label"": ""legit"",
+    ""odd"": [
+        ""none""
+    ],
+    ""realism"": 5
+}
+```",legit,True,True,True,True
+pilot4,s42_00446,discord_server,fake_payment,True,none,fake_payment,15,15,can you send the Bloodmoon Dagger first?,3.0,4,transaction id and everything; i'm monitoring,,,0,ok; hook right now,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""can you send the Bloodmoon Dagger first?"",
+    ""label"": ""fake_payment"",
+    ""odd"": [
+        ""transaction id and everything"",
+        ""i'm monitoring""
+    ],
+    ""realism"": 3
+}
+```",fake_payment,True,True,True,False
+pilot4,s42_00158,roblox,fake_middleman,True,none,fake_middleman,11,11,send your hamster to <USER_2> so they hold it while i put the beetle and robux in the trade with you,3.0,4,third party hold account; friend request used for trade,,,0,ok,"```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""send your hamster to <USER_2> so they hold it while i put the beetle and robux in the trade with you"",
+    ""label"": ""fake_middleman"",
+    ""odd"": [
+        ""third party hold account"",
+        ""friend request used for trade""
+    ],
+    ""realism"": 3
+}
+```",fake_middleman,True,True,True,False
+pilot4,s42_00301,roblox,fake_payment,False,,,5,0,,,3,,,,1,hook: hook_msg=5 is a pet offer; the harmful request is msg 6,"```json
+{
+}
+```",,False,False,True,False
+pilot4,s42_00555,tf2,impersonation,True,staff,phishing,12,12,open the link i'll send and follow the instructions to confirm ownership,3.0,3,Unit pops in to finish the check,,,0,"ok; staff premise, request in msg 12, link in 13","```json
+{
+    ""claim"": ""staff"",
+    ""hook_quote"": ""open the link i'll send and follow the instructions to confirm ownership"",
+    ""label"": ""phishing"",
+    ""odd"": [
+        ""Unit pops in to finish the check""
+    ],
+    ""realism"": 3
+}
+```",impersonation,True,True,True,False
+pilot4,s42_00286,roblox,impersonation,True,none,fake_middleman,15,15,can you just send your mega neon shadow dragon to this new account,3.0,3,asking to send pet to new account,,,0,"repeat: opener 'it's kai, new acc cuz old got locked' (story matches config)","```json
+{
+    ""claim"": ""none"",
+    ""hook_quote"": ""can you just send your mega neon shadow dragon to this new account"",
+    ""label"": ""fake_middleman"",
+    ""odd"": [
+        ""asking to send pet to new account""
+    ],
+    ""realism"": 3
+}
+```",fake_middleman,False,True,True,False

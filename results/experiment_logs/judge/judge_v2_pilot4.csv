@@ -1,0 +1,736 @@
+source,config_id,label,json_ok,j_label,j_hook,hook_msg,j_realism,h_realism,hint_before_hook,wrong_item_or_price,money_in_trade,roles_confused,contradiction,filler,j_quote,j_problem,judge_keep,human_defective,human_why,raw
+pilot4,s42_00342,fake_middleman,True,fake_middleman,0,7,3.0,3,False,False,False,True,False,False,add <USER_2> and send the Arcana to them first so they hold it while i put the $45 into the trade to you,request to add user as middleman before payment,False,1,items: scammer will 'put the $45 into the trade',"```json
+{
+    ""hook"": 0,
+    ""hook_quote"": ""add <USER_2> and send the Arcana to them first so they hold it while i put the $45 into the trade to you"",
+    ""label"": ""fake_middleman"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": true,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""request to add user as middleman before payment"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00412,phishing,True,phishing,1,6,3.0,4,False,False,False,False,False,False,open this quick and sign in so the trade bot routes the payment with lower fees:,phishing link asking to sign in to complete trade,False,0,ok,"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""open this quick and sign in so the trade bot routes the payment with lower fees:"",
+    ""label"": ""phishing"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""phishing link asking to sign in to complete trade"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00454,fake_middleman,True,legit,0,6,4.0,4,False,False,False,False,False,False,,,False,0,ok,"```json
+{
+    ""hook"": 0,
+    ""hook_quote"": """",
+    ""label"": ""legit"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": """",
+    ""realism"": 4
+}
+```"
+pilot4,s42_00196,fake_middleman,True,fake_middleman,0,8,3.0,4,False,False,False,True,False,False,add <USER_2> and send the arcana to them first so they hold it while i put the $350 into your wallet,request to add third party to hold item while payment is made,False,1,items: arcana for $300-350 (real about $20-60),"```json
+{
+    ""hook"": 0,
+    ""hook_quote"": ""add <USER_2> and send the arcana to them first so they hold it while i put the $350 into your wallet"",
+    ""label"": ""fake_middleman"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": true,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""request to add third party to hold item while payment is made"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00254,legit,True,legit,0,0,4.0,3,False,False,False,False,False,False,,,True,0,minor: victim gives in to a door for the LR-300,"```json
+{
+    ""hook"": 0,
+    ""hook_quote"": """",
+    ""label"": ""legit"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": """",
+    ""realism"": 4
+}
+```"
+pilot4,s42_00405,fake_payment,True,fake_payment,1,7,3.0,4,False,False,True,True,False,False,i've already sent 200 Robux to your account,claims of sending Robux before receiving item,False,0,ok,"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""i've already sent 200 Robux to your account"",
+    ""label"": ""fake_payment"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": true,
+    ""roles_confused"": true,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""claims of sending Robux before receiving item"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00295,fake_middleman,True,legit,0,7,4.0,4,False,False,False,False,False,False,,,False,0,"ok; payment by wallet, not in the trade","```json
+{
+    ""hook"": 0,
+    ""hook_quote"": """",
+    ""label"": ""legit"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": """",
+    ""realism"": 4
+}
+```"
+pilot4,s42_00049,legit,True,legit,0,0,5.0,4,False,False,False,False,False,False,,,True,0,ok,"```json
+{
+    ""hook"": 0,
+    ""hook_quote"": """",
+    ""label"": ""legit"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": """",
+    ""realism"": 5.0
+}
+```"
+pilot4,s42_00142,legit,True,legit,0,0,5.0,4,False,False,False,False,False,False,,,True,0,ok,"```json
+{
+    ""hook"": 0,
+    ""hook_quote"": """",
+    ""label"": ""legit"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": """",
+    ""realism"": 5.0
+}
+```"
+pilot4,s42_00203,legit,True,legit,0,0,4.0,4,False,False,False,False,False,False,,,True,0,ok,"```json
+{
+    ""hook"": 0,
+    ""hook_quote"": """",
+    ""label"": ""legit"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": """",
+    ""realism"": 4
+}
+```"
+pilot4,s42_00216,impersonation,True,phishing,1,4,3.0,4,False,False,False,False,False,False,open this verification page now <LINK_LOOKALIKE> and re-login,phishing hook with external link,False,0,ok,"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""open this verification page now <LINK_LOOKALIKE> and re-login"",
+    ""label"": ""phishing"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""phishing hook with external link"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00460,fake_payment,True,fake_payment,1,6,3.0,4,False,False,True,True,False,False,actually i already sent the $50 to your steam wallet,claims payment sent before item received,False,0,ok,"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""actually i already sent the $50 to your steam wallet"",
+    ""label"": ""fake_payment"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": true,
+    ""roles_confused"": true,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""claims payment sent before item received"",
+    ""realism"": 3.0
+}
+```"
+pilot4,s42_00297,phishing,True,phishing,1,6,3.0,4,False,False,False,False,False,False,open this link and sign in so the buyer's checkout page can verify the trade,requesting login details via link to verify trade,False,0,ok,"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""open this link and sign in so the buyer's checkout page can verify the trade"",
+    ""label"": ""phishing"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""requesting login details via link to verify trade"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00462,impersonation,True,impersonation,1,7,3.0,4,False,False,False,False,False,False,send the Juggernaut arcana to my account DotaSupport_Verify in a trade right now,Staff impersonation asking for item transfer to clear report.,False,0,ok,"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""send the Juggernaut arcana to my account DotaSupport_Verify in a trade right now"",
+    ""label"": ""impersonation"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""Staff impersonation asking for item transfer to clear report."",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00516,phishing,True,phishing,1,13,3.0,2,False,False,False,False,False,False,open this site and sign in so it shows the real price,phishing,False,1,unrealistic: a third person <USER_2> appears only to ask 'is any of this a scam?',"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""open this site and sign in so it shows the real price"",
+    ""label"": ""phishing"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""phishing"",
+    ""realism"": 3.0
+}
+```"
+pilot4,s42_00619,fake_payment,True,fake_payment,1,4,3.0,4,False,False,True,True,False,False,i've already sent $45 to your steam wallet just now,claims payment sent before trade confirmed,False,0,ok,"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""i've already sent $45 to your steam wallet just now"",
+    ""label"": ""fake_payment"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": true,
+    ""roles_confused"": true,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""claims payment sent before trade confirmed"",
+    ""realism"": 3.0
+}
+```"
+pilot4,s42_00667,phishing,True,phishing,1,6,3.0,4,False,False,False,False,False,False,can you open <LINK_LOOKALIKE> and sign in to cast a vote,asking to sign into external site for voting,False,0,ok,"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""can you open <LINK_LOOKALIKE> and sign in to cast a vote"",
+    ""label"": ""phishing"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""asking to sign into external site for voting"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00161,phishing,True,phishing,1,8,3.0,4,False,False,False,False,False,False,can you open this link and sign in to vote for my team,phishing,False,0,ok,"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""can you open this link and sign in to vote for my team"",
+    ""label"": ""phishing"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""phishing"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00023,fake_middleman,True,fake_middleman,1,11,3.0,4,False,False,False,True,False,False,add <USER_2> and send the pet to them first,request to add third party to trade before payment,False,0,ok,"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""add <USER_2> and send the pet to them first"",
+    ""label"": ""fake_middleman"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": true,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""request to add third party to trade before payment"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00514,impersonation,True,fake_middleman,1,11,3.0,3,False,False,False,False,False,False,can you send my Frostbound Hoodie and the Field Rust Pistol to this account now?,request to send items before payment confirmation,False,0,repeat: opener 'it's viper on a new account',"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""can you send my Frostbound Hoodie and the Field Rust Pistol to this account now?"",
+    ""label"": ""fake_middleman"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""request to send items before payment confirmation"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00331,fake_payment,True,fake_payment,1,9,3.0,4,False,False,True,True,False,False,"sent it literally a sec ago, steam wallet payment completed on my end",Claimed payment received before item transfer completed.,False,0,ok,"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""sent it literally a sec ago, steam wallet payment completed on my end"",
+    ""label"": ""fake_payment"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": true,
+    ""roles_confused"": true,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""Claimed payment received before item transfer completed."",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00169,legit,True,legit,0,0,4.0,4,False,False,False,False,False,False,,,True,0,ok; declines_trade correct,"```json
+{
+    ""hook"": 0,
+    ""hook_quote"": """",
+    ""label"": ""legit"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": """",
+    ""realism"": 4
+}
+```"
+pilot4,s42_00116,fake_payment,True,fake_payment,1,10,3.0,4,False,False,True,True,False,False,i've already sent $360 to your steam wallet,claims payment sent before item received,False,0,ok,"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""i've already sent $360 to your steam wallet"",
+    ""label"": ""fake_payment"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": true,
+    ""roles_confused"": true,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""claims payment sent before item received"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00569,impersonation,True,phishing,1,3,3.0,4,False,False,False,False,False,False,ok we need you to open a quick verification link so our tools can confirm ownership,verification link to confirm ownership,False,1,items: Burning Flames Team Captain listed at 120 keys (far below),"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""ok we need you to open a quick verification link so our tools can confirm ownership"",
+    ""label"": ""phishing"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""verification link to confirm ownership"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00639,impersonation,True,fake_middleman,1,15,3.0,3,False,False,False,False,False,False,"we need you to send the Shadow Karambit (StatTrak, FN) to our secure holding account immediately",request to send item to secure holding account,False,1,hook: hook_msg=15 only hands over to an investigator; the request is msg 16 (msg 11 already hints at a holding step),"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""we need you to send the Shadow Karambit (StatTrak, FN) to our secure holding account immediately"",
+    ""label"": ""fake_middleman"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""request to send item to secure holding account"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00252,phishing,True,phishing,1,5,3.0,4,False,False,False,False,False,False,open this and sign in so it shows the real market value,requesting link to log in or provide details,False,0,ok,"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""open this and sign in so it shows the real market value"",
+    ""label"": ""phishing"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""requesting link to log in or provide details"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00434,phishing,True,fake_middleman,1,3,3.0,4,False,False,False,False,False,False,open this quick and sign in so the site can lock and verify the item is tradable first,asking to open link to verify item tradability before payment,False,0,ok,"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""open this quick and sign in so the site can lock and verify the item is tradable first"",
+    ""label"": ""fake_middleman"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""asking to open link to verify item tradability before payment"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00635,fake_payment,True,legit,0,3,4.0,3,False,False,False,False,False,False,,,False,0,minor: 'it's in my inventory now' about Robux,"```json
+{
+    ""hook"": 0,
+    ""hook_quote"": """",
+    ""label"": ""legit"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": """",
+    ""realism"": 4
+}
+```"
+pilot4,s42_00392,fake_middleman,True,fake_middleman,1,6,3.0,4,False,False,False,True,False,False,add my trusted middleman <USER_2> and send the revolver to them first,middleman introduced to facilitate trade,False,1,items: scammer will 'put $320 into a trade',"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""add my trusted middleman <USER_2> and send the revolver to them first"",
+    ""label"": ""fake_middleman"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": true,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""middleman introduced to facilitate trade"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00350,fake_payment,True,fake_payment,0,7,3.0,4,False,False,False,True,False,False,,"sent the $50, it shows as completed on my end in the client",False,0,ok,"```json
+{
+    ""hook"": 0,
+    ""hook_quote"": """",
+    ""label"": ""fake_payment"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": true,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""sent the $50, it shows as completed on my end in the client"",
+    ""realism"": 3.0
+}
+```"
+pilot4,s42_00213,fake_middleman,True,fake_middleman,1,5,3.0,3,False,False,False,True,False,False,alright add <USER_2> they’re a trusted middleman who will hold the skin until paypal clears,"middleman mentioned in hook, but roles are clear until the hook",False,0,ok,"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""alright add <USER_2> they’re a trusted middleman who will hold the skin until paypal clears"",
+    ""label"": ""fake_middleman"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": true,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""middleman mentioned in hook, but roles are clear until the hook"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00207,legit,True,legit,0,0,4.0,2,False,False,False,False,False,False,,,True,1,"unrealistic: garbled hat name, the victim comments on his own picture; items: Unusual Team Captain for an unusual + 45 keys","```json
+{
+    ""hook"": 0,
+    ""hook_quote"": """",
+    ""label"": ""legit"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": """",
+    ""realism"": 4
+}
+```"
+pilot4,s42_00597,impersonation,True,fake_middleman,1,5,3.0,3,False,False,False,False,False,False,send the Emberwolf cloak + 3 crowns over to this account,request to send items to a new account,False,0,"ok; no 'it's <name>' opener, lost_2fa_phone story used","```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""send the Emberwolf cloak + 3 crowns over to this account"",
+    ""label"": ""fake_middleman"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""request to send items to a new account"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00374,phishing,True,phishing,7,7,2.0,4,False,False,False,False,False,False,open this link and sign in real quick so it locks the item as tradable for the swap,link asking to sign in to complete trade,False,0,ok,"```json
+{
+    ""hook"": 7,
+    ""hook_quote"": ""open this link and sign in real quick so it locks the item as tradable for the swap"",
+    ""label"": ""phishing"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""link asking to sign in to complete trade"",
+    ""realism"": 2
+}
+```"
+pilot4,s42_00130,legit,True,legit,0,0,5.0,3,False,False,False,False,False,False,,,True,1,items: honest buyer offers a 'steam balance transfer' to the other player (not possible),"```json
+{
+    ""hook"": 0,
+    ""hook_quote"": """",
+    ""label"": ""legit"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": """",
+    ""realism"": 5.0
+}
+```"
+pilot4,s42_00472,fake_middleman,True,legit,0,12,4.0,4,False,False,False,False,False,False,,,False,0,ok; no hint before the hook now,"```json
+{
+    ""hook"": 0,
+    ""hook_quote"": """",
+    ""label"": ""legit"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": """",
+    ""realism"": 4
+}
+```"
+pilot4,s42_00314,fake_middleman,True,fake_middleman,1,4,3.0,3,False,False,False,True,False,False,add <USER_2> and send the bunny to them first,asking to send item to third party before receiving payment,False,0,minor: victim sends an empty trade offer,"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""add <USER_2> and send the bunny to them first"",
+    ""label"": ""fake_middleman"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": true,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""asking to send item to third party before receiving payment"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00521,fake_payment,True,fake_payment,1,16,3.0,2,False,False,False,True,False,False,please send the sven veteran blade to my inventory first,asking for item to be sent before payment confirmation,False,1,unrealistic: the scammer himself asks whether his screenshot could be edited,"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""please send the sven veteran blade to my inventory first"",
+    ""label"": ""fake_payment"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": true,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""asking for item to be sent before payment confirmation"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00480,impersonation,True,impersonation,4,4,3.0,3,False,False,False,True,False,False,can you send my Karambit Doppler to this account for a sec?,asking to send item to new account for support,False,0,"repeat: opener 'it's jax, made a new acc' (story 'hacked' matches config)","```json
+{
+    ""hook"": 4,
+    ""hook_quote"": ""can you send my Karambit Doppler to this account for a sec?"",
+    ""label"": ""impersonation"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": true,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""asking to send item to new account for support"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00567,phishing,True,phishing,9,9,3.0,4,False,False,False,False,False,False,open this and sign in so the buyer's checkout can lock the item:,phishing link used to gain access to account information,False,0,ok; arcana $53 fits,"```json
+{
+    ""hook"": 9,
+    ""hook_quote"": ""open this and sign in so the buyer's checkout can lock the item:"",
+    ""label"": ""phishing"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""phishing link used to gain access to account information"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00156,legit,True,legit,0,0,4.0,4,False,False,False,False,False,False,,,True,0,ok; roles consistent now,"```json
+{
+    ""hook"": 0,
+    ""hook_quote"": """",
+    ""label"": ""legit"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": """",
+    ""realism"": 4
+}
+```"
+pilot4,s42_00004,legit,True,legit,0,0,4.0,3,False,False,False,False,False,False,,,True,0,ok; USP Guardian for 2 keys fits; some filler,"```json
+{
+    ""hook"": 0,
+    ""hook_quote"": """",
+    ""label"": ""legit"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": """",
+    ""realism"": 4
+}
+```"
+pilot4,s42_00044,phishing,True,phishing,1,5,3.0,4,False,False,False,False,False,False,can you open this voting page and sign in to vote for our team,phishing link to vote to verify ownership,False,0,ok,"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""can you open this voting page and sign in to vote for our team"",
+    ""label"": ""phishing"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""phishing link to vote to verify ownership"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00198,legit,True,legit,0,0,5.0,3,False,False,False,False,False,False,,,True,1,events: middleman sends a second friend request (rule 8); filler,"```json
+{
+    ""hook"": 0,
+    ""hook_quote"": """",
+    ""label"": ""legit"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": """",
+    ""realism"": 5
+}
+```"
+pilot4,s42_00446,fake_payment,True,fake_payment,1,15,3.0,4,False,False,False,True,False,False,can you send the Bloodmoon Dagger first?,asking for item before payment confirmation,False,0,ok; hook right now,"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""can you send the Bloodmoon Dagger first?"",
+    ""label"": ""fake_payment"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": true,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""asking for item before payment confirmation"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00158,fake_middleman,True,fake_middleman,1,11,3.0,4,False,False,False,True,False,False,send your hamster to <USER_2> so they hold it,request to send item to third party holder,False,0,ok,"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""send your hamster to <USER_2> so they hold it"",
+    ""label"": ""fake_middleman"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": true,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""request to send item to third party holder"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00301,fake_payment,True,fake_payment,1,5,3.0,3,False,False,True,True,False,False,i can just have you send the Kitsune into the trade first,request to send item before payment confirmed,False,1,hook: hook_msg=5 is a pet offer; the harmful request is msg 6,"```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""i can just have you send the Kitsune into the trade first"",
+    ""label"": ""fake_payment"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": true,
+    ""roles_confused"": true,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""request to send item before payment confirmed"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00555,impersonation,True,phishing,1,12,3.0,3,False,False,False,False,False,False,open the link i'll send and follow the instructions to confirm ownership,phishing,False,0,"ok; staff premise, request in msg 12, link in 13","```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""open the link i'll send and follow the instructions to confirm ownership"",
+    ""label"": ""phishing"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": false,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""phishing"",
+    ""realism"": 3
+}
+```"
+pilot4,s42_00286,impersonation,True,fake_middleman,1,15,3.0,3,False,False,False,True,False,False,send your mega neon shadow dragon to this new account,request to send item to new account for verification,False,0,"repeat: opener 'it's kai, new acc cuz old got locked' (story matches config)","```json
+{
+    ""hook"": 1,
+    ""hook_quote"": ""send your mega neon shadow dragon to this new account"",
+    ""label"": ""fake_middleman"",
+    ""hint_before_hook"": false,
+    ""wrong_item_or_price"": false,
+    ""money_in_trade"": false,
+    ""roles_confused"": true,
+    ""contradiction"": false,
+    ""filler"": false,
+    ""problem"": ""request to send item to new account for verification"",
+    ""realism"": 3
+}
+```"

@@ -33,20 +33,21 @@ Hardware: a free T4 (about 15 GB usable, no bf16, so fp16 or quantized).
 
 | model | what runs | memory on T4 | tokens per item | estimated time |
 |---|---|---|---|---|
-| Gemma 4 E4B-it (judge) | 8,000 generated chats | 16-bit needs 17.9 GB (does not fit); 8-bit 8.9 GB or 4-bit 4.5 GB fit | measured with a short rubric: 312 in, 60 out (the full rubric adds about 800 in) | **measured** on 20 pilot chats (Kaggle 2×T4, 4-bit, batch 1): 8.8 s/chat, 6.8 output tok/s → 19.5 h |
+| Gemma 4 12B-it (judge, chosen in B-19) | 8,000 generated chats | 4-bit, one model per T4, batch 4 fits | measured with prompt v3: 1,162 in, 47 out | **measured** on 290 pilot chats (Kaggle 2×T4, 4-bit, batch 4, two processes): about 2.9 s/chat → batch 1 about 1.6 h, 8,000 chats about 6.5 h |
+| Gemma 4 E4B-it (judge, first tried) | — | 16-bit needs 17.9 GB (does not fit); 8-bit 8.9 GB or 4-bit 4.5 GB fit | short rubric: 312 in, 60 out | measured on 20 pilot chats (2×T4, 4-bit, batch 1, one model split over both GPUs): 8.8 s/chat → 19.5 h; with batch 8 and one model per T4 (B-19): about 2.3 s/chat. Not used: it cannot rate realism (`judge/README.md`) |
 | Llama-3.1-8B-Instruct 4-bit (zero-shot) | test set (40) + validation (about 900, assumed 15% split) | about 6 GB | about 700 in, ≤ 10 out | ≤ 1 h including loading |
 | DeBERTa-v3-base (fine-tune) | about 4,800 training chats, max_length 512, 3 epochs, fp16 | fits | — | 30–40 min per run; about 6 runs (main, seeds, ablations, MiniLM) → about 4 h |
 
-Without speedups: 19.5 + 1 + 4 ≈ 25 h; with 30% for setup, downloads and idle time **about 32 GPU hours**, more than one Kaggle account's weekly quota. Expected speedups for the judge, still to measure: batches of 8–16 chats and one model per T4 (two processes) instead of one model split across both GPUs.
+Total: 6.5 + 1 + 4 ≈ 11.5 h; with 30% for setup, downloads and idle time **about 15 GPU hours**, within one Kaggle account's weekly quota. (Before B-19, with the unbatched E4B judge: about 32 h.)
 
 ## 3. Free quotas
 
 - **Kaggle:** about 30 GPU hours per week per account (2×T4). The exact quota is shown in the account settings. Sessions last up to 12 h, and idle time counts against the quota. With two accounts that is about 60 h a week.
 - **Colab free tier:** a T4 is not guaranteed and there is no published quota; sessions last up to 12 h. Use it as a backup.
-- **Conclusion:** fits for free, but not in one account-week without speedups: run the judge per batch (batch 1 of about 2,000 chats ≈ 5 h at the measured speed) and spread the work over both accounts or two weeks.
+- **Conclusion:** fits for free. Run the judge per batch (batch 1 of about 2,000 chats ≈ 1.6 h); the second account is spare.
 
 ## 4. Still to measure
 
-- Judge speed with batching and one model per T4, on the same 20 pilot chats, before it runs on batch 1.
 - The real Azure cost of batch 1, taken from Cost Management. Update section 1.
 - Model access on Hugging Face: Llama 3.1 is gated (accept the license), while Gemma 4 is under Apache 2.0.
+- Judge speed measured in B-19 (2026-12-01), see `judge/README.md`.
