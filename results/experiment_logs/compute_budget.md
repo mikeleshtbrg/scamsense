@@ -1,0 +1,52 @@
+# Compute budget (2026-12-01)
+
+How many tokens, dollars and GPU hours the project needs, based on the pilot (prompt v8, `configs/fewshots_v2.json`, run_id `20261201T132244Z`) and the `usage` field in `generation_log.jsonl`.
+Recompute the API numbers with `python -X utf8 -m src.utils.compute_budget`.
+
+## 1. Generation API (GPT-5-mini on Azure)
+
+**Pilot run 4:** 50 configs, 53 requests, 49 accepted chats.
+- Tokens: input 113,272; output 50,521 (34,176 of them reasoning).
+- Per accepted chat, retries included: **2,312 input, 1,031 output**.
+- The chat text itself is about 290 output tokens (median 264). The rest of the output is reasoning.
+
+**Spent so far** (all 455 requests since 30.11): input 771,385, output 389,064 ≈ **$0.97**.
+
+**Price:** $0.25 per 1M input tokens, $2.00 per 1M output tokens (GPT-5-mini, Global Standard). Check the real charge in Azure Cost Management after batch 1.
+
+**How many to generate:** the target is 6,000 chats after filtering. In the pilot, 12 of 50 chats were defective, so the judge will reject about a quarter. That means generating 7,500–8,000.
+
+| accepted chats | requests | input tokens | output tokens | cost (USD) | API time at 20 req/min (h) |
+|---|---|---|---|---|---|
+| 6,000 | 6,490 | 13.87M | 6.19M | 15.84 | 5.4 |
+| 7,500 | 8,112 | 17.34M | 7.73M | 19.80 | 6.8 |
+| 8,000 | 8,653 | 18.49M | 8.25M | 21.12 | 7.2 |
+
+- **Worst case:** take the highest per-chat input of any pilot run (2,609, run 3) and the highest output (1,199, run 1). At those rates, 8,000 chats cost about $24.4.
+- **Time:** the generator is capped at 20 requests/minute. The pilot runs ran at 16–19/min. Run 4 measured 5/min, but that came from one 456-second wait on a single request. Expect 8,000 chats to take about 7–9 hours of API time, and batch 1 (about 2,000 chats) about 2 hours.
+- **Rate limit:** 20 requests/minute × about 3,100 tokens per request ≈ 62k tokens/minute; the Azure deployment's quota is 100k TPM, so the cap of 20 requests/minute fits with about 40% to spare.
+- **Budget:** the generation uses about a quarter of the $100 Azure credit. The margin covers rerunning a full batch.
+
+## 2. GPU (judge measured, the rest estimated)
+
+Hardware: a free T4 (about 15 GB usable, no bf16, so fp16 or quantized).
+
+| model | what runs | memory on T4 | tokens per item | estimated time |
+|---|---|---|---|---|
+| Gemma 4 E4B-it (judge) | 8,000 generated chats | 16-bit needs 17.9 GB (does not fit); 8-bit 8.9 GB or 4-bit 4.5 GB fit | measured with a short rubric: 312 in, 60 out (the full rubric adds about 800 in) | **measured** on 20 pilot chats (Kaggle 2×T4, 4-bit, batch 1): 8.8 s/chat, 6.8 output tok/s → 19.5 h |
+| Llama-3.1-8B-Instruct 4-bit (zero-shot) | test set (40) + validation (about 900, assumed 15% split) | about 6 GB | about 700 in, ≤ 10 out | ≤ 1 h including loading |
+| DeBERTa-v3-base (fine-tune) | about 4,800 training chats, max_length 512, 3 epochs, fp16 | fits | — | 30–40 min per run; about 6 runs (main, seeds, ablations, MiniLM) → about 4 h |
+
+Without speedups: 19.5 + 1 + 4 ≈ 25 h; with 30% for setup, downloads and idle time **about 32 GPU hours**, more than one Kaggle account's weekly quota. Expected speedups for the judge, still to measure: batches of 8–16 chats and one model per T4 (two processes) instead of one model split across both GPUs.
+
+## 3. Free quotas
+
+- **Kaggle:** about 30 GPU hours per week per account (2×T4). The exact quota is shown in the account settings. Sessions last up to 12 h, and idle time counts against the quota. With two accounts that is about 60 h a week.
+- **Colab free tier:** a T4 is not guaranteed and there is no published quota; sessions last up to 12 h. Use it as a backup.
+- **Conclusion:** fits for free, but not in one account-week without speedups: run the judge per batch (batch 1 of about 2,000 chats ≈ 5 h at the measured speed) and spread the work over both accounts or two weeks.
+
+## 4. Still to measure
+
+- Judge speed with batching and one model per T4, on the same 20 pilot chats, before it runs on batch 1.
+- The real Azure cost of batch 1, taken from Cost Management. Update section 1.
+- Model access on Hugging Face: Llama 3.1 is gated (accept the license), while Gemma 4 is under Apache 2.0.
