@@ -132,3 +132,8 @@ def test_pilot_is_fixed_and_apart_from_rounds(configs):
 def test_phishing_prompt_names_the_pretext(configs):
     cfg = {**first(configs, label="phishing"), "pretext": "vote"}
     assert "contest or tournament" in build_prompt(cfg, *load_prompt_file())
+
+
+def test_person_prompt_names_the_account_story(configs):
+    cfg = {**first(configs, label="impersonation", impersonated="person"), "account_story": "lost_2fa_phone"}
+    assert "authenticator" in build_prompt(cfg, *load_prompt_file())

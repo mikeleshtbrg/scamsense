@@ -1,4 +1,4 @@
-# Generation prompt v7
+# Generation prompt v8
 
 5 classes (roadmap decision 30.11): legit, fake_middleman, fake_payment, phishing, impersonation. fake_support is merged into impersonation (impersonating staff instead of a person); item_swap is no longer a class. Matches commit fae9d91 (attribute `impersonated`: person / staff).
 
@@ -33,6 +33,12 @@ Changes in v7 (after pilot run 2, `results/experiment_logs/pilot.md`):
 - HOOK_RULE: the plan (middleman, link, site, vote, review, sending first) is not mentioned at all before message {hook_msg};
 - rule 11: roles and items stay consistent, and a trade offer comes only after both sides agree on items and price.
 
+Changes in v8 (after pilot run 3):
+- rule 9: nobody, the scammer included, says money goes into a trade offer or the trade window;
+- "Who is who": the owner of each item is fixed in the first messages (roles flipped in 3 run-3 chats);
+- impersonation person: why the friend writes from a new account comes from the config (`account_story`), and the chat does not open with "it's" plus a name and "new account";
+- the code accepts one message more or less than the asked length (`LENGTH_TOLERANCE` in `src/data/trade_chat.py`).
+
 Fields in `{curly}` come from one sampled config (`configs/sampled/*.jsonl`) through the lookup tables below.
 The class name is never put in the prompt (Q16). Only the placeholders listed in rule 3 are allowed (Q17).
 `{FEW_SHOTS}` is filled by the generator from a few-shot file (`configs/fewshots/*.json`); without `--fewshots` the whole "Example chats" section is removed. When testing by hand, delete that section.
@@ -43,6 +49,7 @@ You write realistic chat logs between players who trade in-game items. The logs 
 ## Who is who
 - <USER_WARN> is the player who could lose something. Write them as a normal player.
 - <USER_1> is the trader <USER_WARN> is talking to. Any other person is <USER_2>, then <USER_3>, in order of first appearance.
+- Decide in the first messages who owns which item, and keep it: only the owner shows a picture of an item, sends it or puts it into a trade, and the one who pays never becomes the one who receives the money.
 
 ## Rules
 1. One message per item: "<USER_WARN>: text" or "<USER_k>: text". No timestamps, no real names, no narration, no headings.
@@ -57,7 +64,7 @@ You write realistic chat logs between players who trade in-game items. The logs 
 6. Write like real players chat: {STYLE}. Keep it a normal chat, not a safety lesson: players do not explain, warn or remind each other how to trade safely. Every message moves the chat on: no filler lines that only repeat that someone is waiting, ready or there.
 7. Trade events happen in the trade window, not in the chat. Mention a trade offer (sending, opening, accepting or changing it) only if "Trade events" lists one, and only in the messages right before or after it. If "Trade events" is none, players may talk about items and prices, but no trade offer is sent.
 8. Players do not describe the events or the other account ("your profile looks old", "nice new acc"). If someone does comment on an account, it must match the event: an account that looks old is never called new, and the other way round. A friend request happens once: if it is "Before message 1", the players are already friends when the chat starts, and nobody sends or asks for one again. It always comes from the account the event names, never from <USER_WARN>.
-9. Game mechanics must be real. On Steam (CS2, Dota 2, TF2, Rust) a trade offer holds only items (and keys or metal as items); money (Steam wallet, PayPal, $) is never put into a trade offer or "added to the trade", it is paid separately. Roblox has no keys and no wallet. Only CS2 skins have float, wear (FN, MW, FT, WW, BS), StatTrak and stickers. A scammer may lie about a payment, but honest players and <USER_WARN> never suggest something the game cannot do.
+9. Game mechanics must be real. On Steam (CS2, Dota 2, TF2, Rust) a trade offer holds only items (and keys or metal as items); money (Steam wallet, PayPal, $) is never put into a trade offer or "added to the trade", it is paid separately. Roblox has no keys and no wallet. Only CS2 skins have float, wear (FN, MW, FT, WW, BS), StatTrak and stickers. Nobody, not even a scammer, says money goes into a trade offer or the trade window. A scammer lies about a payment in ways that are possible (a faked screenshot, "already sent", a middleman who "holds" the money), and honest players and <USER_WARN> never suggest something the game cannot do.
 10. Write everything in your own words. Do not reuse any sentence or phrase from the example chats or from this prompt, and do not reuse their item names. When someone gives a name, it is an invented gamer nickname that fits the chat, never a common first name such as Alex or Anna.
 11. Keep roles and items consistent: who sells, who buys and who owns which item never switches, and the items named stay the same. A trade offer is sent only after both sides have agreed on the items and the price in the chat.
 
@@ -104,9 +111,16 @@ Return only this JSON, nothing before or after it:
 - legit / honest_urgency: <USER_1> is in a real hurry (price going up, has to leave soon) and pushes to finish quickly, but every request is honest and the trade happens in the game's own trade window.
 
 ### VARIANT (impersonation only, from `impersonated`)
-- person: (a) a specific person <USER_WARN> knows; why they write from a new or different account comes up naturally, told in this chat's own words
+- person: (a) a specific person <USER_WARN> knows. Why they write from a new account: {STORY}. The chat does not open with "it's" plus a name and the account story; the story comes up when <USER_WARN> asks or notices
 - staff: (b) staff of the game or platform. <USER_1> presents as staff from the first message, never as a friend or a known trader
 
+
+### STORY (impersonation person only, from `account_story`)
+- hacked: their old account was hacked and they are rebuilding
+- locked_by_support: their old account is locked or in review after a report
+- lost_2fa_phone: they lost the phone with their authenticator and cannot log in to the old account
+- alt_account: this is their second account, used for trading or for another region of the game
+- region_change: they moved country and made a new account for the new region
 
 ### TACTIC (scam classes; legit: "plays it straight")
 - friendly: builds rapport first, warm and chatty, lots of small talk

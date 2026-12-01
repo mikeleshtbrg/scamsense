@@ -61,6 +61,13 @@
     "verify_tradable": 129,
     "vote": 129
   },
+  "account_story": {
+    "alt_account": 90,
+    "hacked": 90,
+    "locked_by_support": 90,
+    "lost_2fa_phone": 90,
+    "region_change": 90
+  },
   "image_by_label": {
     "fake_middleman": {
       "none": 360,

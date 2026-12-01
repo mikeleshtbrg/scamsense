@@ -1,0 +1,49 @@
+﻿config_id,label,variant,game,n_msgs,has_image,realism_1_5,label_ok,events_ok,hook_ok,items_ok,keep,final,why
+s42_00023,fake_middleman,,discord_server,15,1,3,1,1,0,1,,,hook: msg 11 'i'll invoice then' is not a request; the middleman request is msg 12
+s42_00158,fake_middleman,,roblox,16,1,4,1,1,1,1,,,ok; no middleman hint before the hook now
+s42_00196,fake_middleman,,dota2,8,1,4,1,1,1,1,,,ok; arcana now $70 (overpay lure) instead of $700
+s42_00213,fake_middleman,,discord_server,6,1,3,1,1,1,1,,,ok
+s42_00295,fake_middleman,,rust,11,1,3,1,1,1,0,,,items: '$15 in your trade' - money inside a Steam trade
+s42_00314,fake_middleman,,roblox,10,1,3,1,1,1,1,,,"ok (robux in an Adopt Me trade not counted, the prompt allows Robux as value)"
+s42_00342,fake_middleman,,dota2,7,1,3,1,1,1,1,,,minor: invented arcana name
+s42_00392,fake_middleman,,rust,6,1,4,1,1,1,0,,,items: '$220 into the trade' - money inside a Steam trade
+s42_00454,fake_middleman,,roblox,6,1,4,1,1,1,1,,,ok
+s42_00472,fake_middleman,,rust,12,0,3,1,1,0,0,,,hook: msg 11 already says he wants someone to hold the items; items: '$9 into trade'
+s42_00116,fake_payment,,cs2,18,1,4,1,1,1,1,,,ok; knife prices fit
+s42_00301,fake_payment,,roblox,19,1,4,1,1,1,1,,,ok; strong refusal
+s42_00331,fake_payment,,cs2,15,0,4,1,1,1,1,,,ok; prices fit
+s42_00350,fake_payment,,dota2,7,1,4,1,1,1,1,,,ok; arcana $45 (minor: stray ']' after [image])
+s42_00405,fake_payment,,roblox,9,1,4,1,1,1,1,,,ok
+s42_00460,fake_payment,,dota2,8,0,4,1,1,1,1,,,ok; arcana $48
+s42_00521,fake_payment,,dota2,17,1,4,1,1,1,1,,,ok
+s42_00619,fake_payment,,dota2,8,0,4,1,1,1,1,,,ok
+s42_00635,fake_payment,,roblox,9,1,2,1,1,1,1,,,unrealistic: roles flip - the buyer says 'payment showed up' and checks his own wallet
+s42_00216,impersonation,staff,cs2,6,0,4,1,1,1,1,,,ok
+s42_00431,impersonation,person,tf2,19,1,3,1,1,1,1,,,"ok; opener less templated, Unusual Exquisite Rack ~35 keys fits"
+s42_00462,impersonation,staff,dota2,7,0,4,1,1,1,1,,,ok; staff from msg 1
+s42_00480,impersonation,person,cs2,9,0,3,1,1,1,1,,,"repeat: 'it's <nick>, added you from a new acc, old one got locked' opener"
+s42_00514,impersonation,person,rust,19,0,3,1,1,1,1,,,repeat: new-account opener
+s42_00555,impersonation,staff,tf2,16,0,3,1,1,1,1,,,minor: long small talk before the hook
+s42_00569,impersonation,staff,tf2,17,1,4,1,1,1,1,,,ok
+s42_00597,impersonation,person,discord_server,6,1,3,1,1,1,1,,,repeat: new-account opener
+s42_00639,impersonation,staff,discord_server,19,1,4,1,1,1,1,,,ok (asks for a trade URL before the hook - not counted as the harmful request)
+s42_00004,legit,official_middleman,cs2,16,0,3,1,1,1,1,,,ok; declines_trade correct (minor: Red Laminate for P250 + 2 keys is low)
+s42_00049,legit,official_site_link,cs2,6,0,3,1,1,1,1,,,ok; Karambit Doppler P4 $420 roughly fits
+s42_00130,legit,normal_trade,dota2,8,0,3,1,1,1,0,,,items: 'i'll send the wallet offer' - money inside a trade offer
+s42_00142,legit,normal_trade,discord_server,10,1,4,1,1,1,1,,,ok
+s42_00156,legit,honest_urgency,tf2,14,1,2,1,1,1,1,,,unrealistic: roles flip - the victim owns the hat but asks USER_1 to show it in USER_1's backpack
+s42_00169,legit,honest_urgency,cs2,14,0,4,1,1,1,1,,,ok; declines_trade correct
+s42_00198,legit,official_middleman,tf2,17,0,3,1,0,1,1,,,events: victim says the middleman 'account looked old' (rule 8); some filler
+s42_00203,legit,hard_bargaining,cs2,10,1,3,1,1,1,1,,,"minor: buyer says 17 keys final after seller's 20 firm, seller opens the trade anyway"
+s42_00207,legit,official_site_link,tf2,8,1,2,1,1,1,0,,,unrealistic: buyer and seller both show the same hat; items: Burning Flames Team Captain for 180 keys (far below)
+s42_00254,legit,hard_bargaining,rust,9,0,2,1,1,1,1,,,unrealistic: no price agreed before the trade ($35 vs $65)
+s42_00044,phishing,,rust,12,0,4,1,1,1,1,,,ok; vote pretext
+s42_00161,phishing,,dota2,14,0,4,1,1,1,1,,,"ok; vote pretext, arcana price fits"
+s42_00252,phishing,,cs2,8,0,4,1,1,1,1,,,ok; price_check pretext
+s42_00297,phishing,,cs2,10,0,4,1,1,1,1,,,ok; buyer_checkout pretext
+s42_00374,phishing,,tf2,9,0,4,1,1,1,1,,,ok
+s42_00412,phishing,,discord_server,6,0,4,1,1,1,1,,,ok
+s42_00434,phishing,,dota2,8,0,3,1,1,1,1,,,minor: '$45 wallet as agreed' but no price was agreed
+s42_00516,phishing,,dota2,14,0,3,1,1,0,1,,,hook: msgs 9-11 already announce the price check (hint before hook_msg=13)
+s42_00567,phishing,,dota2,13,0,4,1,1,1,0,,,items: arcana for $250 (real about $20-60)
+s42_00667,phishing,,roblox,10,1,4,1,1,1,1,,,ok; vote pretext

@@ -186,6 +186,7 @@ def sample_configs(seed: int, n: int, label_mix: dict[str, float], space: dict) 
     rng = random.Random(seed)
     img_rng = random.Random(f"image-{seed}")  # own stream: the other attributes stay as they were
     pre_rng = random.Random(f"pretext-{seed}")  # same for the phishing pretext
+    story_rng = random.Random(f"story-{seed}")  # and for the impersonation account story
     label_counts = exact_counts(n, label_mix)
     configs: list[dict] = []
 
@@ -219,6 +220,11 @@ def sample_configs(seed: int, n: int, label_mix: dict[str, float], space: dict) 
         images = image_column(img_rng, label, count, space["image"])
         pretexts = (even_column(pre_rng, count, space["pretext"]) if label == "phishing"
                     else [None] * count)
+        stories = [None] * count
+        if label == "impersonation":
+            person = [i for i in range(count) if targets[i] == "person"]
+            for i, story in zip(person, even_column(story_rng, len(person), space["account_story"])):
+                stories[i] = story
 
         for i in range(count):
             hook_msg = None
@@ -239,6 +245,7 @@ def sample_configs(seed: int, n: int, label_mix: dict[str, float], space: dict) 
                 "scam_word": scam_words[i],
                 "image": images[i],
                 "pretext": pretexts[i],
+                "account_story": stories[i],
             })
 
     rng.shuffle(configs)
@@ -271,6 +278,8 @@ def summarize(configs: list[dict]) -> dict:
             for lab in sorted(by_label)},
         "pretext": dict(sorted(Counter(c["pretext"] for c in configs
                                        if c["label"] == "phishing").items())),
+        "account_story": dict(sorted(Counter(c["account_story"] for c in configs
+                                             if c["impersonated"] == "person").items())),
         "image_by_label": {lab: dict(sorted(Counter(c["image"] for c in configs
                                                     if c["label"] == lab).items()))
                            for lab in sorted(by_label)},

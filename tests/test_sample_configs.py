@@ -195,3 +195,11 @@ def test_phishing_pretexts_even_and_only_phishing(configs):
     assert set(pre) == set(SPACE["pretext"])
     assert max(pre.values()) - min(pre.values()) <= 1
     assert all(c["pretext"] is None for c in configs if c["label"] != "phishing")
+
+
+def test_account_story_only_for_impersonated_person(configs):
+    person = [c for c in configs if c["impersonated"] == "person"]
+    stories = Counter(c["account_story"] for c in person)
+    assert set(stories) == set(SPACE["account_story"])
+    assert max(stories.values()) - min(stories.values()) <= 1
+    assert all(c["account_story"] is None for c in configs if c["impersonated"] != "person")

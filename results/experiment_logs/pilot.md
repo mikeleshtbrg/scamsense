@@ -36,19 +36,39 @@ Details: `pilot/run1/auto_report.md`, `pilot/run1/review.md`, `pilot/run1/scores
 - Accepted 48/50; rejected on attempt 1: 4/50 (8%): wrong length 3, missing [image] 1, scam word 1.
 - Never accepted: s42_00301 and s42_00286, both wrong length on all 3 attempts (the model writes 20 messages for 18-19).
 - Tokens per accepted chat, retries included: input 2,228, output 1,046.
-- **Defective: 21/50** (19 read + 2 never accepted); lenient count 12/50. Mean realism 3.4. By class: legit 6, fake_middleman 5, fake_payment 5, phishing 2, impersonation 1.
+- **Defective: 22/50** (20 read + 2 never accepted); lenient count 13/50. Mean realism 3.4. By class: legit 6, fake_middleman 5, fake_payment 5, phishing 2, impersonation 2. (00431 re-scored as a hook error when run 3 was read: msg 12 already proposes moving the items.)
 - Fixed by v6: "Alex/Anna" 0/48 (run 1: 5); raw links 0; staff impersonators act as staff from message 1; phishing uses the sampled pretext (vote, price check, buyer checkout ...), the copied "sign in so it pulls your inv" line is gone (the stem "open this and sign in" remains in some); no trade offer without an event; scam question in own words; money inside a trade 1 chat (run 1: 5).
 
 | problem | chats | cause | next fix |
 |---|---|---|---|
 | far-off prices | 00196, 00331, 00350, 00460, 00161, 00567, 00004, 00049, 00156, 00207 | the v6 value line lists arcanas among "famous expensive items", so the model prices Dota arcanas at $260-700; the model does not know real prices | price anchors per game in the GAME table (or a vetted item list per game and value) |
 | float/patina on Rust skins | 00295, 00392 | rule 9 not followed | stronger wording in the Rust GAME line |
-| hint before the hook | 00158, 00161, 00567, 00639; 00446 off by one | the lead-up message still names the plan (middleman, vote, sign-in, review slot) | not solved by prompt wording; LLM judge or a different hook instruction |
+| hint before the hook | 00158, 00161, 00567, 00639, 00431; 00446 off by one | the lead-up message still names the plan (middleman, vote, sign-in, review slot) | not solved by prompt wording; LLM judge or a different hook instruction |
 | legit oddities | 00049, 00198, 00207, 00254 | official_middleman / official_site_link / hard_bargaining chats with confused roles, filler or no agreed price | |
 | account comment | 00619 (wrong account), 00198 ("account looks old") | rule 8 | |
 | impersonation person opener | 4/4 person chats open with "it's <nick>, new account, old one got locked by support" | model default | not counted as a defect; a sampled "account story" attribute would vary it |
 
 Details: `pilot/run2/auto_report.md`, `pilot/run2/review.md`, `pilot/run2/scores.csv`.
+
+## Run 3 · prompt v7, `configs/fewshots_v2.json` (run_id 20261201T130726Z)
+
+- Accepted 48/50; rejected on attempt 1: 7/50 (14%): wrong length 6, bad output 1.
+- Never accepted: s42_00286 (wrong length in all 3 runs: 18 asked, 16-20 written) and s42_00446 (length, then an [image] from both sides).
+- Tokens per accepted chat, retries included: input 2,609, output 1,107.
+- **Defective: 14/50** (12 read + 2 never accepted); lenient count 10/50. By class: legit 5, fake_middleman 4, phishing 2, fake_payment 1 (+2 never accepted), impersonation 0.
+- Fixed by v7: prices fit the game in all but 2 chats (run 2: 10), including every Dota arcana in fake_payment; no float on Rust or Dota items; impersonation has no defective chat.
+
+| problem | chats | note |
+|---|---|---|
+| money "put into the trade" | 00295, 00392, 00472, 00130 | in 3 of 4 the scammer says it (fake_middleman: "i'll put the $ in the trade"); rule 9 allows a scammer to lie about a payment, but not about what a Steam trade can hold |
+| roles flip (who owns or shows the item) | 00156, 00207, 00635 | rule 11 helped only partly |
+| hint or off-by-one at the hook | 00023, 00472, 00516 | down from 6 |
+| no price agreed before the trade | 00254 | hard_bargaining |
+| account comment | 00198 | official_middleman, 17 messages for a 1-key trade |
+| far-off price | 00207, 00567 | |
+| impersonation person opener (not counted) | 00480, 00514, 00597 | the same "it's <nick>, new acc, old one got locked" line |
+
+Details: `pilot/run3/auto_report.md`, `pilot/run3/review.md`, `pilot/run3/scores.csv`.
 
 ## Decision
 

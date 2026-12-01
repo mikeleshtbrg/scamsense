@@ -36,6 +36,7 @@ RAW_LINK = re.compile(
     r"https?://|www\.|\b[\w-]+\.(com|net|org|gg|io|me|ru|xyz|trade|tf|shop)\b(/\S*)?",
     re.IGNORECASE,
 )
+LENGTH_TOLERANCE = 1
 SCAM_WORD = re.compile(r"\bscam", re.IGNORECASE)
 BANNED_WITHOUT_SCAM_WORD = re.compile(r"\b(scam\w*|fraud\w*|fake\w*)", re.IGNORECASE)
 
@@ -91,7 +92,10 @@ class TradeChat(BaseModel):
 def text_problems(messages: list[str], cfg: dict) -> list[str]:
     """Rules of the prompt that code can check. Empty list = passed."""
     problems = []
-    if len(messages) != cfg["length"]:
+    # Length is an attribute for variety, not an exact target: one message more or
+    # less is fine (after the pilot, wrong length by 1 was the main rejection).
+    # Events and hook_msg must still fit, which TradeChat checks.
+    if abs(len(messages) - cfg["length"]) > LENGTH_TOLERANCE:
         problems.append(f"length {len(messages)} != {cfg['length']}")
     text = "\n".join(messages)
     if "[EVENT]" in text:

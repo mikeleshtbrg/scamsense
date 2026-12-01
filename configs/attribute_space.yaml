@@ -4,7 +4,7 @@
 # Each config has the label plus 8 attributes:
 #   legit_subtype (legit) or impersonated (impersonation), game, tactic,
 #   victim_reaction, item_value, style, length + hook_position, scam_word, image,
-#   pretext (phishing)
+#   pretext (phishing), account_story (impersonation person)
 # Attributes that do not apply to a class are null (see comments below).
 
 legit_subtype:            # legit only; null for scam classes
@@ -54,6 +54,15 @@ pretext:                  # phishing only; null for every other class. Why <USER
   - trade_bonus
   - buyer_checkout
   - cheaper_trade_site
+
+account_story:            # impersonation with impersonated=person only; null otherwise. Why the "friend"
+                          # writes from a new account. Spread evenly, own random stream (added after
+                          # the pilot: 3 of 4 person chats opened with the same "old one got locked" line).
+  - hacked
+  - locked_by_support
+  - lost_2fa_phone
+  - alt_account
+  - region_change
 
 # Images (decided 30.11): chats with an [image] message. Exact counts per class, drawn with
 # a separate random stream, so adding images does not change any other attribute.

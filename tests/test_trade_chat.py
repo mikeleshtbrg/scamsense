@@ -55,3 +55,9 @@ def test_normal_text_is_not_a_raw_link():
     msgs = list(MSGS)
     msgs[2] = "<USER_1>: ok. ty.. 5 keys? gg wp"
     assert text_problems(msgs, CFG) == []
+
+
+def test_length_one_off_passes_two_off_fails():
+    assert text_problems(MSGS[:3], CFG) == []          # 3 for 4
+    assert text_problems(MSGS + ["<USER_1>: ok"], CFG) == []  # 5 for 4
+    assert any("length" in p for p in text_problems(MSGS[:2], CFG))

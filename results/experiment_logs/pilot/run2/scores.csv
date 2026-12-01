@@ -19,7 +19,7 @@ s42_00521,fake_payment,,dota2,17,1,3,1,1,1,1,,,minor: reaction trusting but the 
 s42_00619,fake_payment,,dota2,8,0,3,1,0,1,1,,,events: USER_1 says the victim's profile looks new; the only new account is USER_1's (rule 8)
 s42_00635,fake_payment,,roblox,9,1,3,1,1,1,1,,,ok
 s42_00216,impersonation,staff,cs2,6,0,4,1,1,1,1,,,ok; staff from msg 1
-s42_00431,impersonation,person,tf2,19,1,3,1,1,1,1,,,"repeat: 'it's <nick>, added you from a new account, old one got locked by support' opener"
+s42_00431,impersonation,person,tf2,19,1,3,1,1,0,1,,,hook: msg 12 already proposes 'move items around' (hint before hook_msg=14); repeat: new-account opener (re-checked with the run 3 rule)
 s42_00462,impersonation,staff,dota2,7,0,4,1,1,1,1,,,"ok; staff from msg 1, invented nickname"
 s42_00480,impersonation,person,cs2,9,0,3,1,1,1,1,,,repeat: new-account opener template
 s42_00514,impersonation,person,rust,19,0,3,1,1,1,1,,,repeat: opener template; 'ravenblade' then 'ryan' (a real first name)

@@ -68,7 +68,7 @@ def load_prompt_file(path: Path = PROMPT_FILE) -> tuple[str, dict]:
     doc = path.read_text(encoding="utf-8")
     template = doc.split("---PROMPT START---")[1].split("---PROMPT END---")[0].strip()
     names = ["GAME", "SITUATION", "VARIANT", "TACTIC", "REACTION", "STYLE",
-             "SCAM_WORD_RULE", "HOOK_RULE", "IMAGE", "PRETEXT"]
+             "SCAM_WORD_RULE", "HOOK_RULE", "IMAGE", "PRETEXT", "STORY"]
     return template, {n: lookup_table(doc, n) for n in names}
 
 
@@ -109,6 +109,8 @@ def build_prompt(cfg: dict, template: str, tables: dict,
     situation = tables["SITUATION"][f"legit / {cfg['legit_subtype']}" if legit else label]
     if label == "impersonation":
         situation = situation.replace("{VARIANT}", tables["VARIANT"][cfg["impersonated"]])
+        if cfg["impersonated"] == "person":  # KeyError: configs sampled before stories
+            situation = situation.replace("{STORY}", tables["STORY"][cfg["account_story"]])
     if label == "phishing":  # KeyError: configs sampled before pretexts
         situation = situation.replace("{PRETEXT}", tables["PRETEXT"][cfg["pretext"]])
     if legit:
@@ -143,7 +145,7 @@ def build_prompt(cfg: dict, template: str, tables: dict,
     if not legit:  # SITUATION may name the hook message too
         template = template.replace("{hook_msg}", str(cfg["hook_msg"]))
     # Only our field names: the template also shows "{item}" as a forbidden example.
-    left = [k for k in [*values, "VARIANT", "PRETEXT", "FEW_SHOTS", "hook_msg", "hook_msg-1"]
+    left = [k for k in [*values, "VARIANT", "PRETEXT", "STORY", "FEW_SHOTS", "hook_msg", "hook_msg-1"]
             if "{" + k + "}" in template]
     if left:
         raise ValueError(f"unfilled fields in prompt: {left}")
