@@ -31,9 +31,24 @@ Config finding (left as is): in 112 of 900 `refuses_or_blocks` configs the hook 
 
 Details: `pilot/run1/auto_report.md`, `pilot/run1/review.md`, `pilot/run1/scores.csv`.
 
-## Run 2 · prompt v6, `configs/fewshots_v2.json` (run_id ...)
+## Run 2 · prompt v6, `configs/fewshots_v2.json` (run_id 20261201T125526Z)
 
-...
+- Accepted 48/50; rejected on attempt 1: 4/50 (8%): wrong length 3, missing [image] 1, scam word 1.
+- Never accepted: s42_00301 and s42_00286, both wrong length on all 3 attempts (the model writes 20 messages for 18-19).
+- Tokens per accepted chat, retries included: input 2,228, output 1,046.
+- **Defective: 21/50** (19 read + 2 never accepted); lenient count 12/50. Mean realism 3.4. By class: legit 6, fake_middleman 5, fake_payment 5, phishing 2, impersonation 1.
+- Fixed by v6: "Alex/Anna" 0/48 (run 1: 5); raw links 0; staff impersonators act as staff from message 1; phishing uses the sampled pretext (vote, price check, buyer checkout ...), the copied "sign in so it pulls your inv" line is gone (the stem "open this and sign in" remains in some); no trade offer without an event; scam question in own words; money inside a trade 1 chat (run 1: 5).
+
+| problem | chats | cause | next fix |
+|---|---|---|---|
+| far-off prices | 00196, 00331, 00350, 00460, 00161, 00567, 00004, 00049, 00156, 00207 | the v6 value line lists arcanas among "famous expensive items", so the model prices Dota arcanas at $260-700; the model does not know real prices | price anchors per game in the GAME table (or a vetted item list per game and value) |
+| float/patina on Rust skins | 00295, 00392 | rule 9 not followed | stronger wording in the Rust GAME line |
+| hint before the hook | 00158, 00161, 00567, 00639; 00446 off by one | the lead-up message still names the plan (middleman, vote, sign-in, review slot) | not solved by prompt wording; LLM judge or a different hook instruction |
+| legit oddities | 00049, 00198, 00207, 00254 | official_middleman / official_site_link / hard_bargaining chats with confused roles, filler or no agreed price | |
+| account comment | 00619 (wrong account), 00198 ("account looks old") | rule 8 | |
+| impersonation person opener | 4/4 person chats open with "it's <nick>, new account, old one got locked by support" | model default | not counted as a defect; a sampled "account story" attribute would vary it |
+
+Details: `pilot/run2/auto_report.md`, `pilot/run2/review.md`, `pilot/run2/scores.csv`.
 
 ## Decision
 

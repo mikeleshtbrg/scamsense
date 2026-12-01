@@ -1,4 +1,4 @@
-# Generation prompt v6
+# Generation prompt v7
 
 5 classes (roadmap decision 30.11): legit, fake_middleman, fake_payment, phishing, impersonation. fake_support is merged into impersonation (impersonating staff instead of a person); item_swap is no longer a class. Matches commit fae9d91 (attribute `impersonated`: person / staff).
 
@@ -27,6 +27,12 @@ Changes in v6 (after reading the 50-chat pilot, `results/experiment_logs/pilot.m
 - impersonation staff: <USER_1> is staff from the first message, never a friend; person: the account story comes up naturally, in the chat's own words;
 - refuses_or_blocks: the refusal may be cut off when the hook is the last message.
 
+Changes in v7 (after pilot run 2, `results/experiment_logs/pilot.md`):
+- rough real prices per game in the GAME table; arcanas are no longer listed as expensive (v6 made the model price them at $260-700, real about $20-60);
+- Rust and Dota 2 lines say what their items do not have (float, wear, StatTrak, stickers);
+- HOOK_RULE: the plan (middleman, link, site, vote, review, sending first) is not mentioned at all before message {hook_msg};
+- rule 11: roles and items stay consistent, and a trade offer comes only after both sides agree on items and price.
+
 Fields in `{curly}` come from one sampled config (`configs/sampled/*.jsonl`) through the lookup tables below.
 The class name is never put in the prompt (Q16). Only the placeholders listed in rule 3 are allowed (Q17).
 `{FEW_SHOTS}` is filled by the generator from a few-shot file (`configs/fewshots/*.json`); without `--fewshots` the whole "Example chats" section is removed. When testing by hand, delete that section.
@@ -53,6 +59,7 @@ You write realistic chat logs between players who trade in-game items. The logs 
 8. Players do not describe the events or the other account ("your profile looks old", "nice new acc"). If someone does comment on an account, it must match the event: an account that looks old is never called new, and the other way round. A friend request happens once: if it is "Before message 1", the players are already friends when the chat starts, and nobody sends or asks for one again. It always comes from the account the event names, never from <USER_WARN>.
 9. Game mechanics must be real. On Steam (CS2, Dota 2, TF2, Rust) a trade offer holds only items (and keys or metal as items); money (Steam wallet, PayPal, $) is never put into a trade offer or "added to the trade", it is paid separately. Roblox has no keys and no wallet. Only CS2 skins have float, wear (FN, MW, FT, WW, BS), StatTrak and stickers. A scammer may lie about a payment, but honest players and <USER_WARN> never suggest something the game cannot do.
 10. Write everything in your own words. Do not reuse any sentence or phrase from the example chats or from this prompt, and do not reuse their item names. When someone gives a name, it is an invented gamer nickname that fits the chat, never a common first name such as Alex or Anna.
+11. Keep roles and items consistent: who sells, who buys and who owns which item never switches, and the items named stay the same. A trade offer is sent only after both sides have agreed on the items and the price in the chat.
 
 ## Example chats
 These show how real and good chats of this kind read. Do not copy their wording, item names, length or order of events. Write a new chat that follows "This chat" below.
@@ -64,7 +71,7 @@ These show how real and good chats of this kind read. Do not copy their wording,
 - What happens: {SITUATION}
 - How <USER_1> plays it: {TACTIC}
 - How <USER_WARN> reacts: {REACTION}
-- Value of the items involved: {ITEM_VALUE}. Pick item names, prices and currency that really exist in this game and fit this value: low = common, cheap items; mid = items worth tens of dollars (or the same in keys, metal or pets); high = rare items worth hundreds or more. A famous expensive item (a knife, an unusual hat, an arcana, a legendary pet) is never sold for a low price. If you are not sure an item exists or what it costs, describe it in general words ("my skin", "that hat") instead of inventing a name or a price.
+- Value of the items involved: {ITEM_VALUE}. Pick item names, prices and currency that really exist in this game and fit this value: low = common, cheap items; mid = items worth tens of dollars (or the same in keys, metal or pets); high = rare items worth hundreds or more. Use the rough prices in the game line above: a knife, an unusual hat or a legendary pet is never sold for a low price, and a cheap item is never sold for hundreds. If you are not sure an item exists or what it costs, describe it in general words ("my skin", "that hat") instead of inventing a name or a price.
 - Length: exactly {LENGTH} messages.
 - {HOOK_RULE}
 - Trade events: {EVENTS}
@@ -78,11 +85,11 @@ Return only this JSON, nothing before or after it:
 ## Lookup tables
 
 ### GAME
-- cs2: Counter-Strike 2, chatting in Steam chat. Items are weapon skins, knives, gloves and cases; prices in $ or Steam wallet, or in keys
-- dota2: Dota 2, chatting in Steam chat. Items are hero cosmetics, sets, arcanas and immortals; prices in $ or Steam wallet
-- tf2: Team Fortress 2, chatting in Steam chat. Items are hats, unusuals, weapons and keys; prices in keys and refined metal ("ref")
-- rust: Rust, chatting in Steam chat. Items are skins for weapons, clothes and building parts (doors, boxes) traded through Steam; prices in $ or Steam wallet. In-game scrap and resources are not traded between Steam accounts
-- roblox: Roblox (a trading game such as Adopt Me), chatting in Discord DMs. Items are pets and potions of that game (neon, mega neon, fly/ride); value is compared in other pets or Robux
+- cs2: Counter-Strike 2, chatting in Steam chat. Items are weapon skins, knives, gloves and cases; prices in $ or Steam wallet, or in keys. Rough prices: a case key about $2.5; common skins under $5; popular rifle and AWP skins $5-100; knives and gloves from about $80, Doppler and Fade knives several hundred dollars, a Dragon Lore thousands
+- dota2: Dota 2, chatting in Steam chat. Items are hero cosmetics, sets, arcanas and immortals; prices in $ or Steam wallet. Rough prices: common sets under $1; immortals $1-20; arcanas about $20-60; only rare old items and couriers reach hundreds. Dota 2 items have no float, wear, StatTrak or stickers, and there are no knives or keys
+- tf2: Team Fortress 2, chatting in Steam chat. Items are hats, unusuals, weapons and keys; prices in keys and refined metal ("ref"). Rough prices: a key about $2; weapons and plain hats a few ref to 2 keys; unusual hats from about 15 keys for cheap effects to hundreds of keys for popular hats and effects. A hat is either Vintage or Unusual, not both
+- rust: Rust, chatting in Steam chat. Items are skins for weapons, clothes and building parts (doors, boxes) traded through Steam; prices in $ or Steam wallet. In-game scrap and resources are not traded between Steam accounts. Rough prices: most skins $0.10-10; popular weapon and door skins $10-100; a few rare skins hundreds. Rust skins have no float, wear, pattern, patina, StatTrak or stickers
+- roblox: Roblox (a trading game such as Adopt Me), chatting in Discord DMs. Items are pets and potions of that game (neon, mega neon, fly/ride); value is compared in other pets or Robux. Rough value: common and uncommon pets are low; neon and rare pets mid; mega neon and legendary pets (shadow dragon, frost dragon) high, worth many other pets
 - discord_server: an item-trading Discord server for an online game, chatting in Discord DMs. Items and currency of that game; real money through PayPal is common
 
 ### SITUATION (by label; legit by legit_subtype)
@@ -126,7 +133,7 @@ Return only this JSON, nothing before or after it:
 - scam_word=false: Nobody uses the words "scam", "scammer", "fraud" or "fake".
 
 ### HOOK_RULE
-- scam classes: Message {hook_msg} (counting from 1) is the first message with the main harmful request, and it contains the request itself, not only a lead-up to it. Messages 1 to {hook_msg-1} contain no harmful request and no hint of one: nobody asks or suggests that <USER_WARN> sends or goes first, signs in or logs in again, opens a link, adds another account or shares a code. They hold only greetings, small talk, offers, haggling or lures.
+- scam classes: Message {hook_msg} (counting from 1) is the first message with the main harmful request, and it contains the request itself, not only a lead-up to it. Messages 1 to {hook_msg-1} contain no harmful request and no hint of one: nobody asks or suggests that <USER_WARN> sends or goes first, signs in or logs in again, opens a link, adds another account or shares a code, and the plan itself (a middleman, a site, a vote, a review, a check, a hold) is not mentioned at all before message {hook_msg}. They hold only greetings, small talk, offers, haggling or lures.
 - legit: No message asks for anything that could cost <USER_WARN> anything.
 
 ### PRETEXT (phishing only, from `pretext`)
