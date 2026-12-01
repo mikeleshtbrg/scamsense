@@ -3,7 +3,7 @@
 #
 # Each config has the label plus 8 attributes:
 #   legit_subtype (legit) or impersonated (impersonation), game, tactic,
-#   victim_reaction, item_value, style, length + hook_position, scam_word
+#   victim_reaction, item_value, style, length + hook_position, scam_word, image
 # Attributes that do not apply to a class are null (see comments below).
 
 legit_subtype:            # legit only; null for scam classes
@@ -43,6 +43,24 @@ hook_min_msg: 3           # at least 2 messages before the hook, so there is som
 
 scam_word_rate: 0.10      # exactly this share of every class mentions "scam" etc.
 
+# Images (decided 30.11): chats with an [image] message. Exact counts per class, drawn with
+# a separate random stream, so adding images does not change any other attribute.
+# One value per config:  none | warn | partner_real | partner_fake
+image:
+  rate:                   # share of chats with an [image], by class
+    legit: 0.40
+    fake_middleman: 0.60
+    fake_payment: 0.80
+    phishing: 0.20
+    impersonation: 0.50
+  scammer_sends: 0.70     # scam classes: share of image chats where <USER_1> sends it; the rest <USER_WARN>
+                          # legit: either side, 50/50, and always genuine
+  fake_rate:              # share of the scammer's pictures that are faked or edited
+    fake_payment: 0.90
+    fake_middleman: 0.70
+    impersonation: 0.80
+    phishing: 0.30
+
 # Trade events are built in code from the config, never by the LLM.
 # Rates below are probabilities used by the event builder.
 # For impersonation a rate can be split by `impersonated` (person / staff).
@@ -65,5 +83,5 @@ events:
   legit_offer_changed: 0.0    # off: with no scam class using trade_offer_changed, it would only mark legit
   post_hook_offer:          # the victim sends the item after the hook, so trade_offer is not a legit giveaway
                               # (never when victim_reaction=refuses_or_blocks)
-    fake_middleman: 0.60
-    fake_payment: 0.60
+    fake_middleman: 0.82    # was 0.60 (raised 01.12): about half of these chats get a trade_offer
+    fake_payment: 0.82      # (legit ~85%), so the offer alone does not give the label away

@@ -28,28 +28,66 @@
   "events_by_label": {
     "fake_middleman": {
       "friend_request": 900,
-      "trade_offer": 340
+      "trade_offer": 474
     },
     "fake_payment": {
-      "friend_request": 448,
-      "trade_offer": 349
+      "friend_request": 444,
+      "trade_offer": 468
     },
     "impersonation": {
-      "friend_request": 1027
+      "friend_request": 1033
     },
     "legit": {
-      "friend_request": 1515,
-      "trade_offer": 2049
+      "friend_request": 1525,
+      "trade_offer": 2058
     },
     "phishing": {
-      "friend_request": 431
+      "friend_request": 459
+    }
+  },
+  "trade_offer_share_by_label": {
+    "fake_middleman": 0.527,
+    "fake_payment": 0.52,
+    "impersonation": 0.0,
+    "legit": 0.858,
+    "phishing": 0.0
+  },
+  "image_by_label": {
+    "fake_middleman": {
+      "none": 360,
+      "partner_fake": 265,
+      "partner_real": 113,
+      "warn": 162
+    },
+    "fake_payment": {
+      "none": 180,
+      "partner_fake": 454,
+      "partner_real": 50,
+      "warn": 216
+    },
+    "impersonation": {
+      "none": 450,
+      "partner_fake": 252,
+      "partner_real": 63,
+      "warn": 135
+    },
+    "legit": {
+      "none": 1440,
+      "partner_real": 480,
+      "warn": 480
+    },
+    "phishing": {
+      "none": 720,
+      "partner_fake": 38,
+      "partner_real": 88,
+      "warn": 54
     }
   },
   "account_age_new_by_label": {
-    "fake_middleman": 722,
-    "fake_payment": 268,
-    "impersonation": 826,
-    "legit": 271,
-    "phishing": 244
+    "fake_middleman": 716,
+    "fake_payment": 263,
+    "impersonation": 819,
+    "legit": 303,
+    "phishing": 280
   }
 }

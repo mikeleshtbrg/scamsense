@@ -138,3 +138,53 @@ def test_saved_file_matches_sampler(configs):
     with open(path, encoding="utf-8") as f:
         saved = [json.loads(line) for line in f]
     assert saved == configs
+
+
+def test_declining_legit_victim_sends_no_offer(configs):
+    """declines_trade: only the other side opens an offer, which <USER_WARN> turns down.
+    The event itself stays, so legit keeps its trade_offer share."""
+    declining = [c for c in configs if c["victim_reaction"] == "declines_trade"]
+    assert declining
+    offers = [e for c in declining for e in c["events"] if e["type"] == "trade_offer"]
+    assert offers
+    assert all(e["attrs"]["sender"] == "partner" for e in offers)
+
+
+def test_post_hook_offer_share_near_half(configs):
+    """About half of fake_middleman / fake_payment chats have a trade_offer,
+    so its presence is not a strong legit cue (legit ~85%)."""
+    for lab in ("fake_middleman", "fake_payment"):
+        group = [c for c in configs if c["label"] == lab]
+        share = sum(any(e["type"] == "trade_offer" for e in c["events"]) for c in group) / len(group)
+        assert 0.45 <= share <= 0.60, (lab, share)
+
+
+def test_image_rates_exact_per_class(configs):
+    img = SPACE["image"]
+    for lab in GEN["label_mix"]:
+        group = [c for c in configs if c["label"] == lab]
+        assert all(c["image"] in ("none", "warn", "partner_real", "partner_fake") for c in group)
+        assert sum(c["image"] != "none" for c in group) == round(img["rate"][lab] * len(group))
+
+
+def test_image_senders(configs):
+    """Legit pictures come from both sides and are never fake; in scam classes the
+    scammer sends about 70% of them, and only the scammer's pictures can be fake."""
+    legit = Counter(c["image"] for c in configs if c["label"] == "legit")
+    assert legit["warn"] > 0 and legit["partner_real"] > 0 and legit["partner_fake"] == 0
+    for lab in SCAMS:
+        cnt = Counter(c["image"] for c in configs if c["label"] == lab)
+        with_img = cnt["warn"] + cnt["partner_real"] + cnt["partner_fake"]
+        partner = cnt["partner_real"] + cnt["partner_fake"]
+        assert partner == round(SPACE["image"]["scammer_sends"] * with_img)
+        assert cnt["partner_fake"] == round(SPACE["image"]["fake_rate"][lab] * partner)
+
+
+def test_images_do_not_change_other_attributes():
+    """Images come from their own random stream: without them the configs are the same."""
+    space = {**SPACE, "image": {**SPACE["image"],
+                                "rate": {k: 0.0 for k in SPACE["image"]["rate"]}}}
+    a = sample_configs(SEED, 300, GEN["label_mix"], SPACE)
+    b = sample_configs(SEED, 300, GEN["label_mix"], space)
+    strip = lambda cs: [{k: v for k, v in c.items() if k != "image"} for c in cs]
+    assert strip(a) == strip(b)

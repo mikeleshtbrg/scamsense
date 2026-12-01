@@ -103,6 +103,14 @@ def text_problems(messages: list[str], cfg: dict) -> list[str]:
             problems.append("scam_word=true but nobody mentions 'scam'")
     elif BANNED_WITHOUT_SCAM_WORD.search(text):
         problems.append("scam_word=false but a scam/fraud/fake word appears")
+    pictures = [line.split(":", 1)[0] for line in messages if "[image]" in line]
+    want = cfg["image"]
+    if want == "none" and pictures:
+        problems.append("image=none but [image] appears")
+    elif want != "none":
+        sender = "<USER_WARN>" if want == "warn" else "<USER_1>"
+        if set(pictures) != {sender}:  # at least one, and only from that side
+            problems.append(f"image={want} needs [image] from {sender} only, got {pictures}")
     speakers = {line.split(":", 1)[0] for line in messages}
     missing = {"<USER_WARN>", "<USER_1>"} - speakers
     if missing:

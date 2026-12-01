@@ -111,3 +111,19 @@ def test_review_and_pick(tmp_path, configs):
     examples = fs.load_fewshots(nxt)
     assert len(examples) == len(chosen) and code == 0
     assert all(ex["source"] == "generated" for ex in examples)
+
+
+def test_prompt_says_who_sends_the_picture(configs):
+    for value, words in [("none", "do not write [image]"), ("partner_fake", "faked or edited"),
+                         ("warn", "<USER_WARN> sends one picture")]:
+        cfg = {**first(configs, label="fake_payment"), "image": value}
+        assert words in build_prompt(cfg, *load_prompt_file())
+
+
+def test_pilot_is_fixed_and_apart_from_rounds(configs):
+    from src.data.generate import pick_pilot
+    pilot = pick_pilot(configs, 42)
+    assert pilot == pick_pilot(configs, 42)
+    assert len(pilot) == 50 and len({c["config_id"] for c in pilot}) == 50
+    rounds = {c["config_id"] for r in (1, 2, 3) for c in pick_round(configs, r, 10)}
+    assert not rounds & {c["config_id"] for c in pilot}

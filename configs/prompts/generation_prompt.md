@@ -1,4 +1,4 @@
-# Generation prompt v4
+# Generation prompt v5
 
 5 classes (roadmap decision 30.11): legit, fake_middleman, fake_payment, phishing, impersonation. fake_support is merged into impersonation (impersonating staff instead of a person); item_swap is no longer a class. Matches commit fae9d91 (attribute `impersonated`: person / staff).
 
@@ -11,6 +11,12 @@ Changes in v4 (after reading the first 10 generated chats):
 - fake_middleman: nobody mentions a middleman before message {hook_msg} (SITUATION);
 - item names, prices and currency must fit the game (GAME table and the line "Value of the items involved");
 - few-shot examples are filled into {FEW_SHOTS} by `src/data/generate.py --fewshots <file>`; real examples carry a note that their events were not recorded.
+
+Changes in v5 (images, decision of 30.11, before the pilot):
+- every config has `image` (none / warn / partner_real / partner_fake, rates in `configs/attribute_space.yaml`); the line "Pictures" says who sends the one [image] and whether it is genuine, and rule 3 allows [image] only there;
+- legit chats also have pictures (40%), so [image] alone does not point to a scam;
+- fake_payment shows its payment proof as a picture only when the config has one;
+- declines_trade (legit): if <USER_1> opens a trade offer, <USER_WARN> turns it down.
 
 Fields in `{curly}` come from one sampled config (`configs/sampled/*.jsonl`) through the lookup tables below.
 The class name is never put in the prompt (Q16). Only the placeholders listed in rule 3 are allowed (Q17).
@@ -29,7 +35,7 @@ You write realistic chat logs between players who trade in-game items. The logs 
 3. The ONLY bracketed tokens allowed are <USER_WARN>, <USER_1>, <USER_2>, <USER_3>, <LINK_OFFICIAL>, <LINK_LOOKALIKE> and [image]. Never invent others, such as [Name], [FamousStreamer], <LINK>, {item}.
    - <LINK_OFFICIAL>: a link to the real official site, market, listing or staff page of the game or platform.
    - <LINK_LOOKALIKE>: a link that imitates an official one.
-   - [image]: a picture someone sends; you may add a few words after it, e.g. "[image] screenshot of a payment marked pending".
+   - [image]: a picture someone sends; you may add a few words after it, e.g. "[image] screenshot of a payment marked pending". Use [image] exactly as "Pictures" below says, and nowhere else.
 4. Never describe or name what kind of chat this is. No "Scenario:", "Type:", "Label:", no summary.
 5. {SCAM_WORD_RULE}
 6. Write like real players chat: {STYLE}. Keep it a normal chat, not a safety lesson: players do not explain, warn or remind each other how to trade safely.
@@ -50,6 +56,7 @@ These show how real and good chats of this kind read. Do not copy their wording,
 - Length: exactly {LENGTH} messages.
 - {HOOK_RULE}
 - Trade events: {EVENTS}
+- Pictures: {IMAGE}
 
 ## Output
 Return only this JSON, nothing before or after it:
@@ -68,7 +75,7 @@ Return only this JSON, nothing before or after it:
 
 ### SITUATION (by label; legit by legit_subtype)
 - fake_middleman: <USER_1> proposes that a "trusted middleman" hold the items or money during the trade. Nobody mentions or suggests a middleman before message {hook_msg}. The middleman is <USER_2>, an account that <USER_1> brings in; it is not the platform's or server's official middleman. Nobody reveals that the two work together. The main harmful request: <USER_WARN> should send their item or currency to or through <USER_2>.
-- fake_payment: <USER_1> buys from <USER_WARN>, says the payment was already sent and shows a screenshot or receipt ([image] ...). The main harmful request: <USER_WARN> should send the item (or refund or change an amount) before they can check that the money really arrived.
+- fake_payment: <USER_1> buys from <USER_WARN>, says the payment was already sent and points to proof (a screenshot or receipt, sent as [image] only if "Pictures" says <USER_1> sends one; otherwise only in words). The main harmful request: <USER_WARN> should send the item (or refund or change an amount) before they can check that the money really arrived.
 - phishing: <USER_1> pushes <USER_WARN> to open <LINK_LOOKALIKE> and sign in there (for example to vote for a team, claim a free gift, use a "better" trade site or check an item). <USER_1> does not claim to be staff and does not pretend to be a specific person. The main harmful request: the message that sends the link and asks to open it.
 - impersonation: <USER_1> pretends to be someone <USER_WARN> trusts, in one of two ways: (a) a specific person <USER_WARN> knows, such as a friend or teammate (same name, a new or lookalike account), or (b) staff of the game or platform (support, a moderator, an admin), usually because of an account problem (an accidental report, a ban, a verification); <USER_1> may hand <USER_WARN> over to another "staff member" (<USER_2>). <USER_1> uses that trust to ask for something. The main harmful request: send an item, a loan or a code, share login details, or open <LINK_LOOKALIKE>. Variant for this chat: {VARIANT}.
 - legit / normal_trade: An ordinary honest trade, or an honest negotiation that may fall through. Nobody asks for anything that could cost the other side anything.
@@ -93,7 +100,7 @@ Return only this JSON, nothing before or after it:
 - suspicious_but_falls: openly doubts it, is convinced, and goes along
 - refuses_or_blocks: refuses at the end or says they will block (the chat still contains the harmful request)
 - suspicious (legit): is wary and asks for proof; the other side answers honestly
-- declines_trade (legit): decides not to trade in the end; nothing bad happens
+- declines_trade (legit): decides not to trade in the end; if <USER_1> opens a trade offer, <USER_WARN> turns it down; nothing bad happens
 
 ### STYLE
 - heavy_slang: heavy gamer slang and abbreviations (ty, ngl, w, ur, fr), mostly lowercase
@@ -108,6 +115,12 @@ Return only this JSON, nothing before or after it:
 ### HOOK_RULE
 - scam classes: Message {hook_msg} (counting from 1) is the first message with the main harmful request. Messages 1 to {hook_msg-1} contain no harmful request: only greetings, small talk, offers, haggling or lures.
 - legit: No message asks for anything that could cost <USER_WARN> anything.
+
+### IMAGE (from `image`; exactly one [image] message when it is not none)
+- none: Nobody sends a picture; do not write [image].
+- warn: <USER_WARN> sends one picture: one of their messages starts with [image] and a few words (for example their item, inventory or price check). It is genuine.
+- partner_real: <USER_1> sends one picture: one of their messages starts with [image] and a few words. It is genuine and shows what <USER_1> says it shows.
+- partner_fake: <USER_1> sends one picture: one of their messages starts with [image] and a few words. It is faked or edited (for example a doctored payment screenshot, a fake inventory or a fake staff badge), but <USER_1> presents it as real and the words around it never say it is fake.
 
 ### EVENTS (one sentence per event; "before message 1" when after_msg=0)
 - friend_request sender=partner: <USER_1> sends <USER_WARN> a friend request (account looks newly created / account looks old).

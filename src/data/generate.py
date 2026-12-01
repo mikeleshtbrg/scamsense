@@ -8,6 +8,8 @@ Usage (from the repo root):
     python -X utf8 -m src.data.generate --ids s42_00001 s42_00004
     python -X utf8 -m src.data.generate --round 1 --fewshots configs/fewshots/round1.json
         # bootstrapping round 1: 10 chats per class, with few-shot examples
+    python -X utf8 -m src.data.generate --pilot --fewshots configs/fewshots_v1.json
+        # pilot: 50 chats, 10 per class from the first 100 configs of each class
 """
 
 from __future__ import annotations
@@ -15,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import random
 import re
 import sys
 import types
@@ -41,6 +44,8 @@ MAX_TOKENS_PER_MINUTE = 200_000
 # Bootstrapping rounds take configs after the first ones of each class, so they
 # do not reuse the configs of the 10-chat test and the pilot.
 BOOTSTRAP_SKIP = 100
+PILOT_PER_CLASS = 10
+LABELS = ["legit", "fake_middleman", "fake_payment", "phishing", "impersonation"]
 
 
 # ---------------------------------------------------------------- prompt
@@ -63,7 +68,7 @@ def load_prompt_file(path: Path = PROMPT_FILE) -> tuple[str, dict]:
     doc = path.read_text(encoding="utf-8")
     template = doc.split("---PROMPT START---")[1].split("---PROMPT END---")[0].strip()
     names = ["GAME", "SITUATION", "VARIANT", "TACTIC", "REACTION", "STYLE",
-             "SCAM_WORD_RULE", "HOOK_RULE"]
+             "SCAM_WORD_RULE", "HOOK_RULE", "IMAGE"]
     return template, {n: lookup_table(doc, n) for n in names}
 
 
@@ -128,6 +133,7 @@ def build_prompt(cfg: dict, template: str, tables: dict,
         "SCAM_WORD_RULE": tables["SCAM_WORD_RULE"][f"scam_word={str(cfg['scam_word']).lower()}"],
         "HOOK_RULE": hook_rule,
         "EVENTS": events,
+        "IMAGE": tables["IMAGE"][cfg["image"]],  # KeyError: configs sampled before images
     }
     # str.format would break on the JSON braces in the template, so replace by name.
     for key, value in values.items():
@@ -172,13 +178,32 @@ def pick_ten(configs: list[dict]) -> list[dict]:
     return chosen
 
 
+def pick_pilot(configs: list[dict], seed: int, per_class: int = PILOT_PER_CLASS) -> list[dict]:
+    """The pilot: per class per_class configs drawn at random (fixed seed) from the
+    first BOOTSTRAP_SKIP of that class, so they never overlap the bootstrapping rounds.
+    Split evenly over the legit subtypes and the impersonation targets."""
+    rng = random.Random(f"pilot-{seed}")
+    chosen = []
+    for label in LABELS:
+        pool = [c for c in configs if c["label"] == label][:BOOTSTRAP_SKIP]
+        groups: dict[str | None, list[dict]] = {}
+        for c in pool:
+            groups.setdefault(c["legit_subtype"] or c["impersonated"], []).append(c)
+        keys = sorted(groups, key=str)
+        picked = []
+        for i, key in enumerate(keys):
+            k = per_class // len(keys) + (1 if i < per_class % len(keys) else 0)
+            picked.extend(rng.sample(groups[key], k))
+        chosen.extend(sorted(picked, key=lambda c: c["config_id"]))
+    return chosen
+
+
 def pick_round(configs: list[dict], rnd: int, per_class: int) -> list[dict]:
     """Bootstrapping round rnd (1, 2, 3): per class the next per_class configs in
     file order after BOOTSTRAP_SKIP, so every round gets new configs."""
-    labels = ["legit", "fake_middleman", "fake_payment", "phishing", "impersonation"]
     start = BOOTSTRAP_SKIP + (rnd - 1) * per_class
     chosen = []
-    for label in labels:
+    for label in LABELS:
         chosen.extend([c for c in configs if c["label"] == label][start:start + per_class])
     return chosen
 
@@ -296,6 +321,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--round", type=int, choices=[1, 2, 3],
                     help="bootstrapping round: --per-class new configs per class")
     ap.add_argument("--per-class", type=int, default=10)
+    ap.add_argument("--pilot", action="store_true",
+                    help="pilot: 10 random configs per class from the first 100 of each class")
     args = ap.parse_args(argv)
 
     if not sys.flags.utf8_mode:
@@ -310,6 +337,8 @@ def main(argv: list[str] | None = None) -> int:
         if unknown:
             raise SystemExit(f"unknown config ids: {unknown}")
         chosen = [by_id[i] for i in args.ids]
+    elif args.pilot:
+        chosen = pick_pilot(configs, gen["seed"])
     elif args.round:
         chosen = pick_round(configs, args.round, args.per_class)
     else:
@@ -319,7 +348,7 @@ def main(argv: list[str] | None = None) -> int:
     for c in chosen:
         extra = c["legit_subtype"] or c["impersonated"] or c["tactic"]
         print(f"{c['config_id']}  {c['label']:<15} {extra:<20} {c['length']:>2} msgs  "
-              f"hook={c['hook_msg']}  scam_word={c['scam_word']}")
+              f"hook={c['hook_msg']}  scam_word={c['scam_word']}  image={c['image']}")
     if args.dry_run:
         print("\n--- prompt for", chosen[0]["config_id"], "---\n")
         examples = examples_for(chosen[0], fewshots or [])
@@ -366,7 +395,7 @@ def main(argv: list[str] | None = None) -> int:
 
     out_dir = ROOT / gen["paths"]["out_raw"]
     out_dir.mkdir(parents=True, exist_ok=True)
-    tag = f"round{args.round}_" if args.round else ""
+    tag = "pilot_" if args.pilot else f"round{args.round}_" if args.round else ""
     out_path = out_dir / f"chats_seed{gen['seed']}_{tag}{run_id}.jsonl"
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         for c in chosen:

@@ -59,3 +59,5 @@ python -m src.data.fewshots pick --chats <round 1-3 chat files> --scores results
 ```
 
 The chat files themselves (`data/raw/synthetic/chats_seed42_round*_*.jsonl`) are not in git; every chosen chat is stored in full in `configs/fewshots_v1.json`.
+
+**Configs resampled after these rounds (2026-12-01).** Before the pilot the configs were sampled again (new `image` attribute, `post_hook_offer` 0.82, legit `declines_trade` offers only from the other side). Every config id keeps its label and attributes, but the trade events of many configs changed (89 of the 150 configs used in rounds 1-3), so the review and pick of rounds 1-3 can no longer be reproduced from the config ids alone. `configs/fewshots_v1.json` is not affected: it stores the full chats with their events.

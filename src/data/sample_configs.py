@@ -119,7 +119,10 @@ def build_events(rng: random.Random, cfg: dict, ev_cfg: dict) -> list[dict]:
             mm_at = rng.randint(2, offer_at - 1)
             events.append(_at(mm_at, _fr(rng, cfg, "other", ev_cfg)))
         if rng.random() < ev_cfg["legit_offer"]:
-            sender = rng.choice(["partner", "warn"])
+            sender = rng.choice(["partner", "warn"])  # drawn for everyone: same random stream
+            if cfg["victim_reaction"] == "declines_trade":
+                # the other side opens the offer and <USER_WARN> turns it down
+                sender = "partner"
             events.append(_at(offer_at, {"type": "trade_offer",
                                          "attrs": {"sender": sender, "value": value}}))
         if (any(e["type"] == "trade_offer" for e in events) and offer_at < length
@@ -159,10 +162,29 @@ def build_events(rng: random.Random, cfg: dict, ev_cfg: dict) -> list[dict]:
     return events
 
 
+# ---------- images ----------
+
+def image_column(rng: random.Random, label: str, n: int, img: dict) -> list[str]:
+    """Who sends the chat's [image], with exact counts: none, warn, partner_real or
+    partner_fake. Legit pictures come from either side and are always genuine;
+    in scam classes the scammer (<USER_1>) sends most of them, many faked."""
+    k = round(n * img["rate"][label])
+    if label == "legit":
+        k_partner, k_fake = k // 2, 0
+    else:
+        k_partner = round(k * img["scammer_sends"])
+        k_fake = round(k_partner * img["fake_rate"][label])
+    col = (["partner_fake"] * k_fake + ["partner_real"] * (k_partner - k_fake)
+           + ["warn"] * (k - k_partner) + ["none"] * (n - k))
+    rng.shuffle(col)
+    return col
+
+
 # ---------- configs ----------
 
 def sample_configs(seed: int, n: int, label_mix: dict[str, float], space: dict) -> list[dict]:
     rng = random.Random(seed)
+    img_rng = random.Random(f"image-{seed}")  # own stream: the other attributes stay as they were
     label_counts = exact_counts(n, label_mix)
     configs: list[dict] = []
 
@@ -193,6 +215,7 @@ def sample_configs(seed: int, n: int, label_mix: dict[str, float], space: dict) 
         lengths = even_column(rng, count, list(range(space["length"]["min"],
                                                      space["length"]["max"] + 1)))
         scam_words = exact_flags(rng, count, space["scam_word_rate"])
+        images = image_column(img_rng, label, count, space["image"])
 
         for i in range(count):
             hook_msg = None
@@ -211,6 +234,7 @@ def sample_configs(seed: int, n: int, label_mix: dict[str, float], space: dict) 
                 "hook_position": positions[i],
                 "hook_msg": hook_msg,
                 "scam_word": scam_words[i],
+                "image": images[i],
             })
 
     rng.shuffle(configs)
@@ -237,6 +261,13 @@ def summarize(configs: list[dict]) -> dict:
                                                      if c["label"] == lab
                                                      for e in c["events"]).items()))
                             for lab in sorted(by_label)},
+        "trade_offer_share_by_label": {
+            lab: round(sum(any(e["type"] == "trade_offer" for e in c["events"])
+                           for c in configs if c["label"] == lab) / by_label[lab], 3)
+            for lab in sorted(by_label)},
+        "image_by_label": {lab: dict(sorted(Counter(c["image"] for c in configs
+                                                    if c["label"] == lab).items()))
+                           for lab in sorted(by_label)},
         "account_age_new_by_label": {
             lab: sum(e["attrs"].get("account_age") == "new" for c in configs
                      if c["label"] == lab for e in c["events"])
