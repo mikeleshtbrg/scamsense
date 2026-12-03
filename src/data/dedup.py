@@ -135,7 +135,7 @@ def main():
 
     # 5) pairs table
     pairs_df = pd.DataFrame(all_pairs, columns=["label", "kept_idx", "removed_idx", "cosine"])
-    ids = [c.get("config_id") for c in chats]  # config ids, so B-22 can count removals per config
+    ids = [c.get("config_id") for c in chats]  # config ids, so the filter funnel can count removals per config
     pairs_df.insert(2, "kept_id", [ids[i] for i in pairs_df.kept_idx])
     pairs_df.insert(4, "removed_id", [ids[i] for i in pairs_df.removed_idx])
     pairs_df["kept_text"] = [texts[i] for i in pairs_df.kept_idx]

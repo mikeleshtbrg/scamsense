@@ -1,4 +1,4 @@
-# B-12 manual sample chats
+# Manual sample chats
 
 One good chat per class from the manual prompt test (synthetic-data guide step 6). Save each as `<class>.json`:
 

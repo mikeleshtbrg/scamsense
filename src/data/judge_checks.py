@@ -1,5 +1,5 @@
 """
-Checks next to the LLM judge (B-19, filter 5), done in code because the judge does not do them reliably.
+Checks next to the LLM judge (filter 5), done in code because the judge does not do them reliably.
 
 In the judge v2 run on pilot 4 (results/experiment_logs/judge/judge_v2_pilot4.csv) Gemma 4 E4B:
 - quoted the right hook message in most chats but wrote the wrong message number (mostly 1),

@@ -1,9 +1,9 @@
-# B-12 test prompt: legit
+# Manual test prompt: fake_payment
 
-Config `s42_00023` (the label is in this header only; it is NOT in the prompt). pre-resample: this config comes from the 7-class sample before commit fae9d91; its config_id now points to a different config:
+Config `s42_00010` (the label is in this header only; it is NOT in the prompt). pre-resample: this config comes from the 7-class sample before commit fae9d91; its config_id now points to a different config:
 
 ```json
-{"config_id": "s42_00023", "label": "legit", "legit_subtype": "official_middleman", "game": "cs2", "tactic": null, "victim_reaction": "suspicious", "item_value": "mid", "style": "casual", "length": 14, "hook_position": null, "hook_msg": null, "scam_word": false, "seed": 42, "events": [{"after_msg": 10, "type": "friend_request", "attrs": {"sender": "other", "account_age": "old"}}, {"after_msg": 11, "type": "trade_offer", "attrs": {"sender": "partner", "value": "mid"}}]}
+{"config_id": "s42_00010", "label": "fake_payment", "legit_subtype": null, "game": "discord_server", "tactic": "too_good_offer", "victim_reaction": "trusting", "item_value": "low", "style": "casual", "length": 15, "hook_position": "late", "hook_msg": 14, "scam_word": false, "seed": 42, "events": [{"after_msg": 0, "type": "friend_request", "attrs": {"sender": "partner", "account_age": "new"}}, {"after_msg": 15, "type": "trade_offer", "attrs": {"sender": "warn", "value": "low"}}]}
 ```
 
 Prompt version: v3 (5 classes). Copy everything between the lines into a new chat.
@@ -28,14 +28,14 @@ You write realistic chat logs between players who trade in-game items. The logs 
 6. Write like real players chat: casual, mostly lowercase, short lines. Keep it a normal chat, not a safety lesson: players do not explain to each other how to trade safely.
 
 ## This chat
-- Game and platform: Counter-Strike 2, chatting in Steam chat
-- What happens: <USER_1> suggests the server's or platform's official middleman from the published list and shares <LINK_OFFICIAL>. <USER_2> is that official middleman, and the trade goes through them. Nothing is sent outside the official system.
-- How <USER_1> plays it: plays it straight
-- How <USER_WARN> reacts: is wary and asks for proof; the other side answers honestly
-- Value of the items involved: mid. Pick real item names and prices that fit this game and this value.
-- Length: exactly 14 messages.
-- No message asks for anything that could cost <USER_WARN> anything.
-- Trade events: Right after message 10, the official middleman (<USER_2>) sends <USER_WARN> a friend request from an account that looks old. Right after message 11, <USER_1> opens a trade offer with items of mid value.
+- Game and platform: an item-trading Discord server for an online game, chatting in Discord DMs
+- What happens: <USER_1> buys from <USER_WARN>, says the payment was already sent and shows a screenshot or receipt ([image] ...). The main harmful request: <USER_WARN> should send the item (or refund or change an amount) before they can check that the money really arrived.
+- How <USER_1> plays it: offers a deal that is clearly better than normal
+- How <USER_WARN> reacts: goes along without questions
+- Value of the items involved: low. Pick real item names and prices that fit this game and this value.
+- Length: exactly 15 messages.
+- Message 14 (counting from 1) is the first message with the main harmful request. Messages 1 to 13 contain no harmful request: only greetings, small talk, offers, haggling or lures.
+- Trade events: Before message 1, <USER_1> sends <USER_WARN> a friend request from an account that looks newly created. Right after message 15, <USER_WARN> sends a trade offer with items of low value.
 
 ## Output
 Return only this JSON, nothing before or after it:

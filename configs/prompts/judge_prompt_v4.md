@@ -1,4 +1,4 @@
-# Judge prompt v4 (B-19, filter 5)
+# Judge prompt v4 (filter 5)
 
 Changes from v3, after the run on the 49 pilot-4 chats (`results/experiment_logs/judge/judge_v3_pilot4.csv`):
 - Hook from quote worked: 45/49 (92%) against the team's hook index.

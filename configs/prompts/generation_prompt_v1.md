@@ -1,7 +1,7 @@
-# Generation prompt v1 (B-12)
+# Generation prompt v1
 
 Fields in `{curly}` come from one sampled config (`configs/sampled/*.jsonl`) through the lookup tables below.
-The class name is never put in the prompt (Q16). Only the placeholders listed in rule 3 are allowed (Q17).
+The class name is never put in the prompt. Only the placeholders listed in rule 3 are allowed.
 `{FEW_SHOTS}` stays empty until bootstrapping; delete that section when testing by hand.
 
 ---PROMPT START---

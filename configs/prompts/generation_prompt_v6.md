@@ -1,6 +1,6 @@
 # Generation prompt v6
 
-5 classes (roadmap decision 30.11): legit, fake_middleman, fake_payment, phishing, impersonation. fake_support is merged into impersonation (impersonating staff instead of a person); item_swap is no longer a class. Matches commit fae9d91 (attribute `impersonated`: person / staff).
+5 classes (decision 30.11): legit, fake_middleman, fake_payment, phishing, impersonation. fake_support is merged into impersonation (impersonating staff instead of a person); item_swap is no longer a class. Matches commit fae9d91 (attribute `impersonated`: person / staff).
 
 Changes from v1 (after the legit test): no safety-lesson tone; the third account in an event is named by its role; official_middleman trades really go through the middleman.
 
@@ -28,7 +28,7 @@ Changes in v6 (after reading the 50-chat pilot, `results/experiment_logs/pilot.m
 - refuses_or_blocks: the refusal may be cut off when the hook is the last message.
 
 Fields in `{curly}` come from one sampled config (`configs/sampled/*.jsonl`) through the lookup tables below.
-The class name is never put in the prompt (Q16). Only the placeholders listed in rule 3 are allowed (Q17).
+The class name is never put in the prompt. Only the placeholders listed in rule 3 are allowed.
 `{FEW_SHOTS}` is filled by the generator from a few-shot file (`configs/fewshots/*.json`); without `--fewshots` the whole "Example chats" section is removed. When testing by hand, delete that section.
 
 ---PROMPT START---

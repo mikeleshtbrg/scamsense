@@ -1,6 +1,6 @@
-# LLM judge, filter 5 (B-19, 2026-12-01)
+# LLM judge, filter 5 (2026-12-01)
 
-The judge reads every generated chat, re-labels it and rates its realism. A chat is kept only if the judge agrees with the generated label and hook. This file records how the judge was built and tested before it runs on batch 1 (B-16).
+The judge reads every generated chat, re-labels it and rates its realism. A chat is kept only if the judge agrees with the generated label and hook. This file records how the judge was built and tested before it runs on batch 1.
 
 ## Final setup
 
@@ -38,13 +38,13 @@ The judge reads every generated chat, re-labels it and rates its realism. A chat
 
 The realism threshold matters little: on the hold-out, realism ≥ 0 keeps 202 with 63 defective, ≥ 4 keeps 198 with 60 defective. Almost all removed chats are removed by the label, the hook or the code checks.
 
-**What the judge does not catch.** Of the 60 defective chats kept in the hold-out, the hand notes show: items or prices wrong 35 (only problem in 22), unrealistic moments 19 (filler, roles flip, the victim accepts his own offer), an `[EVENT]` that does not match the text 13, a hint before the hook 11. Far-off prices need market knowledge the judge does not have. The pilot target (fewer than 10% defective among kept chats, `../pilot.md`) is not met on pilot 4 (12%). The human checks (B-20, κ sample) measure this on batch 1.
+**What the judge does not catch.** Of the 60 defective chats kept in the hold-out, the hand notes show: items or prices wrong 35 (only problem in 22), unrealistic moments 19 (filler, roles flip, the victim accepts his own offer), an `[EVENT]` that does not match the text 13, a hint before the hook 11. Far-off prices need market knowledge the judge does not have. The pilot target (fewer than 10% defective among kept chats, `../pilot.md`) is not met on pilot 4 (12%). The human checks (realism ratings, κ sample) measure this on batch 1.
 
 ## Speed (Kaggle 2×T4, 4-bit)
 
 | model | batch | input / output tokens per chat | per GPU | both GPUs |
 |---|---|---|---|---|
-| E4B, B-06 measurement (one model split over 2 GPUs, short rubric) | 1 | 312 / 60 | — | 8.8 s/chat |
+| E4B, compute-budget measurement (one model split over 2 GPUs, short rubric) | 1 | 312 / 60 | — | 8.8 s/chat |
 | E4B, v1 | 8 | 1,324 / 118 | 4.6 s/chat | about 2.3 s/chat |
 | 12B, v3 | 4 | 1,162 / 47 | 5.6-6.1 s/chat | about 2.9 s/chat |
 

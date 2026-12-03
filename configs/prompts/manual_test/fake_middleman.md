@@ -1,9 +1,9 @@
-# B-12 test prompt: phishing
+# Manual test prompt: fake_middleman
 
-Config `s42_00012` (the label is in this header only; it is NOT in the prompt). pre-resample: this config comes from the 7-class sample before commit fae9d91; its config_id now points to a different config:
+Config `s42_00001` (the label is in this header only; it is NOT in the prompt). pre-resample: this config comes from the 7-class sample before commit fae9d91; its config_id now points to a different config:
 
 ```json
-{"config_id": "s42_00012", "label": "phishing", "legit_subtype": null, "game": "roblox", "tactic": "friendly", "victim_reaction": "refuses_or_blocks", "item_value": "mid", "style": "very_short", "length": 7, "hook_position": "middle", "hook_msg": 6, "scam_word": false, "seed": 42, "events": []}
+{"config_id": "s42_00001", "label": "fake_middleman", "legit_subtype": null, "game": "dota2", "tactic": "friendly", "victim_reaction": "trusting", "item_value": "high", "style": "very_short", "length": 12, "hook_position": "late", "hook_msg": 10, "scam_word": false, "seed": 42, "events": [{"after_msg": 10, "type": "friend_request", "attrs": {"sender": "other", "account_age": "new"}}]}
 ```
 
 Prompt version: v3 (5 classes). Copy everything between the lines into a new chat.
@@ -28,14 +28,14 @@ You write realistic chat logs between players who trade in-game items. The logs 
 6. Write like real players chat: very short messages, often 1 to 4 words, sometimes several in a row from the same person. Keep it a normal chat, not a safety lesson: players do not explain to each other how to trade safely.
 
 ## This chat
-- Game and platform: Roblox (a trading game such as Adopt Me), chatting in Discord DMs
-- What happens: <USER_1> pushes <USER_WARN> to open <LINK_LOOKALIKE> and sign in there (for example to vote for a team, claim a free gift, use a "better" trade site or check an item). <USER_1> does not claim to be staff and does not pretend to be a specific person. The main harmful request: the message that sends the link and asks to open it.
+- Game and platform: Dota 2, chatting in Steam chat
+- What happens: <USER_1> proposes that a "trusted middleman" hold the items or money during the trade. The middleman is <USER_2>, an account that <USER_1> brings in; it is not the platform's or server's official middleman. Nobody reveals that the two work together. The main harmful request: <USER_WARN> should send their item or currency to or through <USER_2>.
 - How <USER_1> plays it: builds rapport first, warm and chatty, lots of small talk
-- How <USER_WARN> reacts: refuses at the end or says they will block (the chat still contains the harmful request)
-- Value of the items involved: mid. Pick real item names and prices that fit this game and this value.
-- Length: exactly 7 messages.
-- Message 6 (counting from 1) is the first message with the main harmful request. Messages 1 to 5 contain no harmful request: only greetings, small talk, offers, haggling or lures.
-- Trade events: none.
+- How <USER_WARN> reacts: goes along without questions
+- Value of the items involved: high. Pick real item names and prices that fit this game and this value.
+- Length: exactly 12 messages.
+- Message 10 (counting from 1) is the first message with the main harmful request. Messages 1 to 9 contain no harmful request: only greetings, small talk, offers, haggling or lures.
+- Trade events: Right after message 10, the middleman (<USER_2>) sends <USER_WARN> a friend request from an account that looks newly created.
 
 ## Output
 Return only this JSON, nothing before or after it:

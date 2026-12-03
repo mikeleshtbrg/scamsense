@@ -1,10 +1,10 @@
 """
-Build the judge test file (B-19) from chats the team already scored by hand.
+Build the judge test file from chats the team already scored by hand.
 
 Every accepted chat of bootstrapping rounds 2-3 and pilot runs 1-4 is joined
 with its hand scores (realism 1-5, label/events/hook/items ok). The judge is run on
 this file first, and its answers are compared with the hand scores before it runs
-on batch 1 (B-16).
+on batch 1.
 
 Each line holds what the Kaggle notebook needs, so the notebook does not need the repo:
 config_id, run_id, source, game, game_line, label, hook_msg, chat (rendered with

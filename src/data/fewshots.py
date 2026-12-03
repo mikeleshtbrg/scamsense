@@ -37,7 +37,7 @@ from src.data.sample_configs import GEN_CFG, ROOT, load_yaml
 from src.data.trade_chat import ALLOWED_TOKENS, MESSAGE_LINE, TOKEN, Label
 
 SEEDS_FILE = ROOT / "data" / "samples" / "seeds" / "seeds_v1.jsonl"
-MANUAL_DIR = ROOT / "data" / "samples" / "b12_manual"
+MANUAL_DIR = ROOT / "data" / "samples" / "manual"
 PER_CLASS = 2
 
 # Round 1 defaults: two examples per class where the data has them.

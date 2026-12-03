@@ -1,5 +1,5 @@
 """
-Build a small test file for the dedup filter from data/samples/b12_manual/.
+Build a small test file for the dedup filter from data/samples/manual/.
 Adds 2 planted duplicates so we can see that dedup finds them:
   - an exact copy of the first chat
   - a near-copy of the first chat with one word changed in every message
@@ -10,7 +10,7 @@ import copy
 import glob
 import json
 
-files = sorted(glob.glob("data/samples/b12_manual/*.json"))
+files = sorted(glob.glob("data/samples/manual/*.json"))
 chats = []
 for path in files:
     with open(path, encoding="utf-8") as f:

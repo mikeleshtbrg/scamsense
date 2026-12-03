@@ -107,7 +107,7 @@ def report(chats_path: Path, log_path: Path | None = None) -> str:
     out += ["", "- attempt that produced the accepted chat: "
             + ", ".join(f"{k}: {v}" for k, v in sorted(attempts.items(), key=str))]
 
-    # ---- tokens (B-06 cost estimate)
+    # ---- tokens (compute budget estimate)
     tin = sum((r.get("usage") or {}).get("input_tokens") or 0 for r in records)
     tout = sum((r.get("usage") or {}).get("output_tokens") or 0 for r in records)
     n_ok = max(len(chats), 1)

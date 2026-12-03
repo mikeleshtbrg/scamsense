@@ -1,4 +1,4 @@
-"""Filters 1-3 of the data chain (B-17): schema, consistency, text.
+"""Filters 1-3 of the data chain: schema, consistency, text.
 
 Runs on a file of generated chats (the output of src/data/generate.py). Every chat
 goes through the filters in order and stops at the first one that rejects it:
@@ -15,7 +15,7 @@ goes through the filters in order and stops at the first one that rejects it:
 
 generate.py already runs most of these checks when a chat comes back from the API.
 This script runs them again on the saved file, so every removal is written down
-with the filter that made it (the funnel table in B-22 counts them), and it adds
+with the filter that made it (the filter funnel table counts them), and it adds
 the checks that only make sense on the whole chat (config match, impersonation).
 
 Outputs:

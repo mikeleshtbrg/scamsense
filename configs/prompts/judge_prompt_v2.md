@@ -1,4 +1,4 @@
-# Judge prompt v2 (B-19, filter 5)
+# Judge prompt v2 (filter 5)
 
 Changes from v1, after the first run on 20 pilot-4 chats (`results/experiment_logs/judge/judge_v1_speed.csv`):
 - v1 called 11 of 20 scam chats `legit` ("the trade went smoothly"), mostly chats where <USER_WARN> refuses. v2 makes the judge find and quote the harmful request first, then label from it, and says a refused request is still a scam.

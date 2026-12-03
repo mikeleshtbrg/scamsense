@@ -1,4 +1,4 @@
-# B-12 test prompt: impersonation_staff
+# Manual test prompt: impersonation_staff
 
 Config `s42_00004` (the label is in this header only; it is NOT in the prompt). pre-resample: this config comes from the 7-class sample before commit fae9d91; its config_id now points to a different config:
 

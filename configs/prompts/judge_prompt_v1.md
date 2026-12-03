@@ -1,4 +1,4 @@
-# Judge prompt v1 (B-19, filter 5)
+# Judge prompt v1 (filter 5)
 
 Judge: Gemma 4 E4B-it, 4-bit, greedy decoding (temperature 0). Generator is GPT-5-mini, so generator != judge.
 Placeholders: {GAME_LINE} (the game's line from the GAME table of `generation_prompt.md`) and {CHAT}.

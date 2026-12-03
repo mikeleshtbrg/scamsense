@@ -1,4 +1,4 @@
-# Judge prompt v3 (B-19, filter 5)
+# Judge prompt v3 (filter 5)
 
 Changes from v2, after the run on all 49 pilot-4 chats (`results/experiment_logs/judge/judge_v2_pilot4.csv`):
 - Hook number: v2 quoted the right request in most chats but wrote message 1. v3 asks only for the quote; code finds its message (`src/data/judge_checks.py`, `hook_from_quote`). On the v2 answers this already gives 41/49, and 2 of the 8 misses are chats the team marked as hook errors.

@@ -33,12 +33,12 @@ Hardware: a free T4 (about 15 GB usable, no bf16, so fp16 or quantized).
 
 | model | what runs | memory on T4 | tokens per item | estimated time |
 |---|---|---|---|---|
-| Gemma 4 12B-it (judge, chosen in B-19) | 8,000 generated chats | 4-bit, one model per T4, batch 4 fits | measured with prompt v3: 1,162 in, 47 out | **measured** on 290 pilot chats (Kaggle 2×T4, 4-bit, batch 4, two processes): about 2.9 s/chat → batch 1 about 1.6 h, 8,000 chats about 6.5 h |
-| Gemma 4 E4B-it (judge, first tried) | — | 16-bit needs 17.9 GB (does not fit); 8-bit 8.9 GB or 4-bit 4.5 GB fit | short rubric: 312 in, 60 out | measured on 20 pilot chats (2×T4, 4-bit, batch 1, one model split over both GPUs): 8.8 s/chat → 19.5 h; with batch 8 and one model per T4 (B-19): about 2.3 s/chat. Not used: it cannot rate realism (`judge/README.md`) |
+| Gemma 4 12B-it (judge, chosen after the judge tests) | 8,000 generated chats | 4-bit, one model per T4, batch 4 fits | measured with prompt v3: 1,162 in, 47 out | **measured** on 290 pilot chats (Kaggle 2×T4, 4-bit, batch 4, two processes): about 2.9 s/chat → batch 1 about 1.6 h, 8,000 chats about 6.5 h |
+| Gemma 4 E4B-it (judge, first tried) | — | 16-bit needs 17.9 GB (does not fit); 8-bit 8.9 GB or 4-bit 4.5 GB fit | short rubric: 312 in, 60 out | measured on 20 pilot chats (2×T4, 4-bit, batch 1, one model split over both GPUs): 8.8 s/chat → 19.5 h; with batch 8 and one model per T4 (judge tests): about 2.3 s/chat. Not used: it cannot rate realism (`judge/README.md`) |
 | Llama-3.1-8B-Instruct 4-bit (zero-shot) | test set (40) + validation (about 900, assumed 15% split) | about 6 GB | about 700 in, ≤ 10 out | ≤ 1 h including loading |
 | DeBERTa-v3-base (fine-tune) | about 4,800 training chats, max_length 512, 3 epochs, fp16 | fits | — | 30–40 min per run; about 6 runs (main, seeds, ablations, MiniLM) → about 4 h |
 
-Total: 6.5 + 1 + 4 ≈ 11.5 h; with 30% for setup, downloads and idle time **about 15 GPU hours**, within one Kaggle account's weekly quota. (Before B-19, with the unbatched E4B judge: about 32 h.)
+Total: 6.5 + 1 + 4 ≈ 11.5 h; with 30% for setup, downloads and idle time **about 15 GPU hours**, within one Kaggle account's weekly quota. (Before the judge tests, with the unbatched E4B judge: about 32 h.)
 
 ## 3. Free quotas
 
@@ -50,4 +50,4 @@ Total: 6.5 + 1 + 4 ≈ 11.5 h; with 30% for setup, downloads and idle time **abo
 
 - The real Azure cost of batch 1, taken from Cost Management. Update section 1.
 - Model access on Hugging Face: Llama 3.1 is gated (accept the license), while Gemma 4 is under Apache 2.0.
-- Judge speed measured in B-19 (2026-12-01), see `judge/README.md`.
+- Judge speed measured in the judge tests (2026-12-01), see `judge/README.md`.

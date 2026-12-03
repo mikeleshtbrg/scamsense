@@ -8,7 +8,7 @@ straight to dedup.py, not to filters.py: the config file changed during 01.12 an
 older chats no longer match it.
 
 Use it to read near-duplicate pairs by hand and check the 0.9 threshold before
-batch 1 (B-16) exists.
+batch 1 exists.
 
 Run from the repo root:
     python src/data/make_dedup_pilot.py
