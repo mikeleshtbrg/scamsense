@@ -182,8 +182,15 @@ def main() -> None:
     print(f"train prefixes at the {cfg['max_length']}-token limit after tokenization: {n_cut}")
 
     # ---- model and trainer
+    # Load the weights in float32: fp16 training keeps float32 master weights and only computes in fp16.
+    # transformers 5 loads in the checkpoint's own dtype (fp16 for deberta-v3-base), which breaks the fp16 grad scaler.
+    import inspect
+    dtype_arg = "dtype" if "dtype" in inspect.signature(AutoModelForSequenceClassification.from_pretrained).parameters \
+        or int(__import__("transformers").__version__.split(".")[0]) >= 5 else "torch_dtype"
     model = AutoModelForSequenceClassification.from_pretrained(
-        cfg["model"], num_labels=len(LABELS), id2label=dict(enumerate(LABELS)), label2id=LABEL2ID)
+        cfg["model"], num_labels=len(LABELS), id2label=dict(enumerate(LABELS)), label2id=LABEL2ID,
+        **{dtype_arg: torch.float32})
+    model.float()
     targs = training_args(cfg, Path("outputs") / run, args.smoke)
     trainer = Trainer(model=model, args=targs, train_dataset=train_ds, eval_dataset=eval_ds["val"],
                       data_collator=DataCollatorWithPadding(tok), processing_class=tok,
