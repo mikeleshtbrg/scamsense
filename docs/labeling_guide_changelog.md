@@ -2,6 +2,14 @@
 
 Every change to `labeling_guide.md` is recorded here, newest first. Each entry says what changed and why. Update this file in the same commit as the guide.
 
+## v0.5 — 2026-12-03
+
+**Confusable pairs (§2) and hook (§3)**
+
+- New pair: `impersonation` (person) vs `phishing` decided by an identity claim in the text.
+- Hook: a vote/rate request is the `phishing` hook; a fake staff chat that ends before the harmful request has its hook at the first false staff claim.
+- Why: settling the disagreements of the blind double annotation of the real test set (`data/samples/real_test/real_test_v2_adjudication.csv`); the guide did not decide hijacked friend accounts, vote requests without a link, or fake staff chats cut off before the request.
+
 ## v0.4 — 2026-12-01
 
 **Classes (§1, §2): 7 → 5**

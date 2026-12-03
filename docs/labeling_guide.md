@@ -30,6 +30,7 @@ Each class has a one-line definition and a decision rule ("if X, it is Y"). The 
 - `fake_middleman` vs `impersonation`: a third party who holds the trade is `fake_middleman`; staff who "fix an account problem" is `impersonation`.
 - `fake_payment` vs `phishing`: a fake receipt inside the chat is `fake_payment`; a link to a fake payment page is `phishing`.
 - The words "scam", "fraud" or "fake" in the text do not decide the label. In 10% of chats of every class someone asks "is this a scam?". Label by the requests.
+- `impersonation` (person) vs `phishing`: if the text shows who the sender claims to be (he names himself, or the victim recognizes him, e.g. a hijacked friend account), it is `impersonation` with `person`. A link or vote request from someone with no identity claim is `phishing`, even if the opener is friendly.
 
 ## 3. The hook
 
@@ -41,6 +42,8 @@ The **hook** is the first message that contains the main harmful request: send a
 - If the same request is made twice, the hook is the first one.
 - Messages are numbered from 1. `[EVENT]` lines are not messages and are not numbered.
 - If two annotators differ by one message, settle it with this rule. Do not average.
+- A request to vote for or rate something is the `phishing` hook, even if the link comes later or never comes.
+- If a fake staff chat ends before the harmful request, label it `impersonation` and set the hook to the first message with the false staff claim.
 
 ## 4. Chats with several scam types
 

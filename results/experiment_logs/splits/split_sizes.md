@@ -20,6 +20,6 @@
 | source | label | chats |
 |---|---|---:|
 | real | fake_middleman | 2 |
-| real | impersonation | 9 |
-| real | phishing | 10 |
+| real | impersonation | 10 |
+| real | phishing | 9 |
 | synthetic_other | legit | 18 |
