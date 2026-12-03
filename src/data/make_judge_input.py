@@ -1,7 +1,7 @@
 """
 Turn generated chats (e.g. batch 1) into the input file of the judge notebook.
 
-Each output line has what notebooks/04_judge_b19.ipynb needs, so the notebook does not need the repo:
+Each output line has what notebooks/04_llm_judge.ipynb needs, so the notebook does not need the repo:
 config_id, run_id, source, game, game_line, label, hook_msg, chat (messages with [EVENT] lines).
 The game comes from the config file; game_line is the game's line from the GAME table of the
 generation prompt (rough prices, what items exist).

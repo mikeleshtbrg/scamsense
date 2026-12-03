@@ -12,7 +12,7 @@ The judge reads every generated chat, re-labels it and rates its realism. A chat
   - `money_in_trade`: money put inside a Steam trade offer (CS2, Dota 2, TF2, Rust);
   - `wrong_game_terms`: CS2-only terms (float, StatTrak, wear names, stickers, patina) outside CS2, keys or Steam wallet in Roblox.
 - **Keep rule:** realism ≥ 4 AND judge label == generated label AND judge hook == `hook_msg` (0 for legit) AND both code checks pass. This is the proposal's rule (slide 9: "keep ≥ 4 and same label") plus the hook and the code checks.
-- **Notebook:** `notebooks/04_judge_b19.ipynb`. Input for a batch: `python -X utf8 src/data/make_judge_input.py --chats <batch file> --source batch1`, upload `data/processed/judge_input_batch1.jsonl` to the Kaggle dataset.
+- **Notebook:** `notebooks/04_llm_judge.ipynb`. Input for a batch: `python -X utf8 src/data/make_judge_input.py --chats <batch file> --source batch1`, upload `data/processed/judge_input_batch1.jsonl` to the Kaggle dataset.
 
 ## Test set
 
