@@ -1,0 +1,291 @@
+{
+  "dataset": "data/processed/label_check_batch1/sample.jsonl",
+  "date": "2026-12-03",
+  "annotators": {
+    "a": "mikele",
+    "b": "vered"
+  },
+  "n_chats": 70,
+  "n_per_source": {
+    "synthetic": 70
+  },
+  "blindness": {
+    "mikele": "did not build the sample; saw no generator label",
+    "vered": "ran the LLM judge on batch 1 but did not read these chats; saw no generator label",
+    "setup": "blind files: chat text only, new ids, different order per annotator; no label, hook_msg, source, legit_subtype, impersonated or notes shown",
+    "caveat": "if an annotator built the set or transcribed chats, kappa and agreement with the file label are optimistic"
+  },
+  "inter_annotator": {
+    "overall": {
+      "n": 70,
+      "kappa": 1.0,
+      "observed_agreement": 1.0,
+      "note": null,
+      "ci95_bootstrap": [
+        1.0,
+        1.0
+      ]
+    },
+    "per_source": {
+      "synthetic": {
+        "n": 70,
+        "kappa": 1.0,
+        "observed_agreement": 1.0,
+        "note": null
+      }
+    },
+    "per_class_one_vs_rest": {
+      "legit": {
+        "kappa": 1.0,
+        "count_a": 14,
+        "count_b": 14
+      },
+      "fake_middleman": {
+        "kappa": 1.0,
+        "count_a": 14,
+        "count_b": 14
+      },
+      "fake_payment": {
+        "kappa": 1.0,
+        "count_a": 14,
+        "count_b": 14
+      },
+      "phishing": {
+        "kappa": 1.0,
+        "count_a": 14,
+        "count_b": 14
+      },
+      "impersonation": {
+        "kappa": 1.0,
+        "count_a": 14,
+        "count_b": 14
+      }
+    },
+    "disagreement_matrix": {
+      "rows": "mikele",
+      "cols": "vered",
+      "overall": {
+        "legit": {
+          "legit": 14,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "fake_middleman": {
+          "legit": 0,
+          "fake_middleman": 14,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "fake_payment": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 14,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "phishing": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 14,
+          "impersonation": 0
+        },
+        "impersonation": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 14
+        }
+      },
+      "per_source": {
+        "synthetic": {
+          "legit": {
+            "legit": 14,
+            "fake_middleman": 0,
+            "fake_payment": 0,
+            "phishing": 0,
+            "impersonation": 0
+          },
+          "fake_middleman": {
+            "legit": 0,
+            "fake_middleman": 14,
+            "fake_payment": 0,
+            "phishing": 0,
+            "impersonation": 0
+          },
+          "fake_payment": {
+            "legit": 0,
+            "fake_middleman": 0,
+            "fake_payment": 14,
+            "phishing": 0,
+            "impersonation": 0
+          },
+          "phishing": {
+            "legit": 0,
+            "fake_middleman": 0,
+            "fake_payment": 0,
+            "phishing": 14,
+            "impersonation": 0
+          },
+          "impersonation": {
+            "legit": 0,
+            "fake_middleman": 0,
+            "fake_payment": 0,
+            "phishing": 0,
+            "impersonation": 14
+          }
+        }
+      }
+    }
+  },
+  "phishing_vs_impersonation": {
+    "n_disagreements": 0,
+    "n_with_staff_claim": 0,
+    "ids": []
+  },
+  "impersonated_agreement": {
+    "n_both_impersonation": 14,
+    "same": 14
+  },
+  "hook_msg": {
+    "between_annotators_both_scam": {
+      "n": 56,
+      "exact": 1.0,
+      "within_1": 1.0,
+      "mean_abs_diff": 0.0
+    },
+    "between_annotators_same_class": {
+      "n": 56,
+      "exact": 1.0,
+      "within_1": 1.0,
+      "mean_abs_diff": 0.0
+    }
+  },
+  "vs_file_label": {
+    "mikele": {
+      "overall": {
+        "n": 70,
+        "kappa": 1.0,
+        "observed_agreement": 1.0,
+        "note": null
+      },
+      "per_source": {
+        "synthetic": {
+          "n": 70,
+          "kappa": 1.0,
+          "observed_agreement": 1.0,
+          "note": null
+        }
+      },
+      "confusion_file_rows": {
+        "legit": {
+          "legit": 14,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "fake_middleman": {
+          "legit": 0,
+          "fake_middleman": 14,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "fake_payment": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 14,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "phishing": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 14,
+          "impersonation": 0
+        },
+        "impersonation": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 14
+        }
+      },
+      "hook_msg": {
+        "n": 56,
+        "exact": 1.0,
+        "within_1": 1.0,
+        "mean_abs_diff": 0.0
+      },
+      "needs_check": 2
+    },
+    "vered": {
+      "overall": {
+        "n": 70,
+        "kappa": 1.0,
+        "observed_agreement": 1.0,
+        "note": null
+      },
+      "per_source": {
+        "synthetic": {
+          "n": 70,
+          "kappa": 1.0,
+          "observed_agreement": 1.0,
+          "note": null
+        }
+      },
+      "confusion_file_rows": {
+        "legit": {
+          "legit": 14,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "fake_middleman": {
+          "legit": 0,
+          "fake_middleman": 14,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "fake_payment": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 14,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "phishing": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 14,
+          "impersonation": 0
+        },
+        "impersonation": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 14
+        }
+      },
+      "hook_msg": {
+        "n": 56,
+        "exact": 1.0,
+        "within_1": 1.0,
+        "mean_abs_diff": 0.0
+      },
+      "needs_check": 0
+    }
+  },
+  "both_agree_but_differ_from_file": []
+}

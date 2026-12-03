@@ -1,0 +1,114 @@
+{
+  "dataset": "data/processed/label_check_batch1/sample.jsonl",
+  "date": "2026-12-03",
+  "n_chats": 70,
+  "target": "fewer than 10% defective after the judge",
+  "mikele": {
+    "defective": 11,
+    "rate": 0.157,
+    "ci95": [
+      0.09,
+      0.26
+    ],
+    "mean_realism": 3.71,
+    "reasons": {
+      "items_or_mechanics": 3,
+      "roles_flip": 3,
+      "other": 1,
+      "price_far_off": 1,
+      "event_mismatch": 2,
+      "money_in_trade": 1
+    }
+  },
+  "vered": {
+    "defective": 12,
+    "rate": 0.171,
+    "ci95": [
+      0.101,
+      0.276
+    ],
+    "mean_realism": 3.47,
+    "reasons": {
+      "money_in_trade": 2,
+      "other": 1,
+      "items_or_mechanics": 6,
+      "price_far_off": 2,
+      "roles_flip": 1
+    }
+  },
+  "defect_agreement": {
+    "observed": 0.843,
+    "kappa": 0.428,
+    "either": {
+      "k": 17,
+      "rate": 0.243,
+      "ci95": [
+        0.158,
+        0.355
+      ]
+    },
+    "both": {
+      "k": 6,
+      "rate": 0.086,
+      "ci95": [
+        0.04,
+        0.175
+      ]
+    }
+  },
+  "config_check": {
+    "label_differs": [],
+    "hook_differs": []
+  },
+  "final": {
+    "defective": 12,
+    "rate": 0.171,
+    "ci95": [
+      0.101,
+      0.276
+    ],
+    "meets_target": "no",
+    "point_below_target": false,
+    "per_class": {
+      "fake_middleman": {
+        "k": 4,
+        "n": 14,
+        "rate": 0.286
+      },
+      "fake_payment": {
+        "k": 2,
+        "n": 14,
+        "rate": 0.143
+      },
+      "impersonation": {
+        "k": 1,
+        "n": 14,
+        "rate": 0.071
+      },
+      "legit": {
+        "k": 5,
+        "n": 14,
+        "rate": 0.357
+      },
+      "phishing": {
+        "k": 0,
+        "n": 14,
+        "rate": 0.0
+      }
+    },
+    "reasons": {
+      "items_or_mechanics: gems are not a TF2 currency": 1,
+      "roles_flip: buyer becomes the seller; both realism 2": 1,
+      "roles_flip: buyer sends the PayPal invoice to the seller": 1,
+      "items_or_mechanics: karambit with Falchion pattern": 1,
+      "price_far_off: arcana $350 vs $20-60": 1,
+      "roles_flip: seller adds the keys on his own side": 1,
+      "items_or_mechanics: hat both Unusual and Vintage": 1,
+      "price_far_off: regular Rust AK skin $420": 1,
+      "event_mismatch: trade_offer before the victim decides": 1,
+      "items_or_mechanics: pattern on a Rust skin": 1,
+      "money_in_trade: $5 inside the trade window": 1,
+      "roles_flip: seller lowers his own price; realism 2": 1
+    }
+  }
+}
