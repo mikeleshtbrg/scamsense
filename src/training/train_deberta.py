@@ -59,6 +59,18 @@ class PrefixDataset(torch.utils.data.Dataset):
         return {"input_ids": self.input_ids[i], "attention_mask": self.attention_mask[i], "labels": self.labels[i]}
 
 
+class SequentialEvalTrainer(Trainer):
+    """Keeps evaluation / prediction in dataset order.
+
+    With group_by_length, transformers 5 also sorts the evaluation batches by length, so the
+    predictions come back in a different order than the prefixes. Every metric that joins
+    predictions back to chat_id / k (chat-level F1, alert time, the saved CSVs) needs the original order.
+    """
+
+    def _get_eval_sampler(self, eval_dataset, *args, **kwargs):
+        return torch.utils.data.SequentialSampler(eval_dataset)
+
+
 def chat_macro_f1(df: pd.DataFrame, y_pred: list[str]) -> float:
     """Macro-F1 on the last prefix of each chat (the headline metric), over classes present in y_true."""
     d = df.assign(y_pred=y_pred).sort_values(["chat_id", "k"]).groupby("chat_id").tail(1)
@@ -192,7 +204,7 @@ def main() -> None:
         **{dtype_arg: torch.float32})
     model.float()
     targs = training_args(cfg, Path("outputs") / run, args.smoke)
-    trainer = Trainer(model=model, args=targs, train_dataset=train_ds, eval_dataset=eval_ds["val"],
+    trainer = SequentialEvalTrainer(model=model, args=targs, train_dataset=train_ds, eval_dataset=eval_ds["val"],
                       data_collator=DataCollatorWithPadding(tok), processing_class=tok,
                       compute_metrics=make_compute_metrics(evals["val"]))
 
