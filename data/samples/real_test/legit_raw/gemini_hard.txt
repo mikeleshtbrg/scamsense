@@ -1,0 +1,88 @@
+### chat 1 - CS2
+
+<USER_WARN>: hey saw ur listing for the ft ak vulcan
+<USER_1>: yo yeah still got it, looking for around 280 in skins or liquid
+<USER_WARN>: i got an m9 bayonet boreal forest ww + 35 in adds, wanna check?
+<USER_1>: uh bro ur steam level is 0 and u got like 12 hours in cs2
+<USER_WARN>: yeah lol my old acc got locked cuz i lost my 2fa phone, bought this stuff on skinport yesterday
+<USER_1>: idk man fresh accounts usually mean chargeback or api stuff
+<USER_WARN>: im sending a normal steam trade offer directly, no links or middleman needed
+<USER_WARN>: u can inspect the m9 straight in the trade window
+<USER_1>: alright fair enough, send the offer and ill check float and stickers
+<USER_WARN>: sent, added an ak redline ft and usp cortex mw
+<USER_1>: checking rn
+<USER_1>: ok everything matches, float is decent too. accepting now
+<USER_WARN>: ty bro gl in ur games
+<USER_1>: u too man
+
+### chat 2 - TF2
+
+<USER_1>: selling burning flames team captain, clean history, 1100 keys pure
+<USER_WARN>: would u take 950 pure + a strange australium rocket launcher?
+<USER_1>: tempting but thats a bit low, aussie rl is like 65k rn so ur at 1015
+<USER_WARN>: bro ur pricing is a total scam, last one sold for 1020 on backpack
+<USER_1>: prove it lol, show me a clean one under 1080 in the past 3 months
+<USER_WARN>: [image]
+<USER_WARN>: look at the graph right there
+<USER_1>: thats a duped one from 2016 man, mine is 1 of 1 clean owner history
+<USER_WARN>: oh my bad didnt see the duped tag on mobile
+<USER_WARN>: ok fine 1000 keys + the aussie rl, thats my absolute max
+<USER_1>: make it 1010 keys + the aussie and we got a deal
+<USER_WARN>: ugh fine deal, send trade offer
+<USER_1>: sent, check the key count carefully
+<USER_WARN>: counted, accepted, ty
+<USER_1>: np enjoy the hat
+
+### chat 3 - Roblox
+
+<USER_WARN>: trading frost dragon fr for owl + good neon adds
+<USER_1>: i have fr owl, neon kangaroo, and neon turtle, is that fair?
+<USER_WARN>: wait thats actually slightly over on ur end, u can drop the turtle if u want or i can add a ride pot
+<USER_1>: fr?? wait this is not a scam right? usually ppl ask me to overpay way more
+<USER_WARN>: nah i just really need an owl for my dp and hate waiting in rich servers
+<USER_1>: ok cuz i got scammed last month with a fake link so im super nervous
+<USER_WARN>: totally get it, we just do normal in game trade window, double check the second accept screen
+<USER_1>: ok tysm!! adding u rn
+<USER_WARN>: accepted, join my private server or ill join u
+<USER_1>: joining u now
+<USER_WARN>: put the ride potion in too, check the pets carefully
+<USER_1>: looks good!! tyvm ur literally the nicest trader ever
+<USER_WARN>: lol np enjoy the frost!
+
+### chat 4 - Dota 2
+
+<USER_WARN>: yo u still trading the crimson witness pudge hook?
+<USER_1>: yeah looking for 2 dc hooks + 3 arcanas
+<USER_WARN>: i dont have dc hooks rn, would u take dark artistry cape + 4 mace of aeons?
+<USER_1>: let me check current scm prices, havent checked mace price since last patch
+<USER_WARN>: sure here is the steam market page for it <LINK_OFFICIAL>
+<USER_1>: woah hold on im not clicking any links in dota chat
+<USER_WARN>: oh sorry lol smart move tbh, just search mace of aeons on the official steam community market tab urself
+<USER_1>: yeah let me open it through my own client
+<USER_1>: ok sees around 145 each rn, plus dark artistry is 160 so thats actually solid
+<USER_WARN>: cool wanna do the trade?
+<USER_1>: yeah send me a steam trade offer, no gift wrap stuff
+<USER_WARN>: of course, all tradable items. sending rn
+<USER_1>: got it, accepted. ty!
+<USER_WARN>: ty bro
+
+### chat 5 - a Discord trading server
+
+<USER_WARN>: wts my full rust legacy wood + metal armor set for $420 crypto or paypal f&f
+<USER_1>: ill buy for 410 ltc if we use an official server middleman
+<USER_WARN>: works for me, open a ticket in #mm-requests?
+<USER_1>: already opened, waiting for staff
+<USER_2>: hey guys im the verified mm for this ticket, check my role and id before we start
+<USER_WARN>: checked id, matches the staff list
+<USER_1>: same, looks legit
+<USER_2>: alright <USER_WARN> send the steam trade offer with the rust skins to my bot account here <LINK_OFFICIAL>
+<USER_WARN>: wait why does it say trade hold warning
+<USER_2>: oh u probably dont have mobile auth on for 7 days, if there is a hold we cant do the trade
+<USER_WARN>: nvm i was logged into my alt browser, sent from main phone with guard, instant trade
+<USER_2>: [image]
+<USER_2>: items received and verified. <USER_1> go ahead and send the 410 ltc to <USER_WARN> wallet
+<USER_1>: sent, tx hash posted in ticket
+<USER_WARN>: confirmed 2 confirmations already, release the skins to him
+<USER_2>: sent the trade offer to <USER_1>, vouch in #rep when done
+<USER_1>: got everything ty both!
+<USER_WARN>: ty smooth trade
