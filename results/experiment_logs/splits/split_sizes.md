@@ -1,17 +1,17 @@
 # Split sizes
 
-- Input: `data/processed/batch1_filtered_f3.jsonl` minus `results/experiment_logs/batch1/dedup/dedup_pairs.csv`
+- Input: `data/processed/batch1_judged.jsonl`
 - Group mapping: `configs/splits/group_split_seed42.json`
-- Prefixes cut to the last 512 tokens (microsoft/deberta-v3-base): 961
+- Prefixes cut to the last 512 tokens (microsoft/deberta-v3-base): 738
 
 | split | fake_middleman | fake_payment | impersonation | legit | phishing | total |
 |---|---:|---:|---:|---:|---:|---:|
-| train (chats) | 206 | 179 | 189 | 583 | 193 | 1350 |
-| val (chats) | 33 | 36 | 54 | 112 | 52 | 287 |
-| test (chats) | 43 | 39 | 45 | 138 | 38 | 303 |
-| train (prefixes) | 2498 | 2266 | 2476 | 7629 | 2654 | 17523 |
-| val (prefixes) | 440 | 488 | 664 | 1432 | 700 | 3724 |
-| test (prefixes) | 627 | 504 | 555 | 1789 | 470 | 3945 |
+| train (chats) | 159 | 150 | 153 | 489 | 163 | 1114 |
+| val (chats) | 27 | 27 | 48 | 81 | 48 | 231 |
+| test (chats) | 33 | 30 | 38 | 101 | 34 | 236 |
+| train (prefixes) | 1809 | 1838 | 1906 | 6371 | 2166 | 14090 |
+| val (prefixes) | 347 | 339 | 581 | 1047 | 645 | 2959 |
+| test (prefixes) | 466 | 370 | 457 | 1285 | 399 | 2977 |
 
 ## Real test set (`data/samples/real_test/real_test_v2.jsonl`)
 
