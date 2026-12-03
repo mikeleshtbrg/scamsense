@@ -1,0 +1,23 @@
+# Baselines without fine-tuning a language model.
+# Trained on train prefixes, evaluated on val (synthetic) and on the real test set.
+# The synthetic test split is not used here: it is opened once, at the final run.
+
+seed: 42
+splits_dir: data/processed/splits
+eval_sets: [val, real_test]        # never "test" before the final run
+drop_pre_hook_scam_from_train: false   # true = train only on scam prefixes that already contain the hook
+
+tfidf:
+  ngram_range: [1, 2]      # single words and word pairs
+  min_df: 2                # ignore n-grams seen in only one prefix
+  sublinear_tf: true       # 1 + log(tf), so a repeated word does not dominate
+  max_features: 50000
+  C: 1.0                   # inverse regularization strength of logistic regression
+  max_iter: 2000
+
+sbert:
+  model: sentence-transformers/all-MiniLM-L6-v2   # same embedding model as the near-duplicate filter
+  max_seq_length: 512
+  batch_size: 64
+  C: 1.0
+  max_iter: 2000

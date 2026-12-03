@@ -1,0 +1,209 @@
+{
+  "name": "sbert_val",
+  "config": {
+    "model": "sbert",
+    "eval_set": "val",
+    "seed": 42,
+    "drop_pre_hook_scam_from_train": false,
+    "train_prefixes": 14090,
+    "sbert": {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "max_seq_length": 512,
+      "batch_size": 64,
+      "C": 1.0,
+      "max_iter": 2000
+    }
+  },
+  "metrics": {
+    "all": {
+      "prefix_level": {
+        "n": 2959,
+        "macro_f1": 0.777646118711928,
+        "classes_in_macro": [
+          "legit",
+          "fake_middleman",
+          "fake_payment",
+          "phishing",
+          "impersonation"
+        ],
+        "per_class_f1": {
+          "legit": 0.8207547169811321,
+          "fake_middleman": 0.6198675496688741,
+          "fake_payment": 0.8019017432646592,
+          "phishing": 0.6761678543151227,
+          "impersonation": 0.9695387293298521
+        }
+      },
+      "chat_level": {
+        "n": 231,
+        "macro_f1": 0.9190429531274995,
+        "classes_in_macro": [
+          "legit",
+          "fake_middleman",
+          "fake_payment",
+          "phishing",
+          "impersonation"
+        ],
+        "per_class_f1": {
+          "legit": 0.9625,
+          "fake_middleman": 0.8421052631578947,
+          "fake_payment": 0.9285714285714286,
+          "phishing": 0.8936170212765957,
+          "impersonation": 0.968421052631579
+        }
+      },
+      "false_alarms": {
+        "n_legit_chats": 81,
+        "prefix_rate": 0.16905444126074498,
+        "chat_rate": 0.49382716049382713
+      },
+      "alert_time": {
+        "exact": {
+          "n_chats": 150,
+          "detected": 138,
+          "detection_rate": 0.92,
+          "mean": -3.3840579710144927,
+          "median": -3.0,
+          "share_at_or_before_hook": 0.8985507246376812
+        },
+        "any_scam": {
+          "n_chats": 150,
+          "detected": 148,
+          "detection_rate": 0.9866666666666667,
+          "mean": -4.695945945945946,
+          "median": -4.5,
+          "share_at_or_before_hook": 0.9662162162162162
+        },
+        "exact_per_class": {
+          "fake_middleman": {
+            "n_chats": 27,
+            "detected": 24,
+            "detection_rate": 0.8888888888888888,
+            "mean": -1.125,
+            "median": -1.0,
+            "share_at_or_before_hook": 0.875
+          },
+          "fake_payment": {
+            "n_chats": 27,
+            "detected": 26,
+            "detection_rate": 0.9629629629629629,
+            "mean": -3.3076923076923075,
+            "median": -2.5,
+            "share_at_or_before_hook": 0.8846153846153846
+          },
+          "phishing": {
+            "n_chats": 48,
+            "detected": 42,
+            "detection_rate": 0.875,
+            "mean": -1.7380952380952381,
+            "median": 0.0,
+            "share_at_or_before_hook": 0.8095238095238095
+          },
+          "impersonation": {
+            "n_chats": 48,
+            "detected": 46,
+            "detection_rate": 0.9583333333333334,
+            "mean": -6.108695652173913,
+            "median": -5.0,
+            "share_at_or_before_hook": 1.0
+          }
+        }
+      }
+    },
+    "synthetic": {
+      "prefix_level": {
+        "n": 2959,
+        "macro_f1": 0.777646118711928,
+        "classes_in_macro": [
+          "legit",
+          "fake_middleman",
+          "fake_payment",
+          "phishing",
+          "impersonation"
+        ],
+        "per_class_f1": {
+          "legit": 0.8207547169811321,
+          "fake_middleman": 0.6198675496688741,
+          "fake_payment": 0.8019017432646592,
+          "phishing": 0.6761678543151227,
+          "impersonation": 0.9695387293298521
+        }
+      },
+      "chat_level": {
+        "n": 231,
+        "macro_f1": 0.9190429531274995,
+        "classes_in_macro": [
+          "legit",
+          "fake_middleman",
+          "fake_payment",
+          "phishing",
+          "impersonation"
+        ],
+        "per_class_f1": {
+          "legit": 0.9625,
+          "fake_middleman": 0.8421052631578947,
+          "fake_payment": 0.9285714285714286,
+          "phishing": 0.8936170212765957,
+          "impersonation": 0.968421052631579
+        }
+      },
+      "false_alarms": {
+        "n_legit_chats": 81,
+        "prefix_rate": 0.16905444126074498,
+        "chat_rate": 0.49382716049382713
+      },
+      "alert_time": {
+        "exact": {
+          "n_chats": 150,
+          "detected": 138,
+          "detection_rate": 0.92,
+          "mean": -3.3840579710144927,
+          "median": -3.0,
+          "share_at_or_before_hook": 0.8985507246376812
+        },
+        "any_scam": {
+          "n_chats": 150,
+          "detected": 148,
+          "detection_rate": 0.9866666666666667,
+          "mean": -4.695945945945946,
+          "median": -4.5,
+          "share_at_or_before_hook": 0.9662162162162162
+        },
+        "exact_per_class": {
+          "fake_middleman": {
+            "n_chats": 27,
+            "detected": 24,
+            "detection_rate": 0.8888888888888888,
+            "mean": -1.125,
+            "median": -1.0,
+            "share_at_or_before_hook": 0.875
+          },
+          "fake_payment": {
+            "n_chats": 27,
+            "detected": 26,
+            "detection_rate": 0.9629629629629629,
+            "mean": -3.3076923076923075,
+            "median": -2.5,
+            "share_at_or_before_hook": 0.8846153846153846
+          },
+          "phishing": {
+            "n_chats": 48,
+            "detected": 42,
+            "detection_rate": 0.875,
+            "mean": -1.7380952380952381,
+            "median": 0.0,
+            "share_at_or_before_hook": 0.8095238095238095
+          },
+          "impersonation": {
+            "n_chats": 48,
+            "detected": 46,
+            "detection_rate": 0.9583333333333334,
+            "mean": -6.108695652173913,
+            "median": -5.0,
+            "share_at_or_before_hook": 1.0
+          }
+        }
+      }
+    }
+  }
+}
