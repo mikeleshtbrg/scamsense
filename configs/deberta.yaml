@@ -1,0 +1,37 @@
+# DeBERTa-v3-base fine-tuned for 5-class chat classification (one label per prefix).
+# Trained on train prefixes, evaluated on val (synthetic) and on the real test set.
+# The synthetic test split is not used here: it is opened once, at the final run.
+#
+# Run (from the repo root, on a GPU):
+#   python -m src.training.train_deberta --config configs/deberta.yaml
+# Quick check that everything runs (CPU is fine, a few minutes):
+#   python -m src.training.train_deberta --config configs/deberta.yaml --smoke
+
+run_name: deberta_e1                 # prefix of every output file
+seed: 42
+model: microsoft/deberta-v3-base
+splits_dir: data/processed/splits
+eval_sets: [val, real_test]          # never "test" before the final run
+
+# Data
+drop_pre_hook_scam_from_train: true  # team decision: train only on scam prefixes that already contain the hook; val/test keep every prefix
+max_length: 512                      # DeBERTa-v3 limit; prefixes are already cut to the last 512 tokens in split.py
+truncation_side: left                # if a prefix is still too long, drop its start and keep the newest messages
+
+# Training
+epochs: 1
+learning_rate: 2.0e-5
+per_device_train_batch_size: 8       # per GPU; lower to 4 if CUDA runs out of memory
+gradient_accumulation_steps: 2       # effective batch = 8 x 2 x number of GPUs (32 on Kaggle 2xT4)
+per_device_eval_batch_size: 32
+weight_decay: 0.01
+warmup_ratio: 0.1
+lr_scheduler_type: linear
+fp16: true                           # T4 has no bf16
+group_by_length: true                # batches of similar length: less padding, faster
+class_weights: false                 # first run without; reconsider if fake_middleman / fake_payment recall is clearly low
+
+# Logging and evaluation during training
+logging_steps: 25                    # train loss every 25 optimizer steps
+eval_fraction_of_epoch: 0.25         # val loss + val macro-F1 four times per epoch (gives a curve even with one epoch)
+save_model: false                    # true = keep the final weights in outputs/<run_name>/ (not in git)
