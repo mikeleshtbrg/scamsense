@@ -1,0 +1,68 @@
+{
+ "description": "Realism (1-5) of 50 generated chats (10 per class, 25 from pilot run 4, 25 from earlier runs): second human rater vs first human rater vs LLM judge (Gemma 4 12B, prompt v3).",
+ "sample": "results/experiment_logs/judge/second_rater/realism_rating_vered.xlsx; chats from data/samples/judge_eval.jsonl",
+ "raters": {
+  "first_human": "mikle (plays the games; scores from pilot/round scores.csv)",
+  "second_human": "vered (does not play these games; item and price notes in the 'why' column were pre-filled by an LLM, the score is her own; half points allowed)",
+  "judge": "Gemma 4 12B 4-bit, judge_12b_pilot4.csv / judge_12b_holdout.csv"
+ },
+ "mos": {
+  "vered": {
+   "mean": 3.19,
+   "std": 0.87
+  },
+  "mikle": {
+   "mean": 3.6,
+   "std": 0.61
+  },
+  "judge": {
+   "mean": 4.8,
+   "std": 0.53
+  }
+ },
+ "agreement": [
+  {
+   "pair": "vered_vs_mikle",
+   "spearman": 0.494,
+   "pearson": 0.496,
+   "qwk": 0.404,
+   "exact": 0.22,
+   "within_0_5": 0.56,
+   "within_1": 0.9,
+   "mean_diff": -0.41
+  },
+  {
+   "pair": "vered_vs_judge",
+   "spearman": 0.06,
+   "pearson": 0.106,
+   "qwk": 0.027,
+   "exact": 0.08,
+   "within_0_5": 0.2,
+   "within_1": 0.38,
+   "mean_diff": -1.61
+  },
+  {
+   "pair": "mikle_vs_judge",
+   "spearman": 0.066,
+   "pearson": 0.252,
+   "qwk": 0.077,
+   "exact": 0.12,
+   "within_0_5": 0.12,
+   "within_1": 0.72,
+   "mean_diff": -1.2
+  }
+ ],
+ "metric_notes": "qwk = quadratic weighted kappa on a 0.5-step 1-5 grid; spearman from ranks; mean_diff = first minus second.",
+ "defects": {
+  "second_rater_le2": 10,
+  "first_rater_defective": 11,
+  "both": 6,
+  "judge_kept_of_second_rater_le2": 8,
+  "judge_kept_total": 46
+ },
+ "judge_realism_distribution": {
+  "5": 42,
+  "4": 7,
+  "2": 1
+ }
+}
