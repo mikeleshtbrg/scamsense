@@ -8,6 +8,9 @@ Input: one row per prefix, with these columns
     hook_msg  1-based index of the hook message; empty for legit
     source    optional: "real" / "synthetic", to report them separately
 
+Every chat must have one row for every prefix k = 1..n (no missing rows),
+so a partial predictions file cannot give better metrics than it should.
+
 Metrics
     prefix_level   macro-F1 and per-class F1 over all prefixes
                    (macro-F1 averages the classes that have gold examples in the data)
@@ -53,6 +56,15 @@ def _check(df: pd.DataFrame) -> pd.DataFrame:
     )
     if (per_chat["n_true"] > 1).any() or (per_chat["n_hook"] > 1).any():
         raise ValueError("y_true and hook_msg must be the same on every prefix of a chat")
+    if (df["k"] < 1).any():
+        raise ValueError("k counts messages from 1")
+    ks = df.groupby("chat_id")["k"].agg(["min", "max", "size"])
+    gaps = ks[(ks["min"] != 1) | (ks["max"] != ks["size"])]
+    if len(gaps):
+        raise ValueError(
+            f"{len(gaps)} chats do not have every prefix k = 1..n "
+            f"(missing prediction rows), e.g. {list(gaps.index[:3])}"
+        )
     legit = df["y_true"] == "legit"
     if df.loc[legit, "hook_msg"].notna().any():
         raise ValueError("legit chats must have an empty hook_msg")

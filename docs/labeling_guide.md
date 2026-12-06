@@ -66,6 +66,8 @@ Format: one line per message, `<USER_WARN>: text`. Trade events go on their own 
 | `<LINK_OFFICIAL>` | A link to the real official site, market, listing or staff profile of the game or platform. |
 | `<LINK_LOOKALIKE>` | A link that imitates an official one: typos, extra words, another top-level domain, a lookalike subdomain, a fake trade site. |
 | `<LINK_CHECK>` | A link we cannot tell apart: dead, shortened, or not verifiable at transcription time. |
+| `<REDACTED>` | Personal data removed from a real chat that has no placeholder of its own: emails, account names, IDs, other contact details. Real chats only. |
+| `[image]` | A picture was sent at this point (screenshot, item photo, receipt). Its content is not transcribed. |
 
 Remove or replace: account names, real names, Discord/Steam/platform IDs, emails, phone numbers, avatars. Keep item names, prices, the game and the platform, because they are not personal data.
 

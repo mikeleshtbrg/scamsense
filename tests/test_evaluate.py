@@ -83,6 +83,16 @@ def test_bad_input(toy):
         evaluate(bad)
 
 
+def test_missing_prefix(toy):
+    """A chat with a missing prefix row (here k = 2 of chat A) is refused."""
+    gap = toy[~((toy["chat_id"] == "A") & (toy["k"] == 2))]
+    with pytest.raises(ValueError, match="missing prediction rows"):
+        evaluate(gap)
+    first_missing = toy[~((toy["chat_id"] == "F") & (toy["k"] == 1))]
+    with pytest.raises(ValueError, match="missing prediction rows"):
+        evaluate(first_missing)
+
+
 def test_save(toy, tmp_path):
     path = save_metrics(toy, "toy", tmp_path, {"model": "toy"})
     saved = json.loads(path.read_text(encoding="utf-8"))

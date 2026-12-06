@@ -39,3 +39,6 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# metric re-checks from the README (not committed)
+results/check/

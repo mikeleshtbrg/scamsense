@@ -2,6 +2,13 @@
 
 Every change to `labeling_guide.md` is recorded here, newest first. Each entry says what changed and why. Update this file in the same commit as the guide.
 
+## v0.6 — 2026-12-06
+
+**Placeholders (§5)**
+
+- Added `<REDACTED>` (personal data with no placeholder of its own, real chats only) and `[image]` (a picture was sent; content not transcribed) to the placeholder table.
+- Why: both were already used in the real chats and checked by the text filter, and the README defines them, but the guide did not list them. No labeling rule changed.
+
 ## v0.5 — 2026-12-03
 
 **Confusable pairs (§2) and hook (§3)**
