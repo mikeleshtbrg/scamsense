@@ -4,7 +4,7 @@
 # Each config has the label plus 8 attributes:
 #   legit_subtype (legit) or impersonated (impersonation), game, tactic,
 #   victim_reaction, item_value, style, length + hook_position, scam_word, image,
-#   pretext (phishing), account_story (impersonation person)
+#   pretext (phishing), account_story (impersonation person), opener (every class)
 # Attributes that do not apply to a class are null (see comments below).
 
 legit_subtype:            # legit only; null for scam classes
@@ -63,6 +63,18 @@ account_story:            # impersonation with impersonated=person only; null ot
   - lost_2fa_phone
   - alt_account
   - region_change
+
+opener:                   # every class, same spread in each class: how the chat starts.
+                          # Own random stream, so the other attributes stay as they were. Added for
+                          # prompt v9: in batch 1 the openers gave the class away (phishing "added you,
+                          # saw your ..." 36%, impersonation "this is ... support" 27% / "new acc" 26%).
+                          # Equal in every class, so the opener itself does not point to a label.
+  - straight_to_offer     # no greeting: first message names the item and a price or a trade
+  - item_question         # a concrete question about one item (not "still selling?")
+  - bare                  # one to three words, no greeting
+  - continues_earlier     # picks up an earlier talk (a server, a match, yesterday)
+  - warn_writes_first     # <USER_WARN> writes message 1
+  - small_talk_first      # a greeting and one line of small talk before any item
 
 # Images (decided 30.11): chats with an [image] message. Exact counts per class, drawn with
 # a separate random stream, so adding images does not change any other attribute.

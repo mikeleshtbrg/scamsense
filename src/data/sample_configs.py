@@ -1,6 +1,6 @@
 """Sample one config per synthetic chat, with exact quotas and a fixed seed.
 
-A config holds the label, the 8 attributes and the trade events. The events are
+A config holds the label, the attributes and the trade events. The events are
 built here in code, so the LLM only writes the messages around them.
 
 Quotas are exact, not just expected: the label mix, the legit subtypes, the
@@ -187,6 +187,7 @@ def sample_configs(seed: int, n: int, label_mix: dict[str, float], space: dict) 
     img_rng = random.Random(f"image-{seed}")  # own stream: the other attributes stay as they were
     pre_rng = random.Random(f"pretext-{seed}")  # same for the phishing pretext
     story_rng = random.Random(f"story-{seed}")  # and for the impersonation account story
+    opener_rng = random.Random(f"opener-{seed}")  # and for the opening style (every class)
     label_counts = exact_counts(n, label_mix)
     configs: list[dict] = []
 
@@ -220,6 +221,8 @@ def sample_configs(seed: int, n: int, label_mix: dict[str, float], space: dict) 
         images = image_column(img_rng, label, count, space["image"])
         pretexts = (even_column(pre_rng, count, space["pretext"]) if label == "phishing"
                     else [None] * count)
+        openers = (even_column(opener_rng, count, space["opener"]) if space.get("opener")
+                   else [None] * count)
         stories = [None] * count
         if label == "impersonation":
             person = [i for i in range(count) if targets[i] == "person"]
@@ -246,6 +249,7 @@ def sample_configs(seed: int, n: int, label_mix: dict[str, float], space: dict) 
                 "image": images[i],
                 "pretext": pretexts[i],
                 "account_story": stories[i],
+                "opener": openers[i],
             })
 
     rng.shuffle(configs)
@@ -280,6 +284,9 @@ def summarize(configs: list[dict]) -> dict:
                                        if c["label"] == "phishing").items())),
         "account_story": dict(sorted(Counter(c["account_story"] for c in configs
                                              if c["impersonated"] == "person").items())),
+        "opener_by_label": {lab: dict(sorted(Counter(c["opener"] for c in configs
+                                                     if c["label"] == lab).items()))
+                            for lab in sorted(by_label)},
         "image_by_label": {lab: dict(sorted(Counter(c["image"] for c in configs
                                                     if c["label"] == lab).items()))
                            for lab in sorted(by_label)},

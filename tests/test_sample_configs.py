@@ -203,3 +203,28 @@ def test_account_story_only_for_impersonated_person(configs):
     assert set(stories) == set(SPACE["account_story"])
     assert max(stories.values()) - min(stories.values()) <= 1
     assert all(c["account_story"] is None for c in configs if c["impersonated"] != "person")
+
+
+def test_opener_same_spread_in_every_class(configs):
+    """Every class gets each opening style equally often (±1 chat), so the
+    opener itself does not point to a label."""
+    for lab in GEN["label_mix"]:
+        group = [c for c in configs if c["label"] == lab]
+        cnt = Counter(c["opener"] for c in group)
+        assert set(cnt) == set(SPACE["opener"]), lab
+        assert max(cnt.values()) - min(cnt.values()) <= 1, (lab, cnt)
+    shares = {lab: Counter(c["opener"] for c in configs if c["label"] == lab)
+              for lab in GEN["label_mix"]}
+    for value in SPACE["opener"]:
+        per_class = [shares[lab][value] / sum(shares[lab].values()) for lab in GEN["label_mix"]]
+        assert max(per_class) - min(per_class) < 0.01, (value, per_class)
+
+
+def test_opener_does_not_change_other_attributes():
+    """The opener comes from its own random stream: without it the configs are the same."""
+    space = {k: v for k, v in SPACE.items() if k != "opener"}
+    a = sample_configs(SEED, N, GEN["label_mix"], SPACE)
+    b = sample_configs(SEED, N, GEN["label_mix"], space)
+    assert all(c["opener"] is None for c in b)
+    strip = lambda cs: [{k: v for k, v in c.items() if k != "opener"} for c in cs]
+    assert strip(a) == strip(b)

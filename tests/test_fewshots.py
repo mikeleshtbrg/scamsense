@@ -137,3 +137,25 @@ def test_phishing_prompt_names_the_pretext(configs):
 def test_person_prompt_names_the_account_story(configs):
     cfg = {**first(configs, label="impersonation", impersonated="person"), "account_story": "lost_2fa_phone"}
     assert "authenticator" in build_prompt(cfg, *load_prompt_file())
+
+
+def test_prompt_names_the_opener(configs):
+    cfg = {**first(configs, label="legit"), "opener": "bare"}
+    assert "one to three words" in build_prompt(cfg, *load_prompt_file())
+
+
+def test_fewshots_v3_avoid_worn_out_openers_and_phrases():
+    """The prompt-v9 examples must not show the openers and template lines the prompt forbids."""
+    import re
+
+    from src.evaluation.style_check import OPENERS, PHRASES, as_text, words
+
+    for ex in fs.load_fewshots("configs/fewshots_v3.json"):
+        w = words(ex["messages"])
+        first_msg = " ".join(w[0])
+        for name, rx in OPENERS.items():
+            assert not re.search(rx, first_msg), (ex["id"], name)
+        text = as_text(w)
+        for lab, phrase in PHRASES:
+            if lab == ex["label"] and " " in phrase:
+                assert f" {phrase} " not in f" {text} ", (ex["id"], phrase)

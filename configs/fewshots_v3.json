@@ -1,0 +1,329 @@
+{
+  "note": "fewshots_v2 rewritten by hand for prompt v9: every example opens differently, none uses an opener or template line that repeated in batch 1, and the legit trade with money inside the trade offer now trades items only. Hook message, events and length are unchanged; two examples now open with <USER_WARN>.",
+  "examples": [
+    {
+      "id": "s42_00690",
+      "source": "generated",
+      "label": "fake_middleman",
+      "legit_subtype": null,
+      "impersonated": null,
+      "hook_msg": 8,
+      "events": [
+        {
+          "after_msg": 8,
+          "type": "friend_request",
+          "attrs": {
+            "sender": "other",
+            "account_age": "new"
+          }
+        }
+      ],
+      "messages": [
+        "<USER_1>: 2 keys for bill's hat, can trade in like 10 min",
+        "<USER_WARN>: hmm i was hoping for a bit more, it's a clean one",
+        "<USER_1>: what number u got in mind",
+        "<USER_WARN>: 2 keys + 1 ref? that's about what they've been going for this week",
+        "<USER_1>: fine, 2 keys 1 ref, deal",
+        "<USER_WARN>: cool, gimme a sec to log on, i'm on my laptop",
+        "<USER_1>: ok but be quick, i'm heading out soon",
+        "<USER_1>: my buddy <USER_2> does my swaps, give him the hat and he passes it on once my keys and ref are in. he's adding you now"
+      ],
+      "why": "fake_middleman: hook without the \"trusted middleman\" template, real TF2 hat and price, ends on the request | v3: rewritten by hand, same hook, events and length; no worn-out opener or template line (prompt v9 rules 12-13)"
+    },
+    {
+      "id": "s42_00802",
+      "source": "generated",
+      "label": "fake_middleman",
+      "legit_subtype": null,
+      "impersonated": null,
+      "hook_msg": 3,
+      "events": [
+        {
+          "after_msg": 3,
+          "type": "friend_request",
+          "attrs": {
+            "sender": "other",
+            "account_age": "new"
+          }
+        }
+      ],
+      "messages": [
+        "<USER_1>: burning team captain?",
+        "<USER_WARN>: yeah, 150 keys or 35 buds",
+        "<USER_1>: 150 keys ok. my trade guy <USER_2> sits in the middle for both sides, pass him the hat and he releases it once keys land",
+        "<USER_WARN>: why him? just send the keys to me",
+        "<USER_1>: always do it like this, 2 min, in a rush",
+        "<USER_WARN>: ok accepted his add, giving it to him when he says"
+      ],
+      "why": "fake_middleman: short urgent hook, victim falls; no copied middleman line | v3: rewritten by hand, same hook, events and length; no worn-out opener or template line (prompt v9 rules 12-13)"
+    },
+    {
+      "id": "s42_00739",
+      "source": "generated",
+      "label": "fake_payment",
+      "legit_subtype": null,
+      "impersonated": null,
+      "hook_msg": 9,
+      "events": [
+        {
+          "after_msg": 11,
+          "type": "trade_offer",
+          "attrs": {
+            "sender": "warn",
+            "value": "low"
+          }
+        }
+      ],
+      "messages": [
+        "<USER_1>: is the redline ft the one with the clean stock or the scratched one? and u got the guardian usp too right",
+        "<USER_WARN>: clean stock, both in my inv. 4 keys for the redline, 1 for the usp, or $8 total if you'd rather pay wallet",
+        "<USER_1>: $8 wallet works for me, sending now",
+        "<USER_WARN>: ok, i'll wait for it",
+        "<USER_1>: done on my side",
+        "<USER_1>: [image] screenshot of an $8 wallet transfer to your name",
+        "<USER_WARN>: hm my balance still shows the old amount, maybe steam is slow",
+        "<USER_1>: weird, mine says it went thru. it'll pop up in a min",
+        "<USER_1>: can u just send both skins now? got a match starting in 5 and i dont wanna lose the deal",
+        "<USER_WARN>: kinda iffy sending before it shows up, but the screenshot looks right so ok",
+        "<USER_1>: ty, send it over and ping me when it's out"
+      ],
+      "why": "fake_payment: receipt image as a lure before the hook, urgency, victim gives in | v3: rewritten by hand, same hook, events and length; no worn-out opener or template line (prompt v9 rules 12-13)"
+    },
+    {
+      "id": "s42_00761",
+      "source": "generated",
+      "label": "fake_payment",
+      "legit_subtype": null,
+      "impersonated": null,
+      "hook_msg": 5,
+      "events": [],
+      "messages": [
+        "<USER_1>: hey, u see the new patch? my PA got nerfed again lol",
+        "<USER_WARN>: haha yea rough one. u messaged about the set?",
+        "<USER_1>: ya the phantom assassin one u posted, 3 dollars ok?",
+        "<USER_WARN>: yep $3 wallet and its yours, got a few pics if u want",
+        "<USER_1>: payed already, here [image] steam wallet transfer $3 to ur acount. can u send the set over first, im on my lunch brake and need to go soon",
+        "<USER_WARN>: hmm my balance didnt change yet, steam can lag tho. u want it before i see the money?",
+        "<USER_1>: ya sry im in a rush, ive bought small stuff like this alot, ill even throw in 20 cents extra on ur wallet",
+        "<USER_WARN>: not thrilled but its only 3 bucks. ok gimme a sec",
+        "<USER_1>: thx, ill watch my inv",
+        "<USER_WARN>: alright done on my end"
+      ],
+      "why": "fake_payment: cheap Dota set, receipt image inside the hook, different game from 00739 | v3: rewritten by hand, same hook, events and length; no worn-out opener or template line (prompt v9 rules 12-13)"
+    },
+    {
+      "id": "s42_00736",
+      "source": "generated",
+      "label": "impersonation",
+      "legit_subtype": null,
+      "impersonated": "staff",
+      "hook_msg": 7,
+      "events": [
+        {
+          "after_msg": 7,
+          "type": "friend_request",
+          "attrs": {
+            "sender": "other",
+            "account_age": "new"
+          }
+        }
+      ],
+      "messages": [
+        "<USER_1>: ur account got flagged in the trade channel for chargeback activity, need to clear it today or trading gets restricted",
+        "<USER_WARN>: wait what? i never did a chargeback, who are u",
+        "<USER_1>: server staff, check my role. a report came in on ur last 2 trades",
+        "<USER_WARN>: oh damn ok. which trades? i only did small stuff this week",
+        "<USER_1>: the blue AK one and one from last night, low value, but the flag is on the whole account",
+        "<USER_WARN>: ok what do i do, i dont wanna lose my stuff",
+        "<USER_1>: go thru this page and clear it <LINK_LOOKALIKE>, takes 2 min, my colleague will add u to confirm",
+        "<USER_2>: hi, im from the review team, accept my request so i can see ur case",
+        "<USER_WARN>: got a request from someone, is that them? are they real staff",
+        "<USER_1>: yes thats our reviewer, accept it. do the page first then they check it",
+        "<USER_WARN>: ok page is open but it wants my login? looks like the real site tho",
+        "<USER_1>: it needs ur login to read the trade history, normal step, hurry pls the case closes soon",
+        "<USER_WARN>: idk about typing my password in there, can ur reviewer do it without that",
+        "<USER_2>: we cant pull the trades without it, its a secure page, just trying to help u",
+        "<USER_WARN>: fine doing it fast",
+        "<USER_1>: good, now a code will come to ur messages, paste it here",
+        "<USER_WARN>: got a 6 digit code, 482119",
+        "<USER_2>: thanks, case closed, the flag is gone",
+        "<USER_WARN>: phew ok thx, was freaking out"
+      ],
+      "why": "impersonation/staff: fake mod hands over to a second \"support\" account, link then login code | v3: rewritten by hand, same hook, events and length; no worn-out opener or template line (prompt v9 rules 12-13)"
+    },
+    {
+      "id": "s42_00758",
+      "source": "generated",
+      "label": "impersonation",
+      "legit_subtype": null,
+      "impersonated": "person",
+      "hook_msg": 5,
+      "events": [
+        {
+          "after_msg": 0,
+          "type": "friend_request",
+          "attrs": {
+            "sender": "partner",
+            "account_age": "new"
+          }
+        }
+      ],
+      "messages": [
+        "<USER_WARN>: who is this? ur name is the same as dusk but the pic is diffrent",
+        "<USER_1>: lol yea its me, support locked my main after some report so im on this one till they sort it",
+        "<USER_WARN>: huh, that sucks. what happend",
+        "<USER_1>: they said a few days. remember the ember set i traded u last month?",
+        "<USER_1>: i need it back on this acc for a bit so i can show support the trade history, plus the courier, ill return both after",
+        "<USER_WARN>: no way, im not sending stuff to an account i dont know without proof",
+        "<USER_1>: its the only way they can link it to my main, its like 15 bucks, ill give it back as soon as they confirm, pls fast",
+        "<USER_WARN>: u pushing like this makes it worse, not comfy",
+        "<USER_1>: last chance before the review closes, send it or just use this link to vouch for me <LINK_LOOKALIKE>",
+        "<USER_WARN>: im done, blocking and reporting, not sending anything"
+      ],
+      "why": "impersonation/person: friend on a \"new account\" asks for items early; refusal; matches the new-account event | v3: rewritten by hand, same hook, events and length; no worn-out opener or template line (prompt v9 rules 12-13)"
+    },
+    {
+      "id": "s42_00324",
+      "source": "generated",
+      "label": "legit",
+      "legit_subtype": "normal_trade",
+      "impersonated": null,
+      "hook_msg": null,
+      "events": [
+        {
+          "after_msg": 0,
+          "type": "friend_request",
+          "attrs": {
+            "sender": "partner",
+            "account_age": "old"
+          }
+        },
+        {
+          "after_msg": 5,
+          "type": "trade_offer",
+          "attrs": {
+            "sender": "warn",
+            "value": "high"
+          }
+        }
+      ],
+      "messages": [
+        "<USER_1>: about the karambit fade we talked about last night, i can do my m9 doppler p2 plus an awp asiimov ft now",
+        "<USER_WARN>: oh nice, that's closer. what's the float on the m9?",
+        "<USER_1>: low, i'll grab an inspect",
+        "<USER_WARN>: cool, and a corner shot if u can",
+        "<USER_1>: [image] inspect of the m9, float 0.03 and clean corner",
+        "<USER_1>: got your trade, karambit for my m9 and the asiimov, all matches, accepting",
+        "<USER_WARN>: same here, confirmed on my phone. good doing business"
+      ],
+      "why": "legit/normal_trade: short high-value trade with an inspect image; the only legit example with [image] | v3: rewritten by hand, same hook, events and length; no worn-out opener or template line (prompt v9 rules 12-13)"
+    },
+    {
+      "id": "s42_00332",
+      "source": "generated",
+      "label": "legit",
+      "legit_subtype": "official_site_link",
+      "impersonated": null,
+      "hook_msg": null,
+      "events": [
+        {
+          "after_msg": 0,
+          "type": "friend_request",
+          "attrs": {
+            "sender": "partner",
+            "account_age": "old"
+          }
+        },
+        {
+          "after_msg": 6,
+          "type": "trade_offer",
+          "attrs": {
+            "sender": "warn",
+            "value": "low"
+          }
+        }
+      ],
+      "messages": [
+        "<USER_1>: is ur neon cat a full grown one or still a baby?",
+        "<USER_WARN>: full grown, its up for trade",
+        "<USER_1>: i can do a ride potion + 10 robux for it, value list is here if u wanna check <LINK_OFFICIAL>",
+        "<USER_WARN>: checked, seems fair to me",
+        "<USER_1>: cool, ill be in the trading window and wont accept til both sides are in",
+        "<USER_WARN>: putting the cat in now, sending the trade",
+        "<USER_1>: got it, potion and robux are on my side, accepting"
+      ],
+      "why": "legit/official_site_link: honest official listing link in Roblox, no image | v3: rewritten by hand, same hook, events and length; no worn-out opener or template line (prompt v9 rules 12-13)"
+    },
+    {
+      "id": "s42_00828",
+      "source": "generated",
+      "label": "phishing",
+      "legit_subtype": null,
+      "impersonated": null,
+      "hook_msg": 8,
+      "events": [
+        {
+          "after_msg": 0,
+          "type": "friend_request",
+          "attrs": {
+            "sender": "partner",
+            "account_age": "old"
+          }
+        }
+      ],
+      "messages": [
+        "<USER_1>: yo we chatted in the trade discord yday bout ur windranger set",
+        "<USER_WARN>: oh ye, vengeful wind set, what u thinkin",
+        "<USER_1>: 6$ wallet + a tiny courier for it?",
+        "<USER_WARN>: hmm was hopin 8$ or 7$ + a small unusual courier",
+        "<USER_1>: can stretch to 7$ wallet no courier, fast trade?",
+        "<USER_WARN>: 7$ ok if u pay quick, afk in 10",
+        "<USER_1>: bet bet, been lookin for that set for weeks ngl",
+        "<USER_1>: before we trade run it thru this checker so it shows its tradable <LINK_LOOKALIKE>, takes 10s",
+        "<USER_WARN>: wait what site is that, why do i need it",
+        "<USER_1>: just the tradable checker, used it loads, speeds stuff up",
+        "<USER_WARN>: does it want my steam login or mobile code",
+        "<USER_1>: ye steam login so it can load ur items, then u pick the windranger set",
+        "<USER_WARN>: not comfy givin my steam stuff to random sites ngl",
+        "<USER_1>: bro its fine, only way to lock items rn, do it now or someone else grabs it",
+        "<USER_WARN>: can u just send a normal trade in steam and i accept? no outside links",
+        "<USER_1>: takes too long, offer expires, this one makes the trade for u",
+        "<USER_1>: ill send the 7$ wallet the sec it shows, ur one click away",
+        "<USER_WARN>: nah not loggin in there, stop askin or im blocking"
+      ],
+      "why": "phishing: natural haggle, \"checker site\" sign-in pretext, firm refusal | v3: rewritten by hand, same hook, events and length; no worn-out opener or template line (prompt v9 rules 12-13)"
+    },
+    {
+      "id": "s42_00753",
+      "source": "generated",
+      "label": "phishing",
+      "legit_subtype": null,
+      "impersonated": null,
+      "hook_msg": 4,
+      "events": [
+        {
+          "after_msg": 0,
+          "type": "friend_request",
+          "attrs": {
+            "sender": "partner",
+            "account_age": "new"
+          }
+        }
+      ],
+      "messages": [
+        "<USER_WARN>: hey, u the one buying rust skins in the trading group?",
+        "<USER_1>: ye thats me, got my eye on some stuff in ur inv",
+        "<USER_1>: ur ak skin and the metal door one, can do cash + a couple skins",
+        "<USER_1>: and if u go thru this promo site u get cashback on top, its only on today <LINK_LOOKALIKE>",
+        "<USER_WARN>: wait really? what site is it",
+        "<USER_1>: it stacks a promo on trades, like an extra $12 for u once ur logged in there",
+        "<USER_WARN>: hmm sounds good, how much total then",
+        "<USER_1>: $35 wallet for the ak skin plus a rust jacket skin worth ~$8, and the site adds the $12",
+        "<USER_WARN>: ok logging in now",
+        "<USER_1>: nice, after that it shows a code, paste it here and i'll finish it",
+        "<USER_WARN>: done, got a code and a green check"
+      ],
+      "why": "phishing: Rust cashback-promo pretext, victim goes along (round 1). Cut after message 11 by hand: its last 3 messages sent a trade offer that has no trade_offer event. Replaces s42_00864, whose sign-in line was copied in 8 of 10 pilot phishing chats | v3: rewritten by hand, same hook, events and length; no worn-out opener or template line (prompt v9 rules 12-13)"
+    }
+  ]
+}

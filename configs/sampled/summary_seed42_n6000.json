@@ -68,6 +68,48 @@
     "lost_2fa_phone": 90,
     "region_change": 90
   },
+  "opener_by_label": {
+    "fake_middleman": {
+      "bare": 150,
+      "continues_earlier": 150,
+      "item_question": 150,
+      "small_talk_first": 150,
+      "straight_to_offer": 150,
+      "warn_writes_first": 150
+    },
+    "fake_payment": {
+      "bare": 150,
+      "continues_earlier": 150,
+      "item_question": 150,
+      "small_talk_first": 150,
+      "straight_to_offer": 150,
+      "warn_writes_first": 150
+    },
+    "impersonation": {
+      "bare": 150,
+      "continues_earlier": 150,
+      "item_question": 150,
+      "small_talk_first": 150,
+      "straight_to_offer": 150,
+      "warn_writes_first": 150
+    },
+    "legit": {
+      "bare": 400,
+      "continues_earlier": 400,
+      "item_question": 400,
+      "small_talk_first": 400,
+      "straight_to_offer": 400,
+      "warn_writes_first": 400
+    },
+    "phishing": {
+      "bare": 150,
+      "continues_earlier": 150,
+      "item_question": 150,
+      "small_talk_first": 150,
+      "straight_to_offer": 150,
+      "warn_writes_first": 150
+    }
+  },
   "image_by_label": {
     "fake_middleman": {
       "none": 360,

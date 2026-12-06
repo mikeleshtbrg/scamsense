@@ -82,7 +82,7 @@ def load_prompt_file(path: Path = PROMPT_FILE) -> tuple[str, dict]:
     doc = path.read_text(encoding="utf-8")
     template = doc.split("---PROMPT START---")[1].split("---PROMPT END---")[0].strip()
     names = ["GAME", "SITUATION", "VARIANT", "TACTIC", "REACTION", "STYLE",
-             "SCAM_WORD_RULE", "HOOK_RULE", "IMAGE", "PRETEXT", "STORY"]
+             "SCAM_WORD_RULE", "HOOK_RULE", "IMAGE", "PRETEXT", "STORY", "OPENER"]
     return template, {n: lookup_table(doc, n) for n in names}
 
 
@@ -161,6 +161,7 @@ def build_prompt(cfg: dict, template: str, tables: dict,
         "HOOK_RULE": hook_rule,
         "EVENTS": events,
         "IMAGE": tables["IMAGE"][cfg["image"]],  # KeyError: configs sampled before images
+        "OPENER": tables["OPENER"][cfg["opener"]],  # KeyError: configs sampled before openers
     }
     # str.format would break on the JSON braces in the template, so replace by name.
     for key, value in values.items():

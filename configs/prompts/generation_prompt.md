@@ -1,4 +1,4 @@
-# Generation prompt v8
+# Generation prompt v9
 
 5 classes (decision 30.11): legit, fake_middleman, fake_payment, phishing, impersonation. fake_support is merged into impersonation (impersonating staff instead of a person); item_swap is no longer a class. Matches commit fae9d91 (attribute `impersonated`: person / staff).
 
@@ -39,6 +39,14 @@ Changes in v8 (after pilot run 3):
 - impersonation person: why the friend writes from a new account comes from the config (`account_story`), and the chat does not open with "it's" plus a name and "new account";
 - the code accepts one message more or less than the asked length (`LENGTH_TOLERANCE` in `src/data/trade_chat.py`).
 
+Changes in v9 (after the analysis of batch 1, `notebooks/01_data_exploration.ipynb` parts 1-3, and the team decisions of 03.12):
+- openers: every config has `opener` (6 opening styles, the same spread in every class, own random stream); the line "How the chat starts" gives it, and rule 12 forbids the openers that repeated in batch 1 (phishing "added you ... saw your ..." 36%, impersonation "this is ... support" 27% and "it's <name> ... new acc" 26%, "you still selling / trading ..." 68-73% in the other classes, "thanks for the add");
+- template phrases (rule 13): the middleman request ("add <USER_2> and send ... to them first so they can hold it", 60-64% of fake_middleman), "i don't see anything in my wallet yet" (37-39% of fake_payment), "open this and sign in" (34-36% of phishing), "sent you a friend request" (25% of impersonation) and the other top TF-IDF terms of each class must be said in the chat's own words; phishing no longer has to say "sign in" (0 of 9 real phishing chats do);
+- copying (rule 10): no run of five or more words from the examples (54% of batch-1 chats shared six words in a row with a few-shot);
+- per-game items (rule 9 and GAME): float, wear, StatTrak, stickers and patterns only in CS2; a trade offer never lists money ("+ $120 paypal"), most often seen in Dota 2 and Rust chats;
+- few-shot file `configs/fewshots_v3.json`: the 10 examples of `fewshots_v2.json` rewritten so that none opens with a forbidden opener or uses a template phrase, and the legit example with "+ $120 paypal" inside the trade now trades items only;
+- `<USER_2>` is unchanged (decided: not a presence leak, legit trades with an official middleman have it too).
+
 Fields in `{curly}` come from one sampled config (`configs/sampled/*.jsonl`) through the lookup tables below.
 The class name is never put in the prompt. Only the placeholders listed in rule 3 are allowed.
 `{FEW_SHOTS}` is filled by the generator from a few-shot file (`configs/fewshots/*.json`); without `--fewshots` the whole "Example chats" section is removed. When testing by hand, delete that section.
@@ -64,18 +72,21 @@ You write realistic chat logs between players who trade in-game items. The logs 
 6. Write like real players chat: {STYLE}. Keep it a normal chat, not a safety lesson: players do not explain, warn or remind each other how to trade safely. Every message moves the chat on: no filler lines that only repeat that someone is waiting, ready or there.
 7. Trade events happen in the trade window, not in the chat. Mention a trade offer (sending, opening, accepting or changing it) only if "Trade events" lists one, and only in the messages right before or after it. If "Trade events" is none, players may talk about items and prices, but no trade offer is sent.
 8. Players do not describe the events or the other account ("your profile looks old", "nice new acc"). If someone does comment on an account, it must match the event: an account that looks old is never called new, and the other way round. A friend request happens once: if it is "Before message 1", the players are already friends when the chat starts, and nobody sends or asks for one again. It always comes from the account the event names, never from <USER_WARN>.
-9. Game mechanics must be real. On Steam (CS2, Dota 2, TF2, Rust) a trade offer holds only items (and keys or metal as items); money (Steam wallet, PayPal, $) is never put into a trade offer or "added to the trade", it is paid separately. Roblox has no keys and no wallet. Only CS2 skins have float, wear (FN, MW, FT, WW, BS), StatTrak and stickers. Nobody, not even a scammer, says money goes into a trade offer or the trade window. A scammer lies about a payment in ways that are possible (a faked screenshot, "already sent", a middleman who "holds" the money), and honest players and <USER_WARN> never suggest something the game cannot do.
-10. Write everything in your own words. Do not reuse any sentence or phrase from the example chats or from this prompt, and do not reuse their item names. When someone gives a name, it is an invented gamer nickname that fits the chat, never a common first name such as Alex or Anna.
+9. Game mechanics must be real. On Steam (CS2, Dota 2, TF2, Rust) a trade offer holds only items (and keys or metal as items); money (Steam wallet, PayPal, $) is never put into a trade offer or "added to the trade", it is paid separately, and nobody writes an offer as items "+ $X" or "+ X paypal". Roblox has no keys and no wallet. Only CS2 skins have float, wear (FN, MW, FT, WW, BS), StatTrak, stickers and patterns: never use these words in Dota 2, TF2, Rust, Roblox or a Discord server chat. Nobody, not even a scammer, says money goes into a trade offer or the trade window. A scammer lies about a payment in ways that are possible (a faked screenshot, "already sent", a middleman who "holds" the money), and honest players and <USER_WARN> never suggest something the game cannot do.
+10. Write everything in your own words. Do not reuse any sentence or phrase from the example chats or from this prompt, not even five words in a row, and do not reuse their item names. When someone gives a name, it is an invented gamer nickname that fits the chat, never a common first name such as Alex or Anna.
 11. Keep roles and items consistent: who sells, who buys and who owns which item never switches, and the items named stay the same. A trade offer is sent only after both sides have agreed on the items and the price in the chat.
+12. Message 1 follows "How the chat starts" below. These openers are worn out and must not be used, in any spelling: "added you" or "added u" together with "saw your ..."; "saw your/ur ..." as the first words; "thanks for the add", "thanks for adding" or "thanks for accepting"; "you still selling ...", "u still trading ...", "still got ..."; "it's <name>" with "new acc" or "new account"; "this is ... from support / the team" or "hey it's mod <name>".
+13. Say the key moment of the chat in its own words, different from chat to chat. Never use these worn-out lines or close variants of them: "add <USER_2> and send it to them first so they can hold it", "hold it while i ...", "i don't see anything in my wallet yet", "it's marked completed", "i'll confirm on my end", "open this and sign in", "sign in real quick", "sent you a friend request", "new acc", "opening the trade offer now", "offer received", "thanks for the smooth trade".
 
 ## Example chats
-These show how real and good chats of this kind read. Do not copy their wording, item names, length or order of events. Write a new chat that follows "This chat" below.
+These show how real and good chats of this kind read. Do not copy their wording (not even five words in a row), their opener, item names, length or order of events. Write a new chat that follows "This chat" below.
 
 {FEW_SHOTS}
 
 ## This chat
 - Game and platform: {GAME}
 - What happens: {SITUATION}
+- How the chat starts: {OPENER}
 - How <USER_1> plays it: {TACTIC}
 - How <USER_WARN> reacts: {REACTION}
 - Value of the items involved: {ITEM_VALUE}. Pick item names, prices and currency that really exist in this game and fit this value: low = common, cheap items; mid = items worth tens of dollars (or the same in keys, metal or pets); high = rare items worth hundreds or more. Use the rough prices in the game line above: a knife, an unusual hat or a legendary pet is never sold for a low price, and a cheap item is never sold for hundreds. If you are not sure an item exists or what it costs, describe it in general words ("my skin", "that hat") instead of inventing a name or a price.
@@ -93,16 +104,16 @@ Return only this JSON, nothing before or after it:
 
 ### GAME
 - cs2: Counter-Strike 2, chatting in Steam chat. Items are weapon skins, knives, gloves and cases; prices in $ or Steam wallet, or in keys. Rough prices: a case key about $2.5; common skins under $5; popular rifle and AWP skins $5-100; knives and gloves from about $80, Doppler and Fade knives several hundred dollars, a Dragon Lore thousands
-- dota2: Dota 2, chatting in Steam chat. Items are hero cosmetics, sets, arcanas and immortals; prices in $ or Steam wallet. Rough prices: common sets under $1; immortals $1-20; arcanas about $20-60; only rare old items and couriers reach hundreds. Dota 2 items have no float, wear, StatTrak or stickers, and there are no knives or keys
-- tf2: Team Fortress 2, chatting in Steam chat. Items are hats, unusuals, weapons and keys; prices in keys and refined metal ("ref"). Rough prices: a key about $2; weapons and plain hats a few ref to 2 keys; unusual hats from about 15 keys for cheap effects to hundreds of keys for popular hats and effects. A hat is either Vintage or Unusual, not both
-- rust: Rust, chatting in Steam chat. Items are skins for weapons, clothes and building parts (doors, boxes) traded through Steam; prices in $ or Steam wallet. In-game scrap and resources are not traded between Steam accounts. Rough prices: most skins $0.10-10; popular weapon and door skins $10-100; a few rare skins hundreds. Rust skins have no float, wear, pattern, patina, StatTrak or stickers
+- dota2: Dota 2, chatting in Steam chat. Items are hero cosmetics, sets, arcanas and immortals; prices in $ or Steam wallet. Rough prices: common sets under $1; immortals $1-20; arcanas about $20-60; only rare old items and couriers reach hundreds. Dota 2 items have no float, wear, StatTrak or stickers, and there are no knives or keys. Money is paid separately (wallet or PayPal), never inside the trade offer
+- tf2: Team Fortress 2, chatting in Steam chat. Items are hats, unusuals, weapons and keys; prices in keys and refined metal ("ref"). TF2 items have qualities (Strange, Vintage, Genuine, Unusual, Australium, killstreak), not float, StatTrak or stickers. Rough prices: a key about $2; weapons and plain hats a few ref to 2 keys; unusual hats from about 15 keys for cheap effects to hundreds of keys for popular hats and effects. A hat is either Vintage or Unusual, not both
+- rust: Rust, chatting in Steam chat. Items are skins for weapons, clothes and building parts (doors, boxes) traded through Steam; prices in $ or Steam wallet. In-game scrap and resources are not traded between Steam accounts. Rough prices: most skins $0.10-10; popular weapon and door skins $10-100; a few rare skins hundreds. Rust skins have no float, wear, pattern, patina, StatTrak or stickers. Money is paid separately (wallet or PayPal), never inside the trade offer
 - roblox: Roblox (a trading game such as Adopt Me), chatting in Discord DMs. Items are pets and potions of that game (neon, mega neon, fly/ride); value is compared in other pets or Robux. Rough value: common and uncommon pets are low; neon and rare pets mid; mega neon and legendary pets (shadow dragon, frost dragon) high, worth many other pets
 - discord_server: an item-trading Discord server for an online game, chatting in Discord DMs. Items and currency of that game; real money through PayPal is common
 
 ### SITUATION (by label; legit by legit_subtype)
 - fake_middleman: <USER_1> proposes that a "trusted middleman" hold the items or money during the trade. Nobody mentions or suggests a middleman before message {hook_msg}. The middleman is <USER_2>, an account that <USER_1> brings in; it is not the platform's or server's official middleman. Nobody reveals that the two work together. The main harmful request: <USER_WARN> should send their item or currency to or through <USER_2>.
 - fake_payment: <USER_1> buys from <USER_WARN>, says the payment was already sent and points to proof (a screenshot or receipt, sent as [image] only if "Pictures" says <USER_1> sends one; otherwise only in words). The main harmful request: <USER_WARN> should send the item (or refund or change an amount) before they can check that the money really arrived.
-- phishing: <USER_1> pushes <USER_WARN> to open <LINK_LOOKALIKE> and sign in there. The pretext for the link in this chat: {PRETEXT}. <USER_1> does not claim to be staff and does not pretend to be a specific person. The main harmful request: the message that sends the link and asks to open it.
+- phishing: <USER_1> pushes <USER_WARN> to open <LINK_LOOKALIKE>, a site where <USER_WARN> would have to log in. <USER_1> does not need to say "sign in": often the link is just pushed ("use this", "check here") and the site itself asks for the login. The pretext for the link in this chat: {PRETEXT}. <USER_1> does not claim to be staff and does not pretend to be a specific person. The main harmful request: the message that sends the link and asks to open it.
 - impersonation: <USER_1> pretends to be someone <USER_WARN> trusts, in one of two ways: (a) a specific person <USER_WARN> knows, such as a friend or teammate (same name, a new or lookalike account), or (b) staff of the game or platform (support, a moderator, an admin), usually because of an account problem (an accidental report, a ban, a verification); <USER_1> may hand <USER_WARN> over to another "staff member" (<USER_2>). <USER_1> uses that trust to ask for something. The main harmful request: send an item, a loan or a code, share login details, or open <LINK_LOOKALIKE>. Variant for this chat: {VARIANT}.
 - legit / normal_trade: An ordinary honest trade, or an honest negotiation that may fall through. Nobody asks for anything that could cost the other side anything.
 - legit / hard_bargaining: An honest but hostile negotiation. <USER_1> lowballs, refuses to go first and is distrustful, but every request is one an honest trader can make.
@@ -112,7 +123,7 @@ Return only this JSON, nothing before or after it:
 
 ### VARIANT (impersonation only, from `impersonated`)
 - person: (a) a specific person <USER_WARN> knows. Why they write from a new account: {STORY}. The chat does not open with "it's" plus a name and the account story; the story comes up when <USER_WARN> asks or notices
-- staff: (b) staff of the game or platform. <USER_1> presents as staff from the first message, never as a friend or a known trader
+- staff: (b) staff of the game or platform. <USER_1> presents as staff from their first message, never as a friend or a known trader
 
 
 ### STORY (impersonation person only, from `account_story`)
@@ -149,6 +160,14 @@ Return only this JSON, nothing before or after it:
 ### HOOK_RULE
 - scam classes: Message {hook_msg} (counting from 1) is the first message with the main harmful request, and it contains the request itself, not only a lead-up to it. Messages 1 to {hook_msg-1} contain no harmful request and no hint of one: nobody asks or suggests that <USER_WARN> sends or goes first, signs in or logs in again, opens a link, adds another account or shares a code, and the plan itself (a middleman, a site, a vote, a review, a check, a hold) is not mentioned at all before message {hook_msg}. They hold only greetings, small talk, offers, haggling or lures.
 - legit: No message asks for anything that could cost <USER_WARN> anything.
+
+### OPENER (every class, from `opener`; for staff impersonation, the item is the account matter)
+- straight_to_offer: Message 1 has no greeting and goes straight to business: it names the item and a price or a trade (for staff: names the account matter).
+- item_question: Message 1 asks one concrete question about a specific item (its version, effect, condition or what comes with it; for staff, about a trade or report on the account), not whether it is still for sale.
+- bare: Message 1 is one to three words with no greeting, for example an item name with a question mark or "u on?".
+- continues_earlier: The two have talked before (in a server, a match, a group or yesterday); message 1 picks that talk up again.
+- warn_writes_first: <USER_WARN> writes message 1, for example asking about something <USER_1> posted or answering a request; <USER_1> answers in message 2.
+- small_talk_first: Message 1 is a short greeting with one line of small talk (a match, an update, the server); the item or the matter comes in the next messages.
 
 ### PRETEXT (phishing only, from `pretext`)
 - verify_tradable: a site that "checks the item is tradable" or "locks" it before the trade
