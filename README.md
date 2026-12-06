@@ -14,7 +14,7 @@ Players trade skins and items on Steam, Roblox and Discord, and scams look like 
 scamsense/
 ├── README.md, requirements.txt, requirements-generation.txt,
 │   environment.yml, LICENSE, .env.example, .gitignore
-├── slides/                  # proposal and interim (PPTX + PDF); final added at the end
+├── slides/                  # 01_proposal, 02_interim (PPTX + PDF); final added at the end
 ├── docs/                    # labeling guide and its change log, event format
 ├── src/
 │   ├── data/                # config sampling, generation, filters, dedup, judge input, splits, prefixes
@@ -32,6 +32,8 @@ scamsense/
 ├── visuals/                 # visual abstract, result_figures/
 └── tests/
 ```
+
+**Slides:** proposal ([PPTX](slides/01_proposal.pptx), [PDF](slides/01_proposal.pdf)) · interim ([PPTX](slides/02_interim.pptx), [PDF](slides/02_interim.pdf)).
 
 ## 3. Project Motivation
 
@@ -150,7 +152,7 @@ All models classify every prefix into the 5 classes and are scored with the same
 | Llama-3.1-8B zero-shot | none | Instruct model, 4-bit NF4, greedy decoding; prompt with the 5 class definitions, answer as JSON |
 | **DeBERTa-v3-base (ours)** | train prefixes | Full fine-tuning with a 5-class head ([`src/training/train_deberta.py`](src/training/train_deberta.py), [`configs/deberta.yaml`](configs/deberta.yaml)) |
 
-**Why these models.** Each one answers a different question. The keyword rules ask whether a simple filter is enough. TF-IDF asks whether the words alone separate the classes, and shows when the model learns the generator's wording. MiniLM asks whether frozen sentence embeddings are enough without fine-tuning. Llama zero-shot asks how far a general instruction model gets without our data: it is not fine-tuned on our synthetic chats. DeBERTa-v3 is an encoder, which suits a classification task better than a generative model, and it is small enough to fine-tune on one free GPU; it asks whether training on our synthetic chats helps. Checkpoints: `microsoft/deberta-v3-base`, `sentence-transformers/all-MiniLM-L6-v2`, `meta-llama/Llama-3.1-8B-Instruct`. The comparison with previous work is in the interim slides ([`slides/`](slides/)).
+**Why these models.** Each one answers a different question. The keyword rules ask whether a simple filter is enough. TF-IDF asks whether the words alone separate the classes, and shows when the model learns the generator's wording. MiniLM asks whether frozen sentence embeddings are enough without fine-tuning. Llama zero-shot asks how far a general instruction model gets without our data: it is not fine-tuned on our synthetic chats. DeBERTa-v3 is an encoder, which suits a classification task better than a generative model, and it is small enough to fine-tune on one free GPU; it asks whether training on our synthetic chats helps. Checkpoints: `microsoft/deberta-v3-base`, `sentence-transformers/all-MiniLM-L6-v2`, `meta-llama/Llama-3.1-8B-Instruct`. The comparison with previous work is in the interim slides ([PDF](slides/02_interim.pdf)).
 
 ## 8. Data Augmentation and Generation
 

@@ -5,7 +5,7 @@
 seed: 42
 splits_dir: data/processed/splits
 eval_sets: [val, real_test]        # never "test" before the final run
-drop_pre_hook_scam_from_train: true    # Q10 evidence run: train only on scam prefixes that already contain the hook
+drop_pre_hook_scam_from_train: true    # evidence run for training without pre-hook scam prefixes: train only on scam prefixes that already contain the hook
 
 tfidf:
   ngram_range: [1, 2]      # single words and word pairs

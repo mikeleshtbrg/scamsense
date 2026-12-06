@@ -1,6 +1,6 @@
 # Interim presentation: midterm checklist
 
-The midterm guide's submission checklist, with the slides of `slides/ScamSense - Interim Presentation 1.pptx` that show each item.
+The midterm guide's submission checklist, with the slides of [`slides/02_interim.pptx`](../slides/02_interim.pptx) that show each item.
 
 | # | Checklist item (midterm guide) | Slides |
 |---|---|---|
