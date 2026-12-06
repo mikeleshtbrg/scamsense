@@ -4,7 +4,7 @@ LLM4NLP course project · Vered Shaulov, Mikele Shteinberg
 
 ## 1. Overview
 
-Players trade skins and items on Steam, Roblox and Discord, and scams look like normal trades that build up over several messages. ScamSense reads the first messages and trade events of a chat and predicts **legit** or one of **4 scam types** (fake middleman, fake payment, phishing link, impersonation of a known person or of official staff) before the player acts. The main model is DeBERTa-v3-base, fine-tuned on synthetic chats and evaluated on real public scam chats. All data is in English.
+Players trade skins and items on Steam, Roblox and Discord, and scams look like normal trades that build up over several messages. ScamSense reads the first messages and trade events of a chat and predicts **legit** or one of **4 scam types** (fake middleman, fake payment, phishing link, impersonation of a known person or of official staff). The goal is to warn the player before they act. The main model is DeBERTa-v3-base, fine-tuned on synthetic chats and evaluated on real public scam chats. All data is in English.
 
 **Status (interim release, 09.12.2026):** batch 1 of the synthetic data is generated and filtered (2,000 generated, 1,581 kept), four baselines and a first DeBERTa-v3 run are evaluated. So far the models do much better on synthetic chats than on real ones, and simple keyword rules are still the best model on the real scam chats. Results are in [§11](#11-results).
 
@@ -150,7 +150,7 @@ All models classify every prefix into the 5 classes and are scored with the same
 | Llama-3.1-8B zero-shot | none | Instruct model, 4-bit NF4, greedy decoding; prompt with the 5 class definitions, answer as JSON |
 | **DeBERTa-v3-base (ours)** | train prefixes | Full fine-tuning with a 5-class head ([`src/training/train_deberta.py`](src/training/train_deberta.py), [`configs/deberta.yaml`](configs/deberta.yaml)) |
 
-**Why these models.** Each one answers a different question. The keyword rules ask whether a simple filter is enough. TF-IDF asks whether the words alone separate the classes, and shows when the model learns the generator's wording. MiniLM asks whether frozen sentence embeddings are enough without fine-tuning. Llama zero-shot asks how far a general instruction model gets without our data, and it never saw our generator. DeBERTa-v3 is an encoder, which suits a classification task better than a generative model, and it is small enough to fine-tune on one free GPU; it asks whether training on our synthetic chats helps. Checkpoints: `microsoft/deberta-v3-base`, `sentence-transformers/all-MiniLM-L6-v2`, `meta-llama/Llama-3.1-8B-Instruct`. The comparison with previous work is in the interim slides ([`slides/`](slides/)).
+**Why these models.** Each one answers a different question. The keyword rules ask whether a simple filter is enough. TF-IDF asks whether the words alone separate the classes, and shows when the model learns the generator's wording. MiniLM asks whether frozen sentence embeddings are enough without fine-tuning. Llama zero-shot asks how far a general instruction model gets without our data: it is not fine-tuned on our synthetic chats. DeBERTa-v3 is an encoder, which suits a classification task better than a generative model, and it is small enough to fine-tune on one free GPU; it asks whether training on our synthetic chats helps. Checkpoints: `microsoft/deberta-v3-base`, `sentence-transformers/all-MiniLM-L6-v2`, `meta-llama/Llama-3.1-8B-Instruct`. The comparison with previous work is in the interim slides ([`slides/`](slides/)).
 
 ## 8. Data Augmentation and Generation
 
@@ -207,6 +207,8 @@ Synthetic val = 231 chats from batch 1. Real = the 21 real scam chats of the dev
 | DeBERTa-v3 (ours), 1 epoch, no pre-hook scam prefixes | 0.922 | 0.286 | 9 / 21 · 11 | 2% | 6% | 0 · 0 |
 
 Files: `results/metrics/<run>_val.json` and `<run>_real_test.json` for the runs `rules`, `tfidf`, `tfidf_drop_prehook`, `sbert`, `llama_zs`, `deberta_e1`. Per-class F1: [`results/figures/baselines_per_class_f1.png`](results/figures/baselines_per_class_f1.png). Error analysis: [`results/error_analysis/error_table.md`](results/error_analysis/error_table.md).
+
+![Per-class F1 of the baselines and the first DeBERTa run on synthetic val and on the real scam chats](results/figures/baselines_per_class_f1.png)
 
 **Timely detection** (share of all scam chats detected with the right class at or before the hook, §10; same runs and files as above):
 
