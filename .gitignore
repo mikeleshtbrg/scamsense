@@ -9,6 +9,8 @@ data/raw/real/
 # Large / generated data
 data/processed/*
 !data/processed/.gitkeep
+data/raw/synthetic/*
+!data/raw/synthetic/.gitkeep
 *.parquet
 *.arrow
 
