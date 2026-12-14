@@ -1,0 +1,152 @@
+{
+  "n_real_scams": 21,
+  "n_other_llm_legit": 18,
+  "n_boot": 2000,
+  "seed": 42,
+  "strata": {
+    "fake_middleman": 2,
+    "impersonation": 10,
+    "phishing": 9
+  },
+  "real_scams_1_2_messages": 7,
+  "real_hook_at_message_1": 9,
+  "real_hook_at_message_1_or_2": 10,
+  "runs": {
+    "rules_nolookalike": {
+      "macro_f1": 0.26666666666666666,
+      "ci95_stratified": [
+        0.19999999999999998,
+        0.31746031746031744
+      ],
+      "warned_of_21": 11,
+      "right_type_of_21": 8,
+      "other_llm_legit_flagged_of_18": 4,
+      "val_legit_flagged_of_81": 18,
+      "short_right_type": 1,
+      "short_warned": 2,
+      "long_right_type": 7,
+      "long_warned": 9,
+      "same_final_label_as_deberta_of_21": 18,
+      "diff_to_llama_zs": {
+        "point": -0.1516339869281046,
+        "ci95": [
+          -0.27294461644306844,
+          -0.0014651211361738168
+        ]
+      }
+    },
+    "tfidf_drop_prehook_nolookalike": {
+      "macro_f1": 0.20833333333333334,
+      "ci95_stratified": [
+        0.10256410256410257,
+        0.2807017543859649
+      ],
+      "warned_of_21": 6,
+      "right_type_of_21": 5,
+      "other_llm_legit_flagged_of_18": 0,
+      "val_legit_flagged_of_81": 0,
+      "short_right_type": 0,
+      "short_warned": 0,
+      "long_right_type": 5,
+      "long_warned": 6,
+      "same_final_label_as_deberta_of_21": 16,
+      "diff_to_llama_zs": {
+        "point": -0.2099673202614379,
+        "ci95": [
+          -0.3909119203236851,
+          -0.01958562271062274
+        ]
+      }
+    },
+    "tfidf_nolookalike": {
+      "macro_f1": 0.2857142857142857,
+      "ci95_stratified": [
+        0.2333333333333333,
+        0.3333333333333333
+      ],
+      "warned_of_21": 11,
+      "right_type_of_21": 9,
+      "other_llm_legit_flagged_of_18": 5,
+      "val_legit_flagged_of_81": 14,
+      "short_right_type": 1,
+      "short_warned": 2,
+      "long_right_type": 8,
+      "long_warned": 9,
+      "same_final_label_as_deberta_of_21": 21,
+      "diff_to_llama_zs": {
+        "point": -0.13258636788048556,
+        "ci95": [
+          -0.24598930481283415,
+          0.02003238307586126
+        ]
+      }
+    },
+    "sbert_nolookalike": {
+      "macro_f1": 0.4451282051282051,
+      "ci95_stratified": [
+        0.296551724137931,
+        0.552536231884058
+      ],
+      "warned_of_21": 21,
+      "right_type_of_21": 13,
+      "other_llm_legit_flagged_of_18": 14,
+      "val_legit_flagged_of_81": 41,
+      "short_right_type": 4,
+      "short_warned": 7,
+      "long_right_type": 9,
+      "long_warned": 14,
+      "same_final_label_as_deberta_of_21": 11,
+      "diff_to_llama_zs": {
+        "point": 0.026827551533433858,
+        "ci95": [
+          -0.10605338054954422,
+          0.17352893483328255
+        ]
+      }
+    },
+    "llama_zs": {
+      "macro_f1": 0.41830065359477125,
+      "ci95_stratified": [
+        0.26666666666666666,
+        0.533769063180828
+      ],
+      "warned_of_21": 14,
+      "right_type_of_21": 10,
+      "other_llm_legit_flagged_of_18": 2,
+      "val_legit_flagged_of_81": 1,
+      "short_right_type": 5,
+      "short_warned": 5,
+      "long_right_type": 5,
+      "long_warned": 9,
+      "same_final_label_as_deberta_of_21": 10
+    },
+    "deberta_e1": {
+      "macro_f1": 0.2857142857142857,
+      "ci95_stratified": [
+        0.2333333333333333,
+        0.3333333333333333
+      ],
+      "warned_of_21": 11,
+      "right_type_of_21": 9,
+      "other_llm_legit_flagged_of_18": 1,
+      "val_legit_flagged_of_81": 2,
+      "short_right_type": 1,
+      "short_warned": 2,
+      "long_right_type": 8,
+      "long_warned": 9,
+      "diff_to_llama_zs": {
+        "point": -0.13258636788048556,
+        "ci95": [
+          -0.24598930481283415,
+          0.02003238307586126
+        ]
+      }
+    }
+  },
+  "bar_rule": "baseline with <= 8/81 val legit and <= 2/18 other-LLM legit flagged; ranked by right type, then macro-F1",
+  "bar_candidates": [
+    "tfidf_drop_prehook_nolookalike",
+    "llama_zs"
+  ],
+  "bar": "llama_zs"
+}

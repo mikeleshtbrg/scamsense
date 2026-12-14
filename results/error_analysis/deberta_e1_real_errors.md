@@ -8,7 +8,7 @@ Error definition (same as `error_table.md`): a real scam chat whose final predic
 (missed or wrong type), or a legit chat with at least one prefix flagged as a scam (false alarm).
 
 The cause is one main cause per chat, from the taxonomy on the error-analysis slide.
-Causes proposed by Claude on 13.12 and checked and accepted by Mikele on 14.12.
+Causes proposed on 13.12 and accepted by the team on 14.12.
 Where the same chat was already labelled for TF-IDF or Llama in `errors_to_label.xlsx`, that label is given for comparison.
 
 | chat | true | DeBERTa final | prefixes predicted | cause | reason | TF-IDF / Llama label |
