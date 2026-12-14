@@ -2,7 +2,7 @@
 
 All runs: train prefixes from `data/processed/splits/`, scam prefixes before the hook removed from train (`drop_pre_hook_scam_from_train: true`); val and the real test set keep every prefix. Evaluation with `src/evaluation/evaluate.py` (chat-level macro-F1 is the headline). The synthetic test split is opened once, at the final run.
 
-Bars to beat on the real test set (chat macro-F1): keyword rules 0.541 · Llama-3.1-8B zero-shot 0.418 · MiniLM + LR 0.488 · TF-IDF 0.286 (0.196 with the pre-hook filter).
+Bar on the real test set (set 14.12, after the baselines and the link-neutral re-scoring): the best baseline that flags at most 8 of 81 val legit and 2 of 18 other-LLM legit, today Llama-3.1-8B zero-shot: 10 of 21 real scams with the right type, macro-F1 0.418 (link types in its prompt; rerun with a neutral `<LINK>` planned). Earlier reference numbers, link type given (chat macro-F1): keyword rules 0.541 · MiniLM + LR 0.488 · TF-IDF 0.286 (0.196 with the pre-hook filter); neutral link: rules 0.267 · MiniLM 0.445 · TF-IDF without pre-hook prefixes 0.208 (`results/metrics/bootstrap_real_dev_stratified.json`).
 
 Command (one GPU): `CUDA_VISIBLE_DEVICES=0 python -m src.training.train_deberta --config configs/deberta.yaml`. Every run writes `results/experiment_logs/deberta/<run>_train_log.json` with train loss, val loss and val macro-F1 per epoch.
 

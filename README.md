@@ -229,8 +229,8 @@ On real scams the ranking is close to the one by macro-F1: the rules and MiniLM 
 
 - **Strong on synthetic, weak on real.** TF-IDF reaches 0.997 on synthetic val and 0.286 on real chats, and misses all 9 real phishing chats: it learned the generator's wording ("sign in" is in 98% of synthetic phishing chats and in none of the real ones).
 - **Training without pre-hook scam prefixes** removes early guesses from the opening: TF-IDF false alarms drop from 17% to 0% on val and from 28% to 0% on other-LLM legit, and the median alert time moves from −5 to 0.
-- **DeBERTa after 1 epoch** warns at the hook with 2% false alarms on val, but on real chats it scores 0.286 (0 of 9 phishing) and does not yet beat the keyword rules (0.541), which never saw our generator.
-- **Next:** generation prompt v9 with varied openers and phrases, the full dataset, and full DeBERTa runs. The goal for the final presentation is to beat the rules on real scam chats with fewer false alarms.
+- **DeBERTa after 1 epoch** warns at the hook with 2% false alarms on val, but on real chats it scores 0.286 (0 of 9 phishing) and finds the right type on 9 of 21. The keyword rules reach 0.541 only with the link type given; with a neutral `<LINK>` they score 0.267. Update 14.12: the bar is the best baseline that flags at most 8 of 81 val legit and 2 of 18 other-LLM legit, set after the baselines were run: Llama-3.1-8B zero-shot, 10 of 21 real scams with the right type (link types in its prompt; `results/metrics/bootstrap_real_dev_stratified.json`).
+- **Next:** generation prompt v9 with varied openers and phrases, the full dataset, and full DeBERTa runs. The goal for the final presentation is the right type on more new real scams than the bar, under the same false-alarm cap.
 
 ## Reproducibility
 
