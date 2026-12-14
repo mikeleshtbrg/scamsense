@@ -51,7 +51,7 @@ ScamSense aims to warn the player **during** the chat, at or before the message 
 
 **Hook.** Every scam chat has a hook message $`h`$: the first message with the main harmful request. A good model gives the right scam class at prefix $`k = h`$ or earlier and keeps it until the end, and never flags a legit chat.
 
-**Research question.** Can a DeBERTa classifier trained on synthetic trading chats warn earlier and more reliably than keyword rules and a zero-shot LLM on real scam chats?
+**Research question.** Can a classifier trained only on synthetic in-game trading chats recognize the scam type in real chats, and how early in the conversation?
 
 ### Input / output example
 
