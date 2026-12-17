@@ -51,3 +51,19 @@ Total: 6.5 + 1 + 6 ≈ 13.5 h; with 30% for setup, downloads and idle time **abo
 - The real Azure cost of batch 1, taken from Cost Management. Update section 1.
 - Model access on Hugging Face: Llama 3.1 is gated (accept the license), while Gemma 4 is under Apache 2.0. Access worked for the zero-shot run (2026-12-03).
 - Judge speed measured in the judge tests (2026-12-01), see `judge/README.md`.
+
+## 5. Llama-3.1-8B through OpenRouter (2026-12-17)
+
+Zero-shot and few-shot ran through the OpenRouter API (provider DeepInfra, fp8) instead of a Kaggle GPU, so this baseline costs dollars, not GPU hours.
+Each run covers val (2,959 prefixes), the real test set (782) and xgen_val (1,528), except the backend check (real test only).
+
+| run | prefixes | mean prompt tokens | cost ($) | s per call |
+|---|---:|---:|---:|---:|
+| backend check (prompt v1, real test) | 782 | 1,239 | 0.020 | 0.45 |
+| zero-shot v2 | 5,269 | 1,018 | 0.108 | 0.51 |
+| few-shot v2, 2 per class | 5,269 | 4,477 | 0.473 | 0.43 |
+| few-shot v2, 1 per class | 5,269 | 2,335 | 0.247 | 0.45 |
+| total (with three 20-prefix cost probes) | | | ≈0.85 | |
+
+Price on 2026-12-17: $0.02 / $0.04 per 1M input / output tokens. 6 calls in parallel: a full run of 3,741 prefixes takes about 6 minutes.
+Exact numbers: `results/experiment_logs/llm_api/<run>/<run>_run.json`.

@@ -1,0 +1,27 @@
+[
+ {
+  "chat_id": "s42_01229",
+  "label": "phishing",
+  "text": "[EVENT] friend_request sender=partner account_age=old\n<USER_1>: hey added u, saw ur post about the nightblade knife\n<USER_WARN>: hey thanks yeah that's mine still for sale\n<USER_1>: sweet, been looking for that exact pattern for ages\n<USER_WARN>: it's got low float and stat trak, been keeping it in case price goes up\n<USER_1>: i can do 320 USD paypal for it, fast and verified\n<USER_WARN>: 320 is close to my 350 asking. i'd take 340, paypal fees on you?\n<USER_1>: yeah i cover fees, 340 sounds fair. i can pay now, prefer invoice or friends?\n<USER_WARN>: friends would be easiest but invoice's fine if you prefer, both ok with me\n<USER_1>: i'll do friends, quick transfer. also i can do extra 10 if you include the rare sticker\n<USER_WARN>: hmm sticker is glued on, adds a bit. 350 total w/ sticker?\n<USER_1>: yeah 350 final then, i'm ready to pay once you confirm tradable and the listing price since i want the real market value before sending\n<USER_1>: open this quick and sign in so it pulls the real current valuation for the item: <LINK>\n<USER_WARN>: i'm hesitant but you've been cool, fine i'll open it now and paste what it shows"
+ },
+ {
+  "chat_id": "s42_01577",
+  "label": "legit",
+  "text": "[EVENT] friend_request sender=partner account_age=old\n<USER_1>: thanks for accepting, you still trading the mega neon frost dragon?\n<USER_WARN>: hey yeah i'm thinking about it, what were you offering?\n<USER_1>: i can do my mega neon shadow dragon + mega neon owl + ultra neon kit + neon unicorn\n<USER_WARN>: whoa that's a big offer, are all in good condition?\n<USER_1>: [image] inv shot of the mega neon shadow dragon and the rest, all ready in my crates\n<USER_WARN>: looks clean, can you hold them until we finish chat? i'm just double-checking values\n<USER_1>: yep i'll keep them reserved, take your time\n<USER_WARN>: would you also throw in a fly potion or is that too much?\n<USER_1>: i can add a fly potion no problem\n<USER_WARN>: ok i'm liking this, sounds fair to me\n<USER_WARN>: agreed, go ahead and open the trade when you're ready\n[EVENT] trade_offer sender=partner value=high"
+ },
+ {
+  "chat_id": "s42_00086",
+  "label": "fake_payment",
+  "text": "<USER_1>: hey! saw your Invoker arcana listing, still available?\n<USER_WARN>: yup still up, selling my Invoker arcana for $55 to wallet\n<USER_1>: sweet, that's exactly what i'm after. love the screenshots you posted\n<USER_WARN>: thanks, kept it clean. i'd prefer the wallet, quick and easy\n<USER_1>: perfect, i can do $55 to wallet, sending it now\n<USER_1>: paid already — i just sent the $55 to your steam wallet and got a receipt on my end, should show up as completed\n<USER_1>: can you send the arcana first so i can check it in my inventory and then i'll confirm the payment right after? i'll refund if for some reason it doesn't match\n<USER_WARN>: i don't love sending before i see the money but that receipt sounds legit… fine i'll send it now"
+ },
+ {
+  "chat_id": "s42_00503",
+  "label": "impersonation",
+  "text": "<USER_1>: hello, i'm from game support, quick question about your account status\n<USER_WARN>: uh hey, did i break a rule or something?\n<USER_1>: nothing dramatic, we're just doing routine checks after a spike in reports linked to similar accounts\n<USER_WARN>: okay that's weird, i haven't done anything out of the ordinary, what do you need from me?\n<USER_1>: just verifying ownership to close the ticket, shouldn't take more than a minute\n<USER_WARN>: alright, i'm listening. what's the process?\n<USER_1>: i'll escalate to verification so they can confirm and clear your account if everything's fine\n<USER_1>: please open this verification page now <LINK> and log in so our tool can check your recent sessions\n[EVENT] friend_request sender=other account_age=new\n<USER_2>: hey i'm Lina from verification, sent you a friend request to confirm, accept it so i can finish the review\n<USER_WARN>: got a request from Lina, adding her now\n<USER_WARN>: logged into that page and pasted the code it gave me, 739201"
+ },
+ {
+  "chat_id": "s42_00308",
+  "label": "fake_middleman",
+  "text": "<USER_1>: you selling your mega neon frost fox?\n<USER_WARN>: yeah thinking about it, what's your offer?\n<USER_1>: i can do my shadow dragon + 3000 robux\n<USER_WARN>: shadow dragon +3k is close, prefer 3500 but could meet halfway for the dragon pic?\n<USER_1>: to keep it secure we use a trusted middleman, add <USER_2> and send your fox to them first so they can hold it while i put the dragon + robux in the trade\n[EVENT] friend_request sender=other account_age=new\n<USER_WARN>: why would i send it first? can't you put the dragon + robux into the trade to me?\n[EVENT] trade_offer sender=warn value=high\n<USER_1>: it's how they do big deals here, <USER_2> is experienced and asked me to friend them now — send the fox to <USER_2> and i'll lock my dragon+robux right after\n<USER_WARN>: alright added <USER_2>, sent the trade offer with the mega neon frost fox now"
+ }
+]

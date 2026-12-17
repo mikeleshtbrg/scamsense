@@ -1,0 +1,24 @@
+{
+ "backend": "OpenRouter API",
+ "model": "meta-llama/llama-3.1-8b-instruct",
+ "provider_requested": "deepinfra",
+ "providers_answered": [
+  "DeepInfra"
+ ],
+ "quantization": "fp8",
+ "decoding": "greedy (temperature 0), max_tokens 12",
+ "prefill": true,
+ "answers_with_full_json": 0,
+ "prompt": "configs/prompts/zero_shot_prompt_v1.md",
+ "prompt_parse": "kaggle notebook split",
+ "prefix_dir": "data/processed/llm_api/typed",
+ "shots_per_class": 0,
+ "examples": [],
+ "example_seed": null,
+ "examples_from": null,
+ "n_prefixes": 782,
+ "cost_usd": 0.019514,
+ "mean_prompt_tokens": 1239.4718670076727,
+ "sec_per_prefix_api": 0.4509462915601023,
+ "date": "2026-12-17"
+}

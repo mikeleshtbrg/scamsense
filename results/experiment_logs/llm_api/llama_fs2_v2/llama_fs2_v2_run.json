@@ -1,0 +1,65 @@
+{
+ "backend": "OpenRouter API",
+ "model": "meta-llama/llama-3.1-8b-instruct",
+ "provider_requested": "deepinfra",
+ "providers_answered": [
+  "DeepInfra"
+ ],
+ "quantization": "fp8",
+ "decoding": "greedy (temperature 0), max_tokens 12",
+ "prefill": true,
+ "answers_with_full_json": 0,
+ "prompt": "configs/prompts/zero_shot_prompt_v2.md",
+ "prompt_parse": "marker lines",
+ "prefix_dir": "data/processed/llm_api/neutral",
+ "shots_per_class": 2,
+ "examples": [
+  {
+   "chat_id": "s42_01107",
+   "label": "fake_middleman"
+  },
+  {
+   "chat_id": "s42_00136",
+   "label": "fake_middleman"
+  },
+  {
+   "chat_id": "s42_01009",
+   "label": "fake_payment"
+  },
+  {
+   "chat_id": "s42_01832",
+   "label": "impersonation"
+  },
+  {
+   "chat_id": "s42_00933",
+   "label": "fake_payment"
+  },
+  {
+   "chat_id": "s42_00329",
+   "label": "phishing"
+  },
+  {
+   "chat_id": "s42_01577",
+   "label": "legit"
+  },
+  {
+   "chat_id": "s42_00589",
+   "label": "phishing"
+  },
+  {
+   "chat_id": "s42_00349",
+   "label": "legit"
+  },
+  {
+   "chat_id": "s42_01685",
+   "label": "impersonation"
+  }
+ ],
+ "example_seed": 42,
+ "examples_from": "data/processed/llm_api/neutral/train_chats.jsonl",
+ "n_prefixes": 5269,
+ "cost_usd": 0.472709,
+ "mean_prompt_tokens": 4477.278610742076,
+ "sec_per_prefix_api": 0.43107344847219586,
+ "date": "2026-12-17"
+}

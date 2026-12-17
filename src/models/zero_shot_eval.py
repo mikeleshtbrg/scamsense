@@ -1,7 +1,8 @@
-"""Evaluate the zero-shot LLM baseline from the CSV that notebooks/05_zero_shot_llama.ipynb writes on Kaggle.
+"""Evaluate the zero-shot / few-shot LLM baseline from the CSV that notebooks/05_zero_shot_llama.ipynb
+writes on Kaggle, or that src/models/llm_api_eval.py writes through OpenRouter (same columns).
 
-The notebook runs the model; this script splits its output per evaluation set and runs the
-same evaluation as the other baselines (src/evaluation/evaluate.py + the classification report).
+The notebook or the API script runs the model; this script splits its output per evaluation set and
+runs the same evaluation as the other baselines (src/evaluation/evaluate.py + the classification report).
 
 Writes, for each set in the CSV (val, real_test):
     results/predictions/<name>_<set>.csv       chat_id, k, y_true, y_pred, hook_msg, source
@@ -12,6 +13,10 @@ Writes, for each set in the CSV (val, real_test):
 
 Usage (from the repo root, in .venv):
     python -m src.models.zero_shot_eval --kaggle-csv ~/Downloads/zs_llama31_8b_zs_v1.csv
+    python -m src.models.zero_shot_eval --kaggle-csv results/experiment_logs/llm_api/llama_zs_v2/llama_zs_v2.csv \
+        --name llama_zs_v2 --run-json results/experiment_logs/llm_api/llama_zs_v2/llama_zs_v2_run.json
+--run-json copies the API run's settings (provider, precision, prompt, examples, cost) into the
+config; its "quantization" replaces the Kaggle default.
 """
 
 from __future__ import annotations
@@ -34,7 +39,10 @@ def main() -> None:
     ap.add_argument("--name", default="llama_zs", help="run name prefix")
     ap.add_argument("--model", default="meta-llama/Llama-3.1-8B-Instruct")
     ap.add_argument("--prompt", default="configs/prompts/zero_shot_prompt_v1.md")
+    ap.add_argument("--quantization", default="4-bit NF4 (bitsandbytes)")
+    ap.add_argument("--run-json", default=None, help="the _run.json that src/models/llm_api_eval.py wrote")
     args = ap.parse_args()
+    run_info = json.loads(Path(args.run_json).read_text(encoding="utf-8")) if args.run_json else {}
 
     df = pd.read_csv(args.kaggle_csv)
     if "test" in set(df["set"]):
@@ -49,12 +57,19 @@ def main() -> None:
         d.to_csv(PRED_DIR / f"{run}_raw.csv", index=False)
         unreadable = int((~d["parsed"].astype(bool)).sum())
         config = {
-            "model": args.model, "quantization": "4-bit NF4 (bitsandbytes)", "decoding": "greedy",
+            "model": args.model, "quantization": args.quantization, "decoding": "greedy",
             "prompt": args.prompt, "eval_set": set_name,
             "unreadable_answers": unreadable, "unreadable_rate": unreadable / len(d),
             "unreadable_mapped_to": "legit",
             "sec_per_prefix_gpu": float(d["sec"].mean()), "mean_prompt_tokens": float(d["prompt_tokens"].mean()),
         }
+        if run_info:                                   # API run: its settings replace the Kaggle ones
+            config.pop("sec_per_prefix_gpu")
+            config.update({k: v for k, v in run_info.items() if k not in ("n_prefixes", "cost_usd",
+                                                                          "mean_prompt_tokens", "sec_per_prefix_api")})
+            config["sec_per_prefix_api"] = float(d["sec"].mean())
+            if "cost" in d:
+                config["cost_usd"] = round(float(d["cost"].fillna(0).sum()), 6)
         path = save_metrics(d[COLS], run, METRIC_DIR, config)
         write_report(d[COLS], METRIC_DIR / f"{run}_report.txt")
 
