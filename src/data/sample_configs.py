@@ -70,15 +70,41 @@ def exact_flags(rng: random.Random, n: int, rate: float) -> list[bool]:
 
 
 def hook_ranges(length: int, min_msg: int) -> dict[str, list[int]]:
-    """Split messages min_msg..length into early / middle / late thirds."""
-    msgs = list(range(min_msg, length + 1))
+    """Split messages min_msg..length into early / middle / late thirds.
+    A chat of one or two messages has fewer than three messages to split: an
+    empty third gets the last message, so every position still has a hook."""
+    msgs = list(range(min(min_msg, length), length + 1))
     q, r = divmod(len(msgs), 3)
     sizes = [q + (1 if i < r else 0) for i in range(3)]
     out, start = {}, 0
     for name, size in zip(["early", "middle", "late"], sizes):
-        out[name] = msgs[start:start + size]
+        out[name] = msgs[start:start + size] or msgs[-1:]
         start += size
     return out
+
+
+def length_column(rng: random.Random, n: int, spec: dict) -> list[int]:
+    """n chat lengths. With bands (short / normal / long), each band gets an exact
+    count by its share and its lengths are spread evenly; the old format, one
+    min..max range, is spread evenly over that range."""
+    if "bands" not in spec:
+        return even_column(rng, n, list(range(spec["min"], spec["max"] + 1)))
+    bands = spec["bands"]
+    counts = exact_counts(n, {name: b["share"] for name, b in bands.items()})
+    col: list[int] = []
+    for name, k in counts.items():
+        lo, hi = bands[name]["min"], bands[name]["max"]
+        col += [lo + i % (hi - lo + 1) for i in range(k)]
+    rng.shuffle(col)
+    return col
+
+
+def length_band(length: int, spec: dict) -> str | None:
+    """Name of the band a length falls in (None for the old one-range format)."""
+    for name, b in spec.get("bands", {}).items():
+        if b["min"] <= length <= b["max"]:
+            return name
+    return None
 
 
 # ---------- trade events ----------
@@ -116,7 +142,9 @@ def build_events(rng: random.Random, cfg: dict, ev_cfg: dict) -> list[dict]:
         sub = cfg["legit_subtype"]
         offer_at = rng.randint(math.ceil(0.6 * length), length)
         if sub == "official_middleman":
-            mm_at = rng.randint(2, offer_at - 1)
+            # from message 2 on; in a chat of one to three messages as early as it fits
+            mm_lo = min(2, max(1, offer_at - 1))
+            mm_at = rng.randint(mm_lo, max(mm_lo, offer_at - 1))
             events.append(_at(mm_at, _fr(rng, cfg, "other", ev_cfg)))
         if rng.random() < ev_cfg["legit_offer"]:
             sender = rng.choice(["partner", "warn"])  # drawn for everyone: same random stream
@@ -215,8 +243,7 @@ def sample_configs(seed: int, n: int, label_mix: dict[str, float], space: dict) 
         games = even_column(rng, count, space["game"])
         values = even_column(rng, count, space["item_value"])
         styles = even_column(rng, count, space["style"])
-        lengths = even_column(rng, count, list(range(space["length"]["min"],
-                                                     space["length"]["max"] + 1)))
+        lengths = length_column(rng, count, space["length"])
         scam_words = exact_flags(rng, count, space["scam_word_rate"])
         images = image_column(img_rng, label, count, space["image"])
         pretexts = (even_column(pre_rng, count, space["pretext"]) if label == "phishing"
@@ -243,6 +270,7 @@ def sample_configs(seed: int, n: int, label_mix: dict[str, float], space: dict) 
                 "item_value": values[i],
                 "style": styles[i],
                 "length": lengths[i],
+                "length_band": length_band(lengths[i], space["length"]),
                 "hook_position": positions[i],
                 "hook_msg": hook_msg,
                 "scam_word": scam_words[i],
@@ -276,6 +304,11 @@ def summarize(configs: list[dict]) -> dict:
                                                      if c["label"] == lab
                                                      for e in c["events"]).items()))
                             for lab in sorted(by_label)},
+        "length_band_by_label": {lab: dict(sorted(Counter(c["length_band"] for c in configs
+                                                          if c["label"] == lab).items()))
+                                 for lab in sorted(by_label)},
+        "hook_msg_1_by_label": {lab: sum(c["hook_msg"] == 1 for c in configs if c["label"] == lab)
+                                for lab in sorted(by_label) if lab != "legit"},
         "trade_offer_share_by_label": {
             lab: round(sum(any(e["type"] == "trade_offer" for e in c["events"])
                            for c in configs if c["label"] == lab) / by_label[lab], 3)

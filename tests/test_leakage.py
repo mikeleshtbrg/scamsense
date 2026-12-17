@@ -169,3 +169,15 @@ def test_real_test_kept_apart(data):
         ks[p["chat_id"]].append(p["k"])
     for c in real:
         assert sorted(ks[c["chat_id"]]) == list(range(1, len(c["messages"]) + 1)), c["chat_id"]
+
+
+def test_prefixes_have_a_neutral_link():
+    """The link type stays in the chat (oracle) but the prefixes show one <LINK>."""
+    chat = {"chat_id": "x", "label": "phishing", "hook_msg": 1, "split": "test", "group": "g",
+            "messages": ["<USER_1>: vote for my team <LINK_LOOKALIKE>", "<USER_WARN>: ok <LINK_OFFICIAL>"],
+            "events": []}
+    rows = make_prefixes(chat)
+    assert rows[-1]["text"] == "<USER_1>: vote for my team <LINK>\n<USER_WARN>: ok <LINK>"
+    assert chat["messages"][0].endswith("<LINK_LOOKALIKE>")
+    typed = make_prefixes(chat, neutral_link=False)
+    assert "<LINK_LOOKALIKE>" in typed[-1]["text"]

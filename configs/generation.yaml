@@ -1,7 +1,7 @@
 # Synthetic chat generation. Scripts read this file; no hard-coded paths.
 model: gpt-5-mini
 temperature: 1.0
-seed: 42
+seed: 43              # 17.12: new configs (length bands, hook from message 1); seed 42 = batch 1, kept
 n_configs: 6000
 pilot_size: 50
 label_mix:

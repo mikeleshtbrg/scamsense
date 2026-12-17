@@ -23,9 +23,11 @@ CONFIGS = load_configs()
 
 
 def first(**want):
-    """The first sampled config with these values (image=none, scam_word=False keep it simple)."""
+    """The first sampled config with these values (image=none, scam_word=False keep it simple;
+    at least 6 messages, so a test can cut messages off and keep the hook inside)."""
     want = {"image": "none", "scam_word": False, **want}
-    return next(c for c in CONFIGS if all(c.get(k) == v for k, v in want.items()))
+    return next(c for c in CONFIGS
+                if c["length"] >= 6 and all(c.get(k) == v for k, v in want.items()))
 
 
 def clean_chat(cfg):
@@ -76,10 +78,13 @@ def test_legit_with_hook_is_f1():
 # ---- f2_consistency
 
 def test_wrong_length_is_f2():
-    chat = clean_chat(MM)
+    # a config whose hook and events stay inside the chat after cutting 3 messages
+    cfg = next(c for c in CONFIGS if c["label"] == "fake_middleman" and c["image"] == "none"
+               and not c["scam_word"] and c["hook_msg"] <= c["length"] - 3
+               and all(e["after_msg"] <= c["length"] - 3 for e in c["events"]))
+    chat = clean_chat(cfg)
     chat["messages"] = chat["messages"][:-3]
-    chat["hook_msg"] = min(chat["hook_msg"], len(chat["messages"]))
-    assert check(chat, MM)[0] == "f2_consistency"
+    assert check(chat, cfg)[0] == "f2_consistency"
 
 
 def test_events_not_from_config_is_f2():

@@ -1,0 +1,184 @@
+{
+  "n_configs": 6000,
+  "label": {
+    "fake_middleman": 900,
+    "fake_payment": 900,
+    "impersonation": 900,
+    "legit": 2400,
+    "phishing": 900
+  },
+  "legit_subtype": {
+    "hard_bargaining": 300,
+    "honest_urgency": 300,
+    "normal_trade": 1200,
+    "official_middleman": 300,
+    "official_site_link": 300
+  },
+  "impersonated": {
+    "person": 450,
+    "staff": 450
+  },
+  "scam_word_by_label": {
+    "fake_middleman": 90,
+    "fake_payment": 90,
+    "impersonation": 90,
+    "legit": 240,
+    "phishing": 90
+  },
+  "events_by_label": {
+    "fake_middleman": {
+      "friend_request": 900,
+      "trade_offer": 437
+    },
+    "fake_payment": {
+      "friend_request": 441,
+      "trade_offer": 421
+    },
+    "impersonation": {
+      "friend_request": 1046
+    },
+    "legit": {
+      "friend_request": 1499,
+      "trade_offer": 2047
+    },
+    "phishing": {
+      "friend_request": 449
+    }
+  },
+  "length_band_by_label": {
+    "fake_middleman": {
+      "long": 90,
+      "normal": 540,
+      "short": 270
+    },
+    "fake_payment": {
+      "long": 90,
+      "normal": 540,
+      "short": 270
+    },
+    "impersonation": {
+      "long": 90,
+      "normal": 540,
+      "short": 270
+    },
+    "legit": {
+      "long": 240,
+      "normal": 1440,
+      "short": 720
+    },
+    "phishing": {
+      "long": 90,
+      "normal": 540,
+      "short": 270
+    }
+  },
+  "hook_msg_1_by_label": {
+    "fake_middleman": 167,
+    "fake_payment": 149,
+    "impersonation": 152,
+    "phishing": 143
+  },
+  "trade_offer_share_by_label": {
+    "fake_middleman": 0.486,
+    "fake_payment": 0.468,
+    "impersonation": 0.0,
+    "legit": 0.853,
+    "phishing": 0.0
+  },
+  "pretext": {
+    "buyer_checkout": 128,
+    "cheaper_trade_site": 128,
+    "giveaway": 129,
+    "price_check": 129,
+    "trade_bonus": 128,
+    "verify_tradable": 129,
+    "vote": 129
+  },
+  "account_story": {
+    "alt_account": 90,
+    "hacked": 90,
+    "locked_by_support": 90,
+    "lost_2fa_phone": 90,
+    "region_change": 90
+  },
+  "opener_by_label": {
+    "fake_middleman": {
+      "bare": 150,
+      "continues_earlier": 150,
+      "item_question": 150,
+      "small_talk_first": 150,
+      "straight_to_offer": 150,
+      "warn_writes_first": 150
+    },
+    "fake_payment": {
+      "bare": 150,
+      "continues_earlier": 150,
+      "item_question": 150,
+      "small_talk_first": 150,
+      "straight_to_offer": 150,
+      "warn_writes_first": 150
+    },
+    "impersonation": {
+      "bare": 150,
+      "continues_earlier": 150,
+      "item_question": 150,
+      "small_talk_first": 150,
+      "straight_to_offer": 150,
+      "warn_writes_first": 150
+    },
+    "legit": {
+      "bare": 400,
+      "continues_earlier": 400,
+      "item_question": 400,
+      "small_talk_first": 400,
+      "straight_to_offer": 400,
+      "warn_writes_first": 400
+    },
+    "phishing": {
+      "bare": 150,
+      "continues_earlier": 150,
+      "item_question": 150,
+      "small_talk_first": 150,
+      "straight_to_offer": 150,
+      "warn_writes_first": 150
+    }
+  },
+  "image_by_label": {
+    "fake_middleman": {
+      "none": 360,
+      "partner_fake": 265,
+      "partner_real": 113,
+      "warn": 162
+    },
+    "fake_payment": {
+      "none": 180,
+      "partner_fake": 454,
+      "partner_real": 50,
+      "warn": 216
+    },
+    "impersonation": {
+      "none": 450,
+      "partner_fake": 252,
+      "partner_real": 63,
+      "warn": 135
+    },
+    "legit": {
+      "none": 1440,
+      "partner_real": 480,
+      "warn": 480
+    },
+    "phishing": {
+      "none": 720,
+      "partner_fake": 38,
+      "partner_real": 88,
+      "warn": 54
+    }
+  },
+  "account_age_new_by_label": {
+    "fake_middleman": 726,
+    "fake_payment": 259,
+    "impersonation": 840,
+    "legit": 294,
+    "phishing": 270
+  }
+}

@@ -156,7 +156,7 @@ All models classify every prefix into the 5 classes and are scored with the same
 
 ## 8. Data Augmentation and Generation
 
-1. **Sample a config** ([`src/data/sample_configs.py`](src/data/sample_configs.py)): label, game / platform (CS2, Dota 2, TF2, Rust, Roblox, Discord), tactic, victim reaction, item value, style, length (6–20 messages), hook position, image, and for some classes a pretext or a story.
+1. **Sample a config** ([`src/data/sample_configs.py`](src/data/sample_configs.py)): label, game / platform (CS2, Dota 2, TF2, Rust, Roblox, Discord), tactic, victim reaction, item value, style, length (1–5, 6–20 or 21–35 messages, the same shares in every class), hook position (from message 1), image, and for some classes a pretext or a story.
 2. **Build trade events in code** (friend request, trade offer, account age).
 3. **Fill the generation prompt** (v8: [`configs/prompts/generation_prompt.md`](configs/prompts/generation_prompt.md); earlier versions in the same folder) with the config and 2 few-shot chats per class ([`configs/fewshots_v2.json`](configs/fewshots_v2.json)). The few-shots were picked by bootstrapping from the real seeds over 3 rounds. The class name is never in the prompt.
 4. **GPT-5-mini writes the chat** through Azure OpenAI with Curator ([`src/data/generate.py`](src/data/generate.py)); about $5 for 2,000 chats.

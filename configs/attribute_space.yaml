@@ -36,11 +36,16 @@ item_value: [low, mid, high]   # a category, never a price
 style: [heavy_slang, casual, typos, very_short]
 
 length:                   # number of messages ([EVENT] lines are not messages)
-  min: 6
-  max: 20
+  # Three bands with the same shares in every class, so the length alone does not point
+  # to a label. Changed 17.12: was one range of 6-20 messages. Of the 21 real scam chats
+  # in the dev set, 7 have 1-5 messages and 4 have more than 20.
+  bands:
+    short:  {min: 1,  max: 5,  share: 0.30}
+    normal: {min: 6,  max: 20, share: 0.60}
+    long:   {min: 21, max: 35, share: 0.10}
 
 hook_position: [early, middle, late]   # scam classes only; null for legit
-hook_min_msg: 3           # at least 2 messages before the hook, so there is something to warn on
+hook_min_msg: 1           # the hook may be message 1 (9 of the 21 real scam chats); was 3 until 17.12
 
 scam_word_rate: 0.10      # exactly this share of every class mentions "scam" etc.
 

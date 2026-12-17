@@ -7,7 +7,7 @@ import pytest
 
 from src.data.events import format_event, parse_event
 from src.data.sample_configs import (
-    GEN_CFG, exact_counts, hook_ranges, load_yaml, paths, sample_configs,
+    GEN_CFG, build_events, exact_counts, hook_ranges, load_yaml, paths, sample_configs,
 )
 
 SPACE_CFG, OUT_DIR = paths()
@@ -56,7 +56,8 @@ def test_attributes_in_space(configs):
         assert c["game"] in SPACE["game"]
         assert c["item_value"] in SPACE["item_value"]
         assert c["style"] in SPACE["style"]
-        assert SPACE["length"]["min"] <= c["length"] <= SPACE["length"]["max"]
+        band = SPACE["length"]["bands"][c["length_band"]]
+        assert band["min"] <= c["length"] <= band["max"]
         if c["label"] == "legit":
             assert c["tactic"] is None and c["hook_position"] is None and c["hook_msg"] is None
             assert c["victim_reaction"] in SPACE["victim_reaction"]["legit"]
@@ -228,3 +229,49 @@ def test_opener_does_not_change_other_attributes():
     assert all(c["opener"] is None for c in b)
     strip = lambda cs: [{k: v for k, v in c.items() if k != "opener"} for c in cs]
     assert strip(a) == strip(b)
+
+
+def test_length_bands_exact_and_same_in_every_class(configs):
+    """Each class gets the same share of short / normal / long chats (exact counts),
+    so the length alone does not point to a label."""
+    bands = SPACE["length"]["bands"]
+    for lab in GEN["label_mix"]:
+        group = [c for c in configs if c["label"] == lab]
+        cnt = Counter(c["length_band"] for c in group)
+        want = exact_counts(len(group), {k: b["share"] for k, b in bands.items()})
+        assert dict(cnt) == want, (lab, cnt)
+        lengths = Counter(c["length"] for c in group if c["length_band"] == "short")
+        assert set(lengths) == set(range(bands["short"]["min"], bands["short"]["max"] + 1))
+
+
+def test_hook_can_be_message_one(configs):
+    """Real scam chats often open with the request: the hook may be message 1,
+    in every scam class, and also in chats longer than five messages."""
+    for lab in SCAMS:
+        group = [c for c in configs if c["label"] == lab]
+        assert any(c["hook_msg"] == 1 for c in group), lab
+    assert any(c["hook_msg"] == 1 and c["length"] > 5 for c in configs if c["label"] != "legit")
+    for c in configs:
+        if c["hook_msg"] is not None:
+            assert 1 <= c["hook_msg"] <= c["length"]
+
+
+def test_hook_ranges_short_chats():
+    """One or two messages: every position still has a hook inside the chat."""
+    assert hook_ranges(1, 1) == {"early": [1], "middle": [1], "late": [1]}
+    assert hook_ranges(2, 1) == {"early": [1], "middle": [2], "late": [2]}
+    assert hook_ranges(9, 1) == {"early": [1, 2, 3], "middle": [4, 5, 6], "late": [7, 8, 9]}
+    assert hook_ranges(1, 3) == {"early": [1], "middle": [1], "late": [1]}
+
+
+def test_official_middleman_fits_short_chats():
+    """The official middleman's friend request fits a chat of one to three messages."""
+    import random
+    for length in (1, 2, 3):
+        cfg = {"label": "legit", "legit_subtype": "official_middleman", "impersonated": None,
+               "length": length, "hook_msg": None, "item_value": "mid",
+               "victim_reaction": "trusting"}
+        for seed in range(30):
+            events = build_events(random.Random(seed), cfg, SPACE["events"])
+            assert all(0 <= e["after_msg"] <= length for e in events)
+            assert any(e["attrs"].get("sender") == "other" for e in events)

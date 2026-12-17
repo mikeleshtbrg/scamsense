@@ -125,7 +125,7 @@ def text_problems(messages: list[str], cfg: dict) -> list[str]:
             problems.append(f"image={want} needs [image] from {sender} only, got {pictures}")
     speakers = {line.split(":", 1)[0] for line in messages}
     missing = {"<USER_WARN>", "<USER_1>"} - speakers
-    if missing:
+    if missing and len(messages) > 1:  # a one-message chat has one speaker (real chats have them)
         problems.append(f"missing speakers: {sorted(missing)}")
     return problems
 

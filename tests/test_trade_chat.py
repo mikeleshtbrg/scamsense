@@ -61,3 +61,12 @@ def test_length_one_off_passes_two_off_fails():
     assert text_problems(MSGS[:3], CFG) == []          # 3 for 4
     assert text_problems(MSGS + ["<USER_1>: ok"], CFG) == []  # 5 for 4
     assert any("length" in p for p in text_problems(MSGS[:2], CFG))
+
+
+def test_one_message_chat_has_one_speaker():
+    """A one-message chat (the scammer's request alone) is fine; from two messages
+    on, both sides must speak."""
+    cfg = {**CFG, "length": 1}
+    assert text_problems(["<USER_1>: 5 keys for ur knife?"], cfg) == []
+    assert any("missing speakers" in p
+               for p in text_problems(["<USER_1>: hi", "<USER_1>: 5 keys?"], {**CFG, "length": 2}))

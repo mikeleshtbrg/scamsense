@@ -10,6 +10,10 @@ Group split (train/val/test) + prefixes for early detection.
    happened up to message k. k counts messages only (same as hook_msg).
 4. A prefix longer than the token budget loses its oldest lines, so the last
    tokens are kept.
+5. Link placeholders become one neutral <LINK> in the prefixes (train and
+   evaluation): the link type is kept only in the chats files, as an oracle.
+   In real chats the transcriber chose the type, so <LINK_LOOKALIKE> would tell
+   a model the answer. --keep-link-types writes the typed placeholders instead.
 
 Run from the repo root:
     python -m src.data.split --chats data/processed/batch1_f4_dedup.jsonl
@@ -22,6 +26,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -36,6 +41,8 @@ GROUP_MAP = "configs/splits/group_split_seed42.json"
 OUT_DIR = "data/processed/splits"
 SIZES_MD = "results/experiment_logs/splits/split_sizes.md"
 REAL_TEST = "data/samples/real_test/real_test_v2.jsonl"
+LINK_TYPED = re.compile(r"<LINK_(?:OFFICIAL|LOOKALIKE|CHECK)>")
+NEUTRAL_LINK = "<LINK>"
 
 
 # ---------- groups ----------
@@ -106,8 +113,16 @@ def assign_groups(configs: list[dict], forced_train: set[str], seed: int = 42) -
 
 # ---------- prefixes ----------
 
-def make_prefixes(chat: dict, max_tokens: int = 0, tokenizer=None) -> list[dict]:
+def neutral_links(text: str) -> str:
+    """<LINK_OFFICIAL>, <LINK_LOOKALIKE> and <LINK_CHECK> -> <LINK>."""
+    return LINK_TYPED.sub(NEUTRAL_LINK, text)
+
+
+def make_prefixes(chat: dict, max_tokens: int = 0, tokenizer=None,
+                  neutral_link: bool = True) -> list[dict]:
     msgs, events = chat["messages"], chat.get("events", [])
+    if neutral_link:
+        msgs = [neutral_links(m) for m in msgs]
     hook = chat.get("hook_msg")
     rows, cache = [], {}
 
@@ -177,7 +192,10 @@ def main() -> None:
     ap.add_argument("--max-tokens", type=int, default=512, help="0 = no truncation")
     ap.add_argument("--tokenizer", default="microsoft/deberta-v3-base")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--keep-link-types", action="store_true",
+                    help="keep <LINK_OFFICIAL|LOOKALIKE|CHECK> in the prefixes (oracle runs only)")
     args = ap.parse_args()
+    neutral = not args.keep_link_types
 
     configs = load_jsonl(args.configs)
     cfg = {c["config_id"]: c for c in configs}
@@ -225,7 +243,7 @@ def main() -> None:
     all_prefixes = []
     for s in SPLITS:
         part = [c for c in chats if c["split"] == s]
-        pref = [p for c in part for p in make_prefixes(c, args.max_tokens, tok)]
+        pref = [p for c in part for p in make_prefixes(c, args.max_tokens, tok, neutral)]
         write_jsonl(part, out / f"{s}_chats.jsonl")
         write_jsonl(pref, out / f"{s}_prefixes.jsonl")
         all_prefixes += pref
@@ -235,7 +253,7 @@ def main() -> None:
     real_md = ""
     if args.real_test and Path(args.real_test).exists():
         real = load_real_test(args.real_test)
-        rpref = [p for c in real for p in make_prefixes(c, args.max_tokens, tok)]
+        rpref = [p for c in real for p in make_prefixes(c, args.max_tokens, tok, neutral)]
         write_jsonl(real, out / "real_test_chats.jsonl")
         write_jsonl(rpref, out / "real_test_prefixes.jsonl")
         all_prefixes += rpref
@@ -247,7 +265,8 @@ def main() -> None:
     n_trunc = sum(p["truncated"] for p in all_prefixes)
     excl = f" minus `{args.exclude_csv}`" if args.exclude_csv else ""
     md = (f"# Split sizes\n\n- Input: `{args.chats}`{excl}\n- Group mapping: `{args.group_map}`\n"
-          f"- Prefixes cut to the last {args.max_tokens} tokens ({args.tokenizer}): {n_trunc}\n\n"
+          f"- Prefixes cut to the last {args.max_tokens} tokens ({args.tokenizer}): {n_trunc}\n"
+          f"- Links in the prefixes: {'neutral <LINK>' if neutral else 'typed (oracle run)'}\n\n"
           f"{table}\n{real_md}")
     Path(args.sizes_md).parent.mkdir(parents=True, exist_ok=True)
     Path(args.sizes_md).write_text(md, encoding="utf-8")

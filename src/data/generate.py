@@ -125,6 +125,18 @@ def event_sentence(event: dict, cfg: dict) -> str:
     return f"{when}: {text}"
 
 
+# Hook at message 1 (allowed since 17.12): the prompt's HOOK_RULE speaks of "messages 1 to
+# {hook_msg-1}" and the opening styles have <USER_WARN> or small talk first, so neither fits a
+# chat that opens with the request. The config keeps its opener; these lines replace it.
+HOOK_AT_FIRST_MSG = (
+    "Message 1 is the first message with the main harmful request, and it contains the request "
+    "itself, not only a lead-up to it: <USER_1> opens the chat with it, with at most a short "
+    "greeting before it in the same message.")
+OPENER_AT_FIRST_MSG = (
+    "<USER_1> writes message 1, and it already holds the harmful request (see the hook line); "
+    "no small talk before it.")
+
+
 def build_prompt(cfg: dict, template: str, tables: dict,
                  examples: list[dict] | None = None) -> str:
     label = cfg["label"]
@@ -138,6 +150,8 @@ def build_prompt(cfg: dict, template: str, tables: dict,
         situation = situation.replace("{PRETEXT}", tables["PRETEXT"][cfg["pretext"]])
     if legit:
         hook_rule = tables["HOOK_RULE"]["legit"]
+    elif cfg["hook_msg"] == 1:
+        hook_rule = HOOK_AT_FIRST_MSG
     else:
         hook_rule = (tables["HOOK_RULE"]["scam classes"]
                      .replace("{hook_msg-1}", str(cfg["hook_msg"] - 1))
@@ -161,7 +175,8 @@ def build_prompt(cfg: dict, template: str, tables: dict,
         "HOOK_RULE": hook_rule,
         "EVENTS": events,
         "IMAGE": tables["IMAGE"][cfg["image"]],  # KeyError: configs sampled before images
-        "OPENER": tables["OPENER"][cfg["opener"]],  # KeyError: configs sampled before openers
+        "OPENER": (OPENER_AT_FIRST_MSG if cfg["hook_msg"] == 1
+                   else tables["OPENER"][cfg["opener"]]),  # KeyError: configs sampled before openers
     }
     # str.format would break on the JSON braces in the template, so replace by name.
     for key, value in values.items():
