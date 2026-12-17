@@ -1,0 +1,26 @@
+Chat level (last prefix of each chat)
+                precision    recall  f1-score   support
+
+         legit      1.000     1.000     1.000        17
+fake_middleman      1.000     0.917     0.957        12
+  fake_payment      0.833     1.000     0.909         5
+      phishing      1.000     1.000     1.000        11
+ impersonation      1.000     1.000     1.000         9
+
+      accuracy                          0.981        54
+     macro avg      0.967     0.983     0.973        54
+  weighted avg      0.985     0.981     0.982        54
+
+
+Prefix level (all prefixes)
+                precision    recall  f1-score   support
+
+         legit      0.560     1.000     0.718       153
+fake_middleman      1.000     0.394     0.565       137
+  fake_payment      0.944     0.761     0.843        67
+      phishing      1.000     0.768     0.869        95
+ impersonation      0.968     0.938     0.952        64
+
+      accuracy                          0.758       516
+     macro avg      0.895     0.772     0.790       516
+  weighted avg      0.858     0.758     0.751       516

@@ -1,0 +1,22 @@
+# Generator comparison: same settings as configs/baselines.yaml, other data.
+seed: 42
+splits_dir: data/processed/gate/v9/splits
+eval_sets:
+- val
+- real_test
+drop_pre_hook_scam_from_train: false
+tfidf:
+  ngram_range:
+  - 1
+  - 2
+  min_df: 2
+  sublinear_tf: true
+  max_features: 50000
+  C: 1.0
+  max_iter: 2000
+sbert:
+  model: sentence-transformers/all-MiniLM-L6-v2
+  max_seq_length: 512
+  batch_size: 64
+  C: 1.0
+  max_iter: 2000

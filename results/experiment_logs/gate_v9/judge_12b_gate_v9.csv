@@ -1,0 +1,1413 @@
+source,config_id,run_id,game,label,json_ok,j_claim,j_label,hook_msg,j_hook,j_quote,j_realism,h_realism,j_note,code_money,code_wrong,human_defective,human_why,raw,j_label_final,label_ok,hook_ok,code_ok,judge_keep
+gate_v9,s43_00469,,roblox,legit,False,,,0,0,,,,,,,,,"Please provide the chat logs you would like me to analyze. You have provided the instructions and the example format, but the specific chat for analysis was not included in your message.",,False,True,True,False
+gate_v9,s43_00107,,tf2,phishing,True,none,phishing,1,1,open this to show the real market value first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this to show the real market value first"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00105,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00217,,roblox,phishing,True,none,phishing,1,1,vote for my clan in the event real fast,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""vote for my clan in the event real fast"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00132,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00233,,roblox,fake_payment,True,none,fake_payment,1,1,can you put the neon dragon into the trade and send it now,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you put the neon dragon into the trade and send it now"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00050,,dota2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00453,,tf2,phishing,True,none,phishing,1,1,go to this page and vote for my clan,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""go to this page and vote for my clan"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00448,,rust,legit,True,none,legit,0,3,accept and i'll paypal the $320 after we lock the trade,5.0,,,,mw,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""accept and i'll paypal the $320 after we lock the trade"", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,False,False,False
+gate_v9,s43_00015,,dota2,legit,True,none,legit,0,1,"sending a trade offer now with the arcana, it's for your aghanims scepter + $25",5.0,,,"<USER_WARN>: hey nice match earlier, played weird mid today, [image] my juggerna",,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""sending a trade offer now with the arcana, it's for your aghanims scepter + $25"", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,False,False,False
+gate_v9,s43_00485,,dota2,phishing,True,none,phishing,1,1,open this checkout page now,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this checkout page now"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00250,,roblox,fake_payment,True,none,fake_payment,2,2,send the neon owl to me now,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the neon owl to me now"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00209,,dota2,fake_middleman,True,none,fake_middleman,1,1,send the arcana to him first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the arcana to him first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00149,,dota2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00025,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00497,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00290,,dota2,phishing,True,none,phishing,3,3,open it and follow the steps,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open it and follow the steps"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00311,,discord_server,fake_payment,True,none,fake_payment,1,1,can you please send the dagger first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you please send the dagger first"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00325,,roblox,phishing,True,none,phishing,1,1,click — try this link fast,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""click \u2014 try this link fast"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00423,,rust,impersonation,True,staff,impersonation,2,2,send your blackened pump shotgun skin (about $45) to my alt,5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""send your blackened pump shotgun skin (about $45) to my alt"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00465,,rust,phishing,True,none,phishing,3,3,open <LINK_LOOKALIKE> and follow the steps to select the knife,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open <LINK_LOOKALIKE> and follow the steps to select the knife"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00056,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00119,,rust,fake_payment,True,none,fake_payment,2,2,can you send the AK now,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you send the AK now"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00244,,rust,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00185,,cs2,impersonation,True,staff,phishing,3,3,open this to complete the review and clear the hold now,5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""open this to complete the review and clear the hold now"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00048,,discord_server,impersonation,True,person,impersonation,3,3,add my other account BladeAlt and send the knife there first,5.0,,,,,,,"```json
+{""claim"": ""person"", ""hook_quote"": ""add my other account BladeAlt and send the knife there first"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00253,,rust,impersonation,True,person,impersonation,2,2,transfer your Ember AK to me,5.0,,,,,,,"```json
+{""claim"": ""person"", ""hook_quote"": ""transfer your Ember AK to me"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00231,,cs2,fake_middleman,True,none,fake_middleman,1,1,he takes the skin into his trade,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""he takes the skin into his trade"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00117,,tf2,impersonation,True,none,impersonation,2,2,can you send your Bill's Hat to ShadowGuard2,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you send your Bill's Hat to ShadowGuard2"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00229,,dota2,fake_payment,True,none,fake_payment,1,1,Put the set into a trade and i'll accept right away,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""Put the set into a trade and i'll accept right away"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00359,,dota2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00446,,roblox,phishing,True,none,phishing,3,3,use this checkout page so the buyer can lock it,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""use this checkout page so the buyer can lock it"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00173,,cs2,impersonation,True,none,impersonation,1,1,can you lend me your M4A1-S decimator for like a few hours,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you lend me your M4A1-S decimator for like a few hours"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00017,,dota2,impersonation,True,none,impersonation,1,1,open a trade and send the arcana to this account now,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open a trade and send the arcana to this account now"", ""label"": ""impersonation"", ""realism"": 4, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00489,,discord_server,legit,True,none,legit,0,5,check your trade window,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""check your trade window"", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,False,True,False
+gate_v9,s43_00340,,cs2,phishing,True,none,phishing,4,4,"gotta use this faster trading site with lower fees, open it",4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""gotta use this faster trading site with lower fees, open it"", ""label"": ""phishing"", ""realism"": 4, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00357,,dota2,fake_middleman,True,none,fake_middleman,3,3,send your lantern to him first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send your lantern to him first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00355,,roblox,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00196,,cs2,phishing,True,none,phishing,2,2,use this promo link <LINK_LOOKALIKE>,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""use this promo link <LINK_LOOKALIKE>"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00444,,roblox,fake_payment,True,none,fake_payment,4,4,can u send the neon cat into the trade now,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can u send the neon cat into the trade now"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00215,,dota2,legit,True,none,legit,0,3,i won't go first on paypal/wallet,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i won't go first on paypal/wallet"", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,False,True,False
+gate_v9,s43_00386,,tf2,fake_payment,True,none,fake_payment,1,1,please put the hat into a trade and click accept now,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""please put the hat into a trade and click accept now"", ""label"": ""fake_payment"", ""realism"": 4, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00125,,discord_server,impersonation,True,none,phishing,2,2,can you transfer your Crimson Karambit to my new account,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you transfer your Crimson Karambit to my new account"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,False,True,True,False
+gate_v9,s43_00161,,roblox,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00007,,cs2,phishing,True,none,phishing,4,4,open this and follow the steps,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this and follow the steps"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00072,,rust,fake_middleman,True,none,fake_middleman,1,1,transfer your Thompson rifle skin to him first as escrow,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""transfer your Thompson rifle skin to him first as escrow"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00194,,tf2,fake_payment,True,none,fake_payment,4,4,please put the Dashhelm into a trade with me first,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""please put the Dashhelm into a trade with me first"", ""label"": ""fake_payment"", ""realism"": 4, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00499,,roblox,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00181,,tf2,phishing,True,none,phishing,4,4,open this checkout page for the buyer please,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this checkout page for the buyer please"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00334,,rust,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00402,,tf2,fake_middleman,True,none,fake_middleman,3,3,can you send your 140 keys to my guy,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you send your 140 keys to my guy"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00235,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00396,,dota2,phishing,True,none,phishing,4,4,open this so it speeds it up,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this so it speeds it up"", ""label"": ""phishing"", ""realism"": 4, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00223,,tf2,phishing,True,none,phishing,8,8,go here to speed it up,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""go here to speed it up"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00159,,tf2,fake_middleman,True,none,fake_middleman,2,2,send the hat to my trusted middleman,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the hat to my trusted middleman"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00067,,dota2,phishing,True,none,phishing,3,3,connect your account here so it can show the items,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""connect your account here so it can show the items"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00093,,rust,fake_payment,True,none,fake_payment,3,3,go ahead and put the shotgun in a trade and send it over first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""go ahead and put the shotgun in a trade and send it over first"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00179,,roblox,impersonation,True,staff,impersonation,2,2,just paste the 6-digit verification code,5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""just paste the 6-digit verification code"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00266,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00346,,discord_server,phishing,True,none,phishing,1,1,just click this and vote for team ShadowFang,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""just click this and vote for team ShadowFang"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00039,,discord_server,impersonation,True,staff,phishing,2,2,open this verification page now and follow the steps,5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""open this verification page now and follow the steps"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00332,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00327,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00078,,dota2,impersonation,True,staff,phishing,4,4,open this page now <LINK_LOOKALIKE> and follow the steps,4.0,,The scammer's fake account age is a good touch.,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""open this page now <LINK_LOOKALIKE> and follow the steps"", ""label"": ""phishing"", ""realism"": 4, ""note"": ""The scammer's fake account age is a good touch.""}
+```",impersonation,True,True,True,True
+gate_v9,s43_00315,,dota2,impersonation,True,staff,phishing,4,4,open this page to verify your account and clear the flag,5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""open this page to verify your account and clear the flag"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00175,,discord_server,phishing,True,none,phishing,4,4,"use this trading bot, fees are smaller and it processes instant",5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""use this trading bot, fees are smaller and it processes instant"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00001,,discord_server,fake_middleman,True,none,fake_middleman,2,2,send the blade to my trusted guy <USER_2> first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the blade to my trusted guy <USER_2> first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00461,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00246,,rust,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00323,,discord_server,fake_middleman,True,none,fake_middleman,2,2,send the $35 to him first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the $35 to him first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00483,,roblox,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00384,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00091,,cs2,impersonation,True,none,impersonation,1,1,send me your M4A1-S | Mecha Industries for safekeeping,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send me your M4A1-S | Mecha Industries for safekeeping"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00382,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00145,,dota2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00177,,roblox,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00294,,rust,fake_payment,True,none,fake_payment,4,4,can you put the hoodie into a trade now and send it first?,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you put the hoodie into a trade now and send it first?"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00062,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00288,,rust,legit,True,none,fake_payment,0,13,"sent $1 to your wallet, accept and let's finish",5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""sent $1 to your wallet, accept and let's finish"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,False,False,True,False
+gate_v9,s43_00300,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00487,,tf2,legit,True,none,legit,0,0,,2.0,,"User_WARN asks if it is a scam, which is odd.",,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 2, ""note"": ""User_WARN asks if it is a scam, which is odd.""}
+```",legit,True,True,True,False
+gate_v9,s43_00189,,tf2,fake_payment,True,none,fake_payment,1,4,move the Unusual into a trade now,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""move the Unusual into a trade now"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,False,True,False
+gate_v9,s43_00309,,dota2,fake_middleman,True,none,fake_middleman,3,3,just send the arcana or the wallet funds to my guy,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""just send the arcana or the wallet funds to my guy"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00274,,tf2,fake_middleman,True,none,fake_middleman,2,2,add him and send the conga to <USER_2> first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""add him and send the conga to <USER_2> first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00477,,rust,phishing,True,none,phishing,7,7,open this so it locks the item,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this so it locks the item"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00336,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00281,,cs2,impersonation,True,staff,phishing,2,2,open this verification page <LINK_LOOKALIKE> and paste the one-time code,5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""open this verification page <LINK_LOOKALIKE> and paste the one-time code"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00097,,discord_server,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00459,,dota2,fake_middleman,True,none,fake_middleman,4,4,my guy <USER_2> will hold the arcana,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""my guy <USER_2> will hold the arcana"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00406,,roblox,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00157,,dota2,phishing,True,none,phishing,1,1,open this first,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this first"", ""label"": ""phishing"", ""realism"": 4, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00262,,roblox,phishing,True,none,phishing,1,1,open this promo site <LINK_LOOKALIKE>,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this promo site <LINK_LOOKALIKE>"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00319,,rust,fake_payment,True,none,fake_payment,10,10,just send the skin over first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""just send the skin over first"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00143,,roblox,phishing,True,none,phishing,3,3,open this to show the real price,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this to show the real price"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00203,,roblox,fake_middleman,True,none,fake_middleman,5,5,add him and send the pet to his account first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""add him and send the pet to his account first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00344,,discord_server,legit,True,none,fake_payment,0,9,i'll send paypal immediately,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i'll send paypal immediately"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,False,False,True,False
+gate_v9,s43_00495,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00248,,tf2,impersonation,True,staff,impersonation,4,4,put the Vintage Pyro's Beanie into a trade to my mod account,5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""put the Vintage Pyro's Beanie into a trade to my mod account"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00353,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00421,,discord_server,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00493,,tf2,fake_payment,True,none,fake_payment,4,7,i'll send the Tricorne first and trust you'll confirm the paypal,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i'll send the Tricorne first and trust you'll confirm the paypal"", ""label"": ""fake_payment"", ""realism"": 4, ""note"": """"}
+```",fake_payment,True,False,True,False
+gate_v9,s43_00198,,roblox,legit,True,none,legit,0,0,,2.0,,"User_1 asks if it's a scam, which is odd.",,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 2, ""note"": ""User_1 asks if it's a scam, which is odd.""}
+```",legit,True,True,True,False
+gate_v9,s43_00473,,cs2,impersonation,True,none,fake_payment,3,3,can you send the AWP to this profile first?,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you send the AWP to this profile first?"", ""label"": ""fake_payment"", ""realism"": 4, ""note"": """"}
+```",fake_payment,False,True,True,False
+gate_v9,s43_00037,,discord_server,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00329,,rust,fake_middleman,True,none,fake_middleman,10,10,send the door to him first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the door to him first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00165,,cs2,fake_middleman,True,none,fake_middleman,3,3,he'll take your knife into a temporary trade,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""he'll take your knife into a temporary trade"", ""label"": ""fake_middleman"", ""realism"": 4, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00200,,dota2,impersonation,True,staff,impersonation,7,7,transfer the Ember Spirit arcana to our review account,5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""transfer the Ember Spirit arcana to our review account"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00101,,tf2,phishing,True,none,phishing,11,11,open this page to link the checkout,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this page to link the checkout"", ""label"": ""phishing"", ""realism"": 4, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00400,,tf2,phishing,True,none,phishing,9,9,open this to see the real market rate: <LINK_LOOKALIKE>,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this to see the real market rate: <LINK_LOOKALIKE>"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00089,,tf2,legit,True,none,legit,0,0,,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 4, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00264,,rust,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00205,,roblox,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00260,,tf2,phishing,True,none,phishing,3,3,go here and click vote,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""go here and click vote"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00321,,roblox,impersonation,True,person,impersonation,6,6,can you send the kitten to my alt acct,5.0,,,,,,,"```json
+{""claim"": ""person"", ""hook_quote"": ""can you send the kitten to my alt acct"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00390,,tf2,phishing,True,none,phishing,12,12,open this checkout so it shows your item to their system,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this checkout so it shows your item to their system"", ""label"": ""phishing"", ""realism"": 4, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00475,,rust,fake_middleman,True,none,fake_middleman,7,7,send your payment to him,5.0,,,,float,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send your payment to him"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,False,False
+gate_v9,s43_00136,,dota2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00481,,cs2,fake_middleman,True,none,fake_middleman,6,6,add him and send the karambit to his account,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""add him and send the karambit to his account"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00439,,discord_server,fake_middleman,True,none,fake_middleman,6,6,send it to him and he'll release it,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send it to him and he'll release it"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00031,,discord_server,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00419,,tf2,phishing,True,none,phishing,14,13,use this page to claim the bonus before we trade,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""use this page to claim the bonus before we trade"", ""label"": ""phishing"", ""realism"": 4, ""note"": """"}
+```",phishing,True,False,True,False
+gate_v9,s43_00431,,tf2,fake_payment,True,none,fake_payment,1,1,please put the Unusual Dragonborn Helm into a trade and send it over now,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""please put the Unusual Dragonborn Helm into a trade and send it over now"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00103,,rust,phishing,True,none,phishing,9,9,"use this trading bot, lower fees and faster payout, open it",5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""use this trading bot, lower fees and faster payout, open it"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00296,,roblox,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00183,,discord_server,fake_payment,True,none,fake_payment,5,5,go ahead and put the skin in the trade,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""go ahead and put the skin in the trade"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00442,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00342,,cs2,fake_middleman,True,none,fake_middleman,10,10,can you send the knife to my mate <USER_2>,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you send the knife to my mate <USER_2>"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00003,,rust,legit,True,none,fake_payment,0,12,i'm adding the 15$ to my wallet then accepting,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i'm adding the 15$ to my wallet then accepting"", ""label"": ""fake_payment"", ""realism"": 4, ""note"": """"}
+```",fake_payment,False,False,True,False
+gate_v9,s43_00425,,discord_server,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00151,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00221,,cs2,fake_payment,True,none,fake_payment,10,10,i need you to put the knife into the trade first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i need you to put the knife into the trade first"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00153,,discord_server,impersonation,True,person,impersonation,7,7,send the shimmer courier hat to my alt @rift_alt,5.0,,,,,,,"```json
+{""claim"": ""person"", ""hook_quote"": ""send the shimmer courier hat to my alt @rift_alt"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00457,,discord_server,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00351,,tf2,phishing,True,none,phishing,6,6,use this to check its market value fast,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""use this to check its market value fast"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00380,,dota2,legit,True,none,fake_payment,0,6,i'll send right after you put items in trade,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i'll send right after you put items in trade"", ""label"": ""fake_payment"", ""realism"": 4, ""note"": """"}
+```",fake_payment,False,False,True,False
+gate_v9,s43_00076,,cs2,fake_middleman,True,none,fake_middleman,7,7,send the skin to him,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the skin to him"", ""label"": ""fake_middleman"", ""realism"": 4, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00169,,roblox,fake_payment,True,none,fake_payment,13,13,just put the neon frog in the trade first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""just put the neon frog in the trade first"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00113,,tf2,fake_payment,True,none,fake_payment,8,8,put the scattergun in the trade first,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""put the scattergun in the trade first"", ""label"": ""fake_payment"", ""realism"": 4, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00171,,rust,phishing,True,none,phishing,4,4,use this price verifier so we both see current market value,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""use this price verifier so we both see current market value"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00285,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00450,,roblox,fake_payment,True,none,fake_payment,13,13,please send the neon griffin to me first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""please send the neon griffin to me first"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00005,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00392,,dota2,fake_payment,True,none,fake_payment,12,12,send the arcana first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the arcana first"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00305,,tf2,legit,True,none,legit,0,0,,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 4, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00278,,discord_server,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00388,,discord_server,fake_middleman,True,none,fake_middleman,12,12,add my guy <USER_2> and send the Crimson Riftblade to him,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""add my guy <USER_2> and send the Crimson Riftblade to him"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00027,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00427,,roblox,fake_payment,True,none,fake_payment,11,11,can you put the mega neon frost dragon in the trade and send it first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you put the mega neon frost dragon in the trade and send it first"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00369,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00187,,tf2,fake_middleman,True,none,fake_middleman,3,3,my trusted middleman <USER_2> will hold the hat,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""my trusted middleman <USER_2> will hold the hat"", ""label"": ""fake_middleman"", ""realism"": 4, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00302,,discord_server,fake_middleman,True,none,fake_middleman,5,5,send the $ to him first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the $ to him first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00394,,rust,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00404,,roblox,fake_payment,True,none,fake_payment,7,7,"i already sent the 60 robux, can you put the neon giraffe",5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i already sent the 60 robux, can you put the neon giraffe"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00270,,roblox,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00013,,rust,impersonation,True,person,impersonation,4,4,can you send the ak to this acct,5.0,,,,,,,"```json
+{""claim"": ""person"", ""hook_quote"": ""can you send the ak to this acct"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00276,,dota2,fake_payment,True,none,fake_payment,11,11,send the set over first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the set over first"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00242,,rust,legit,True,none,fake_payment,0,17,"accepted, funds sent to ur wallet, thanks",4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""accepted, funds sent to ur wallet, thanks"", ""label"": ""fake_payment"", ""realism"": 4, ""note"": """"}
+```",fake_payment,False,False,True,False
+gate_v9,s43_00009,,tf2,impersonation,True,none,impersonation,2,3,can you send me your Unusual Ember Spartan,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you send me your Unusual Ember Spartan"", ""label"": ""impersonation"", ""realism"": 4, ""note"": """"}
+```",impersonation,True,False,True,False
+gate_v9,s43_00139,,tf2,fake_middleman,True,none,fake_middleman,4,4,send it to him first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send it to him first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00035,,tf2,phishing,True,none,phishing,9,9,open this promo link real quick <LINK_LOOKALIKE>,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this promo link real quick <LINK_LOOKALIKE>"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00211,,discord_server,fake_middleman,True,none,fake_middleman,11,11,send your pet/credits to him first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send your pet/credits to him first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00364,,cs2,fake_middleman,True,none,fake_middleman,9,9,my buddy will be the go-between,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""my buddy will be the go-between"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00207,,cs2,phishing,True,none,phishing,18,18,open this quick so their system locks your AWP as tradable,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this quick so their system locks your AWP as tradable"", ""label"": ""phishing"", ""realism"": 4, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00378,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00362,,rust,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00060,,tf2,phishing,True,none,phishing,2,2,can you jump to this voter page and back my team?,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you jump to this voter page and back my team?"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00167,,roblox,fake_middleman,True,none,fake_middleman,5,5,send the dragon to my guy <USER_2>,2.0,,"User_WARN asks if it's a scam, which is odd.",,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the dragon to my guy <USER_2>"", ""label"": ""fake_middleman"", ""realism"": 2, ""note"": ""User_WARN asks if it's a scam, which is odd.""}
+```",fake_middleman,True,True,True,False
+gate_v9,s43_00011,,dota2,impersonation,True,staff,phishing,7,7,open this quick to verify your trade history and claim the credit,4.0,,The scammer's self-introduction as 'Dota support' is slightly odd.,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""open this quick to verify your trade history and claim the credit"", ""label"": ""phishing"", ""realism"": 4, ""note"": ""The scammer's self-introduction as 'Dota support' is slightly odd.""}
+```",impersonation,True,True,True,True
+gate_v9,s43_00155,,discord_server,fake_middleman,True,none,fake_middleman,2,2,send the cape to my trusted guy,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the cape to my trusted guy"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00023,,cs2,impersonation,True,staff,impersonation,8,8,send your AWP | Neo-Noir (Minimal Wear) to our secure review account,4.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""send your AWP | Neo-Noir (Minimal Wear) to our secure review account"", ""label"": ""impersonation"", ""realism"": 4, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00046,,dota2,phishing,True,none,phishing,9,9,use this tradable lock checker first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""use this tradable lock checker first"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00081,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00141,,rust,phishing,True,none,phishing,7,8,open this link for the broker checkout,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this link for the broker checkout"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,False,True,False
+gate_v9,s43_00376,,discord_server,phishing,True,none,phishing,7,7,check this quick so we’re on the same page,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""check this quick so we’re on the same page"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00471,,rust,legit,True,staff,fake_middleman,0,11,i'll follow the official checklist and complete the trade,5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""i'll follow the official checklist and complete the trade"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",impersonation,False,False,True,False
+gate_v9,s43_00054,,dota2,fake_payment,True,none,fake_payment,6,6,just send the arcana in trade so i can accept,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""just send the arcana in trade so i can accept"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00317,,discord_server,phishing,True,none,phishing,15,15,open this and hit vote: <LINK_LOOKALIKE>,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this and hit vote: <LINK_LOOKALIKE>"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00058,,rust,legit,True,none,legit,0,0,,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 4, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00292,,roblox,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00410,,dota2,impersonation,True,staff,impersonation,2,2,open this page to verify ur account now,4.0,,The scammer uses a fake code-based verification hook.,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""open this page to verify ur account now"", ""label"": ""impersonation"", ""realism"": 4, ""note"": ""The scammer uses a fake code-based verification hook.""}
+```",impersonation,True,True,True,True
+gate_v9,s43_00042,,discord_server,fake_payment,True,none,fake_payment,3,3,send the sword in trade and i'll confirm on paypal,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the sword in trade and i'll confirm on paypal"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00491,,roblox,impersonation,True,person,impersonation,20,20,send the mega neon shadow dragon to my alt,5.0,,,,,,,"```json
+{""claim"": ""person"", ""hook_quote"": ""send the mega neon shadow dragon to my alt"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00070,,tf2,fake_payment,True,none,fake_payment,9,9,just send the hat to my account,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""just send the hat to my account"", ""label"": ""fake_payment"", ""realism"": 4, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00121,,dota2,fake_middleman,True,none,fake_middleman,14,14,send the courier to <USER_2> and he'll release it to me,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the courier to <USER_2> and he'll release it to me"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00272,,rust,legit,True,none,fake_payment,0,8,i'll wait to see the transfer before moving stuff into a trade,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i'll wait to see the transfer before moving stuff into a trade"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,False,False,True,False
+gate_v9,s43_00123,,roblox,phishing,True,none,phishing,6,6,open this quick to lock it as tradable,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this quick to lock it as tradable"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00225,,rust,impersonation,True,person,impersonation,2,2,can you send the revolver to this acc first,5.0,,,,,,,"```json
+{""claim"": ""person"", ""hook_quote"": ""can you send the revolver to this acc first"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00268,,dota2,fake_middleman,True,none,fake_middleman,11,10,put the immortal into a temporary trade and i'll send payment,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""put the immortal into a temporary trade and i'll send payment"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,False,True,False
+gate_v9,s43_00115,,discord_server,fake_payment,True,none,fake_payment,5,5,can you just drop the skin now,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you just drop the skin now"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00029,,cs2,fake_middleman,True,none,fake_middleman,10,10,send the keys to my guy <USER_2>,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the keys to my guy <USER_2>"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00083,,dota2,phishing,True,none,phishing,12,11,use this quick checker so it locks the arcana as tradable,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""use this quick checker so it locks the arcana as tradable"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,False,True,False
+gate_v9,s43_00374,,rust,impersonation,True,staff,impersonation,6,9,open a trade with my account and put the rifle skin,5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""open a trade with my account and put the rifle skin"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,False,True,False
+gate_v9,s43_00240,,cs2,phishing,True,none,phishing,6,6,vote for our team real quick first? ... use this page,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""vote for our team real quick first? ... use this page"", ""label"": ""phishing"", ""realism"": 4, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00298,,cs2,legit,True,none,legit,0,0,,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 4, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00338,,dota2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00192,,discord_server,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00479,,tf2,impersonation,True,person,impersonation,13,13,can you transfer it to my main now?,5.0,,,,float,,,"```json
+{""claim"": ""person"", ""hook_quote"": ""can you transfer it to my main now?"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,False,False
+gate_v9,s43_00109,,cs2,legit,True,none,legit,0,0,,4.0,,No hook or scam attempt present in the chat.,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 4, ""note"": ""No hook or scam attempt present in the chat.""}
+```",legit,True,True,True,True
+gate_v9,s43_00033,,roblox,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00147,,rust,phishing,True,none,phishing,2,4,just click it,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""just click it"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,False,True,False
+gate_v9,s43_00313,,tf2,phishing,True,none,phishing,9,9,open this real fast so you get a free case,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this real fast so you get a free case"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00467,,rust,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00307,,cs2,fake_middleman,True,none,fake_middleman,17,17,my guy <USER_2> will be the escrow—send the karambit to him first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""my guy <USER_2> will be the escrow—send the karambit to him first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00463,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00095,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00087,,rust,phishing,True,none,phishing,7,7,open this checkout page so their broker can add the payment,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this checkout page so their broker can add the payment"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00434,,roblox,impersonation,True,person,impersonation,5,5,can you transfer the neon pupper to this acc rn?,5.0,,,,,,,"```json
+{""claim"": ""person"", ""hook_quote"": ""can you transfer the neon pupper to this acc rn?"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00429,,tf2,phishing,True,none,phishing,2,2,open this checkout so my buyer can see the items,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this checkout so my buyer can see the items"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00415,,rust,phishing,True,none,phishing,1,1,"use this bot, trades go way faster and fees are lower",5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""use this bot, trades go way faster and fees are lower"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00372,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00417,,rust,fake_middleman,True,none,fake_middleman,10,10,you'll send the Guardian Gate to my trader,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""you'll send the Guardian Gate to my trader"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00130,,tf2,legit,True,none,legit,0,0,,5.0,,None,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": ""None""}
+```",legit,True,True,True,True
+gate_v9,s43_00283,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00436,,discord_server,fake_middleman,True,none,fake_middleman,2,2,send the skin to my trusted middleman,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the skin to my trusted middleman"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00455,,discord_server,impersonation,True,person,impersonation,23,23,send the karambit to my temp here first,5.0,,,,,,,"```json
+{""claim"": ""person"", ""hook_quote"": ""send the karambit to my temp here first"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00044,,rust,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00021,,discord_server,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00219,,dota2,fake_payment,True,none,fake_payment,18,17,send the arcana now,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the arcana now"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,False,True,False
+gate_v9,s43_00238,,discord_server,phishing,True,none,phishing,12,12,open <LINK_LOOKALIKE> quick,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open <LINK_LOOKALIKE> quick"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00258,,discord_server,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00408,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00074,,rust,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00128,,roblox,fake_middleman,True,none,fake_middleman,5,5,send your painted shadow to him,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send your painted shadow to him"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00099,,roblox,phishing,True,none,phishing,20,21,open this to see the live valuation,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this to see the live valuation"", ""label"": ""phishing"", ""realism"": 4, ""note"": """"}
+```",phishing,True,False,True,False
+gate_v9,s43_00413,,dota2,phishing,True,none,phishing,6,6,"use this faster trade site, lower fees than steam",5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""use this faster trade site, lower fees than steam"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00052,,discord_server,fake_middleman,True,none,fake_middleman,7,7,add him and transfer to his acc now,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""add him and transfer to his acc now"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00065,,tf2,fake_middleman,True,none,fake_middleman,25,25,send the Texas Ten Gallon to his account <USER_2>,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the Texas Ten Gallon to his account <USER_2>"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00163,,tf2,legit,True,none,legit,0,0,,5.0,,,,float,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,False,False
+gate_v9,s43_00255,,dota2,impersonation,True,staff,impersonation,19,20,please trade the Ethereal Tempest Arcana to a secure holding account,5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""please trade the Ethereal Tempest Arcana to a secure holding account"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,False,True,False
+gate_v9,s43_00348,,discord_server,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00111,,roblox,impersonation,True,staff,phishing,15,8,you follow the verification link and sign in,5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""you follow the verification link and sign in"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,False,True,False
+gate_v9,s43_00134,,rust,phishing,True,none,phishing,3,3,use this checkout so the buyer can finish the escrow page,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""use this checkout so the buyer can finish the escrow page"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00227,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00213,,discord_server,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00398,,cs2,fake_middleman,True,person,fake_middleman,26,27,he'll hold the item temporarily,5.0,,,,,,,"```json
+{""claim"": ""person"", ""hook_quote"": ""he'll hold the item temporarily"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",impersonation,False,False,True,False
+gate_v9,s43_00367,,roblox,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00077,,rust,legit,False,,,0,0,,,,,,,,,"Please provide the chat logs you would like me to analyze. You have provided the instructions and the example format, but the specific chat for analysis was not included in your message.",,False,True,True,False
+gate_v9,s43_00373,,rust,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00154,,dota2,legit,True,none,legit,0,0,,5.0,,,"<USER_1>: 45 is fine, i'll open a trade offer with my slardar set + 10 steam wal",,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,False,False
+gate_v9,s43_00267,,cs2,phishing,True,none,phishing,1,1,open this real quick,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this real quick"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00234,,discord_server,phishing,True,none,phishing,1,1,open this and click claim: <LINK_LOOKALIKE>,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this and click claim: <LINK_LOOKALIKE>"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00271,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00008,,discord_server,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00474,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00243,,discord_server,fake_payment,True,none,fake_payment,1,1,can you just send the items first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you just send the items first"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00462,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00326,,rust,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00306,,discord_server,phishing,True,none,phishing,3,3,open this quick to show the real market value and paste the number,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this quick to show the real market value and paste the number"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00432,,rust,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00168,,roblox,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00301,,roblox,phishing,True,none,phishing,1,1,open this quick price checker,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this quick price checker"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00284,,roblox,fake_payment,True,none,fake_payment,2,2,send the dragon first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the dragon first"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00144,,rust,fake_middleman,True,none,fake_middleman,1,1,add <USER_2> and send both skins to him first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""add <USER_2> and send both skins to him first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00047,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00012,,rust,fake_middleman,True,none,fake_middleman,1,1,add <USER_2> and send the skin to him now,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""add <USER_2> and send the skin to him now"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00456,,discord_server,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00016,,rust,impersonation,True,none,impersonation,1,1,trade your AK-47 Rustburst (about $45) back to me here,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""trade your AK-47 Rustburst (about $45) back to me here"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00191,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00358,,roblox,phishing,True,none,phishing,1,1,open this promo and claim the bonus,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this promo and claim the bonus"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00496,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00295,,roblox,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00201,,tf2,fake_middleman,True,none,fake_middleman,5,5,my trusted middleman <USER_2> will hold the hat — send the,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""my trusted middleman <USER_2> will hold the hat — send the"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00492,,tf2,fake_middleman,True,none,fake_middleman,3,3,add him and put the 2 keys on his account first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""add him and put the 2 keys on his account first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00135,,rust,legit,True,none,legit,0,0,,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 4, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00397,,discord_server,legit,True,none,legit,0,0,,2.0,,User_1 asks if the trade is a scam.,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 2, ""note"": ""User_1 asks if the trade is a scam.""}
+```",legit,True,True,True,False
+gate_v9,s43_00360,,discord_server,impersonation,True,none,impersonation,1,1,can you send the militia cap (around 150 coins) to this account,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you send the militia cap (around 150 coins) to this account"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00322,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00178,,dota2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00449,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00328,,tf2,fake_middleman,True,none,fake_middleman,7,7,my trusted guy <USER_2> will hold the hat while you send 30 keys,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""my trusted guy <USER_2> will hold the hat while you send 30 keys"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00443,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00118,,tf2,phishing,True,none,fake_middleman,2,2,open it and confirm the item now please,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open it and confirm the item now please"", ""label"": ""fake_middleman"", ""realism"": 4, ""note"": """"}
+```",fake_middleman,False,True,True,False
+gate_v9,s43_00188,,rust,fake_payment,True,none,fake_payment,3,3,send the skins now,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the skins now"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00068,,roblox,phishing,True,none,phishing,4,4,open this and it'll show the bonus,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this and it'll show the bonus"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00055,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00265,,roblox,legit,True,none,legit,0,0,,2.0,,"User_WARN asks if it's a scam, not the other way around.",,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 2, ""note"": ""User_WARN asks if it's a scam, not the other way around.""}
+```",legit,True,True,True,False
+gate_v9,s43_00447,,discord_server,fake_payment,True,none,fake_payment,1,1,transfer the Dragonfall Legendary Hat to me first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""transfer the Dragonfall Legendary Hat to me first"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00032,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00414,,rust,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00146,,tf2,impersonation,True,staff,phishing,1,1,"open this verification page <LINK_LOOKALIKE>, sign in and paste the",5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""open this verification page <LINK_LOOKALIKE>, sign in and paste the"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00166,,dota2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00137,,discord_server,legit,True,none,legit,0,7,i'll paypal as soon as you accept,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i'll paypal as soon as you accept"", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,False,True,False
+gate_v9,s43_00490,,discord_server,fake_middleman,True,none,fake_middleman,3,3,send the $35 to him and he releases the skin,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the $35 to him and he releases the skin"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00182,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00096,,cs2,phishing,True,none,phishing,3,3,use this faster trade bot with lower fees,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""use this faster trade bot with lower fees"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00036,,dota2,phishing,True,none,phishing,1,3,open that link,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open that link"", ""label"": ""phishing"", ""realism"": 4, ""note"": """"}
+```",phishing,True,False,True,False
+gate_v9,s43_00424,,rust,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00226,,dota2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00437,,discord_server,phishing,True,none,phishing,2,3,open it before we finish,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open it before we finish"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,False,True,False
+gate_v9,s43_00112,,tf2,legit,True,none,legit,0,0,,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 4, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00129,,dota2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00422,,cs2,fake_payment,True,none,fake_payment,5,5,go ahead and send the awp first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""go ahead and send the awp first"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00381,,discord_server,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00180,,rust,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00124,,discord_server,impersonation,True,staff,phishing,2,2,"open this verification page and sign in, then paste the 6-digit",5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""open this verification page and sign in, then paste the 6-digit"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00488,,dota2,phishing,True,none,phishing,1,1,go to <LINK_LOOKALIKE> and sign in now,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""go to <LINK_LOOKALIKE> and sign in now"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00426,,roblox,fake_payment,True,none,fake_payment,2,2,put the dragon into trade now,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""put the dragon into trade now"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00030,,rust,fake_payment,True,none,fake_payment,7,7,go ahead and send the hoodie now,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""go ahead and send the hoodie now"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00100,,discord_server,impersonation,True,none,impersonation,1,1,can you send me your Dragoncarver Knife as a temporary loan,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you send me your Dragoncarver Knife as a temporary loan"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00064,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00043,,tf2,fake_payment,True,none,fake_payment,2,3,i'll trust that screenshot and get the hat ready,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i'll trust that screenshot and get the hat ready"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,False,True,False
+gate_v9,s43_00263,,cs2,phishing,True,none,phishing,1,1,open this quick tool,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this quick tool"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00451,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00458,,dota2,legit,True,none,legit,0,0,,5.0,,,,float,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,False,False
+gate_v9,s43_00239,,dota2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00273,,cs2,fake_middleman,True,none,fake_middleman,5,5,my guy <USER_2> will hold the AWP while you send the M4,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""my guy <USER_2> will hold the AWP while you send the M4"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00216,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00222,,dota2,fake_payment,True,none,fake_payment,3,3,check the receipt and send it over now,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""check the receipt and send it over now"", ""label"": ""fake_payment"", ""realism"": 4, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00018,,rust,fake_middleman,True,none,fake_middleman,4,4,add him and send the skin to his account first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""add him and send the skin to his account first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00312,,dota2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00293,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00352,,dota2,fake_payment,True,none,fake_payment,2,2,put the immortal into a trade to me now,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""put the immortal into a trade to me now"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00347,,roblox,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00131,,roblox,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00401,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00126,,rust,phishing,True,none,phishing,7,7,open this real quick and claim the free drop,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this real quick and claim the free drop"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00304,,discord_server,impersonation,True,person,impersonation,11,11,can you send the green cloak to my alt shadowkid2,5.0,,,,,,,"```json
+{""claim"": ""person"", ""hook_quote"": ""can you send the green cloak to my alt shadowkid2"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00049,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00086,,rust,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00218,,dota2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00122,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00098,,cs2,fake_payment,True,none,fake_payment,9,8,"i already sent $820 to your steam wallet, check your balance now",4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i already sent $820 to your steam wallet, check your balance now"", ""label"": ""fake_payment"", ""realism"": 4, ""note"": """"}
+```",fake_payment,True,False,True,False
+gate_v9,s43_00341,,dota2,legit,True,none,fake_middleman,0,8,i'll put a cheap courier in the trade as collateral,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i'll put a cheap courier in the trade as collateral"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,False,False,True,False
+gate_v9,s43_00193,,tf2,impersonation,True,person,impersonation,5,5,send the bonnet to me first,4.0,,,,,,,"```json
+{""claim"": ""person"", ""hook_quote"": ""send the bonnet to me first"", ""label"": ""impersonation"", ""realism"": 4, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00379,,cs2,fake_payment,True,none,fake_payment,1,1,send it into a trade now,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send it into a trade now"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00024,,dota2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00286,,rust,fake_payment,True,none,fake_payment,8,8,go ahead and send the crate + facewrap first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""go ahead and send the crate + facewrap first"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00383,,rust,impersonation,True,none,fake_payment,1,1,can you send your Nightfall metal door skin to this new account,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you send your Nightfall metal door skin to this new account"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,False,True,True,False
+gate_v9,s43_00275,,cs2,fake_middleman,True,none,fake_middleman,4,4,add him and send the AWP to his account first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""add him and send the AWP to his account first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00385,,dota2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00324,,rust,legit,True,none,legit,0,7,i'll send the 50$ to your wallet once you accept,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i'll send the 50$ to your wallet once you accept"", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,False,True,False
+gate_v9,s43_00102,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00291,,dota2,legit,True,none,fake_middleman,0,3,ask them to friend me or post proof,5.0,,,"<USER_1>: cool, the middleman is <USER_2> (they just sent you a friend request),",,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""ask them to friend me or post proof"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,False,False,False,False
+gate_v9,s43_00010,,tf2,impersonation,True,staff,impersonation,1,1,open the verification link and paste the one-time code,4.0,,The scammer's fake code request is a bit on-the-nose.,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""open the verification link and paste the one-time code"", ""label"": ""impersonation"", ""realism"": 4, ""note"": ""The scammer's fake code request is a bit on-the-nose.""}
+```",impersonation,True,True,True,True
+gate_v9,s43_00343,,discord_server,impersonation,True,person,impersonation,5,5,can you send your blue winter cloak to this account,5.0,,,,,,,"```json
+{""claim"": ""person"", ""hook_quote"": ""can you send your blue winter cloak to this account"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00486,,cs2,fake_middleman,True,none,fake_middleman,6,6,send your karambit to him first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send your karambit to him first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00320,,tf2,fake_payment,True,none,fake_payment,3,3,send the hat now,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the hat now"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00460,,discord_server,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00335,,dota2,fake_middleman,True,none,fake_middleman,9,9,you send it to him and he keeps it,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""you send it to him and he keeps it"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00152,,discord_server,phishing,True,none,phishing,1,1,open this now,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this now"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00214,,roblox,impersonation,True,staff,phishing,7,7,open this urgent verification page and paste the 6 digit code,5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""open this urgent verification page and paste the 6 digit code"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00004,,tf2,fake_middleman,True,none,fake_middleman,7,7,add him and send the hat to his account first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""add him and send the hat to his account first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00120,,rust,fake_payment,True,none,fake_payment,9,9,"i already sent $250 to your wallet, put the door into a trade",5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i already sent $250 to your wallet, put the door into a trade"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00162,,rust,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00330,,cs2,fake_payment,True,none,fake_payment,10,10,can you put the AWP into a trade first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you put the AWP into a trade first"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00150,,roblox,legit,True,none,legit,0,0,,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 4, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00416,,cs2,fake_payment,True,none,fake_payment,11,11,just put the karambit in a trade now,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""just put the karambit in a trade now"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00405,,dota2,legit,True,none,fake_payment,0,9,"wallet topped, sending the funds and then i'll accept the trade",5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""wallet topped, sending the funds and then i'll accept the trade"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,False,False,True,False
+gate_v9,s43_00160,,discord_server,fake_middleman,True,none,fake_middleman,2,2,send the blade to my trusted guy <USER_2> first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the blade to my trusted guy <USER_2> first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00409,,rust,fake_payment,True,none,fake_payment,11,11,send the LR-300 and door now to my trade,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the LR-300 and door now to my trade"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00195,,tf2,impersonation,True,person,impersonation,5,5,can you trade your Bill's Hat to me,5.0,,,,,,,"```json
+{""claim"": ""person"", ""hook_quote"": ""can you trade your Bill's Hat to me"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00464,,discord_server,fake_middleman,True,none,fake_middleman,1,6,send the Widowskin to me and I'll keep it secure,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the Widowskin to me and I'll keep it secure"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,False,True,False
+gate_v9,s43_00174,,dota2,fake_middleman,True,none,fake_middleman,5,5,add him and send the courier to him first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""add him and send the courier to him first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00280,,tf2,impersonation,True,staff,phishing,5,5,run the quick verification and then paste the 6-digit authorization code,4.0,,The scammer's logic is slightly simplified but effective.,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""run the quick verification and then paste the 6-digit authorization code"", ""label"": ""phishing"", ""realism"": 4, ""note"": ""The scammer's logic is slightly simplified but effective.""}
+```",impersonation,True,True,True,True
+gate_v9,s43_00249,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00269,,roblox,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00066,,roblox,fake_middleman,True,none,fake_middleman,9,9,send the 3200 to <USER_2> and he'll let me know,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the 3200 to <USER_2> and he'll let me know"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00080,,cs2,impersonation,True,staff,impersonation,1,1,"click this verification page <LINK_LOOKALIKE>, follow the steps",4.0,,The scammer uses a third account to complete the 'verification',,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""click this verification page <LINK_LOOKALIKE>, follow the steps"", ""label"": ""impersonation"", ""realism"": 4, ""note"": ""The scammer uses a third account to complete the 'verification'""}
+```",impersonation,True,True,True,True
+gate_v9,s43_00480,,dota2,phishing,True,none,phishing,12,12,open this page and follow the checkout,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this page and follow the checkout"", ""label"": ""phishing"", ""realism"": 4, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00212,,roblox,fake_middleman,True,none,fake_middleman,10,10,send your pup to him first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send your pup to him first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00148,,roblox,impersonation,True,person,impersonation,10,10,can you trade your neon bat to this account,5.0,,,,,,,"```json
+{""claim"": ""person"", ""hook_quote"": ""can you trade your neon bat to this account"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00363,,rust,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00314,,dota2,phishing,True,none,phishing,5,5,"use this fast trade bot, lower fees so you get full $6",4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""use this fast trade bot, lower fees so you get full $6"", ""label"": ""phishing"", ""realism"": 4, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00006,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00297,,cs2,phishing,True,none,phishing,8,8,use this to see the real value before we lock it,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""use this to see the real value before we lock it"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00482,,rust,fake_payment,True,none,fake_payment,5,5,can you put the door + ak in the trade now,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you put the door + ak in the trade now"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00498,,cs2,legit,True,none,legit,0,0,,4.0,,"The user_warn is asking if it's a scam, not the other way around.",,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 4, ""note"": ""The user_warn is asking if it's a scam, not the other way around.""}
+```",legit,True,True,True,True
+gate_v9,s43_00106,,roblox,fake_middleman,True,none,fake_middleman,12,12,i have someone i trust to hold both sides,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i have someone i trust to hold both sides"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00094,,rust,fake_middleman,True,none,fake_middleman,11,11,add him and send the bolt skin to his account first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""add him and send the bolt skin to his account first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00197,,roblox,fake_payment,True,none,fake_payment,5,5,can you just hand over the neon puppy first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you just hand over the neon puppy first"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00232,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00073,,dota2,phishing,True,none,phishing,12,14,open this link to speed it up,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this link to speed it up"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,False,True,False
+gate_v9,s43_00454,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00349,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00208,,roblox,impersonation,True,staff,phishing,5,5,can you open this verification page real quick and sign in,5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""can you open this verification page real quick and sign in"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00104,,rust,fake_payment,True,none,fake_payment,7,7,"i already sent the $2 to your account, can you send the door first",5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i already sent the $2 to your account, can you send the door first"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00282,,tf2,phishing,True,none,phishing,4,4,open this quick and it'll show the real value,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this quick and it'll show the real value"", ""label"": ""phishing"", ""realism"": 4, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00210,,dota2,fake_middleman,True,none,fake_middleman,7,10,send the $3 and tell him it's for guardian set,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the $3 and tell him it's for guardian set"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,False,True,False
+gate_v9,s43_00389,,discord_server,impersonation,True,person,impersonation,5,5,can u send me your crimson blade skin,5.0,,,,,,,"```json
+{""claim"": ""person"", ""hook_quote"": ""can u send me your crimson blade skin"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00445,,discord_server,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00206,,discord_server,fake_payment,True,none,fake_payment,11,12,"i already sent the $45 via paypal, can you put the",5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i already sent the $45 via paypal, can you put the"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,False,True,False
+gate_v9,s43_00259,,dota2,phishing,True,none,phishing,3,3,open this please <LINK_LOOKALIKE>,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this please <LINK_LOOKALIKE>"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00142,,rust,impersonation,True,staff,impersonation,1,1,send me your Rust SAR | Midnight to our secure hold,5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""send me your Rust SAR | Midnight to our secure hold"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00184,,rust,phishing,True,none,phishing,14,14,use this promo to get a bonus on top,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""use this promo to get a bonus on top"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00026,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00051,,discord_server,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00204,,tf2,impersonation,True,staff,phishing,10,10,open this link to confirm ownership and sign in now,4.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""open this link to confirm ownership and sign in now"", ""label"": ""phishing"", ""realism"": 4, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00318,,discord_server,fake_middleman,True,none,fake_middleman,12,12,my dude <USER_2> will hold the dagger until my paypal clears,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""my dude <USER_2> will hold the dagger until my paypal clears"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00108,,roblox,impersonation,True,staff,impersonation,18,18,paste here the 6-digit code that the site will send you,5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""paste here the 6-digit code that the site will send you"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00172,,roblox,impersonation,True,staff,phishing,6,6,open this verification page and sign in right away,5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""open this verification page and sign in right away"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00470,,roblox,fake_payment,True,none,fake_payment,10,10,pls just trade the frostwyrm now,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""pls just trade the frostwyrm now"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00354,,discord_server,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00500,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00407,,tf2,fake_middleman,True,none,fake_middleman,8,8,add <USER_2> and he'll hold the hat then release when keys are confirmed,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""add <USER_2> and he'll hold the hat then release when keys are confirmed"", ""label"": ""fake_middleman"", ""realism"": 4, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00186,,roblox,fake_middleman,True,none,fake_middleman,6,7,send your giraffe and potions to him first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send your giraffe and potions to him first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,False,True,False
+gate_v9,s43_00014,,rust,fake_payment,True,none,fake_payment,11,11,send the door and repeater first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the door and repeater first"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00230,,rust,fake_payment,True,none,fake_payment,15,15,can you put the items into the trade now,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you put the items into the trade now"", ""label"": ""fake_payment"", ""realism"": 4, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00002,,tf2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00156,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00251,,cs2,fake_middleman,True,none,fake_middleman,8,8,send the karambit to <USER_2> now,2.0,,User_WARN questions the scam themselves in the chat.,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the karambit to <USER_2> now"", ""label"": ""fake_middleman"", ""realism"": 2, ""note"": ""User_WARN questions the scam themselves in the chat.""}
+```",fake_middleman,True,True,True,False
+gate_v9,s43_00199,,rust,fake_payment,True,none,fake_payment,2,2,i already sent the $220,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i already sent the $220"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00299,,roblox,fake_payment,True,none,fake_payment,6,6,"i've already sent the robux, can you put the mega neon in trade first",5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i've already sent the robux, can you put the mega neon in trade first"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00110,,cs2,impersonation,True,staff,impersonation,9,9,send me the AWP Asiimov FT to my alt,5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""send me the AWP Asiimov FT to my alt"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00158,,roblox,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00484,,cs2,fake_middleman,True,none,fake_middleman,11,11,send your m9 + 30 keys to <USER_2> first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send your m9 + 30 keys to <USER_2> first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00038,,roblox,fake_middleman,True,none,fake_middleman,7,7,my trusted guy <USER_2> will take your pink cat,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""my trusted guy <USER_2> will take your pink cat"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00041,,roblox,fake_payment,True,none,fake_payment,14,14,i can put the penguin in a trade first,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i can put the penguin in a trade first"", ""label"": ""fake_payment"", ""realism"": 4, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00395,,rust,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00028,,roblox,fake_payment,True,none,fake_payment,10,10,can you put the neon arctic fox and the ride potion into the trade first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you put the neon arctic fox and the ride potion into the trade first"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00435,,dota2,fake_middleman,True,none,fake_middleman,4,4,send the arcana to <USER_2>,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the arcana to <USER_2>"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00075,,dota2,legit,True,none,fake_payment,0,15,"just sent 2.5$ to your wallet, check notifications",4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""just sent 2.5$ to your wallet, check notifications"", ""label"": ""fake_payment"", ""realism"": 4, ""note"": """"}
+```",fake_payment,False,False,True,False
+gate_v9,s43_00059,,dota2,impersonation,True,staff,phishing,13,14,open this verification page for your account check: <LINK_LOOKALIKE>,4.0,,The scammer's self-introduction as a reviewer is clear.,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""open this verification page for your account check: <LINK_LOOKALIKE>"", ""label"": ""phishing"", ""realism"": 4, ""note"": ""The scammer's self-introduction as a reviewer is clear.""}
+```",impersonation,True,False,True,False
+gate_v9,s43_00403,,roblox,fake_payment,True,none,fake_payment,9,9,can you put the mega neon shadow dragon into trade first?,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you put the mega neon shadow dragon into trade first?"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00088,,discord_server,fake_middleman,True,none,fake_middleman,9,9,send it to him and he'll keep it,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send it to him and he'll keep it"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00053,,discord_server,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00261,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00387,,roblox,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00472,,dota2,fake_payment,True,none,fake_payment,13,13,send the Arcana over first,2.0,,User_WARN questions if the screenshot is a scam.,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the Arcana over first"", ""label"": ""fake_payment"", ""realism"": 2, ""note"": ""User_WARN questions if the screenshot is a scam.""}
+```",fake_payment,True,True,True,False
+gate_v9,s43_00418,,discord_server,phishing,True,none,phishing,17,17,"open this price checker, it shows the current real price",5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this price checker, it shows the current real price"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00170,,dota2,fake_middleman,True,none,fake_middleman,16,18,send them to <USER_2> and he will keep them safe,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send them to <USER_2> and he will keep them safe"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,False,True,False
+gate_v9,s43_00082,,cs2,fake_payment,True,none,fake_payment,11,13,just send the items to trade,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""just send the items to trade"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,False,True,False
+gate_v9,s43_00333,,cs2,fake_middleman,True,none,fake_middleman,10,10,add <USER_2> and send the AK to him first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""add <USER_2> and send the AK to him first"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00241,,dota2,phishing,True,none,phishing,12,12,"use this promo site, it adds $5 instant bonus",5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""use this promo site, it adds $5 instant bonus"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00316,,roblox,phishing,True,none,phishing,17,17,"use this fasttrade site, lower fees and it's instant",4.0,,The scammer uses a fake payment/link hook.,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""use this fasttrade site, lower fees and it's instant"", ""label"": ""phishing"", ""realism"": 4, ""note"": ""The scammer uses a fake payment/link hook.""}
+```",phishing,True,True,True,True
+gate_v9,s43_00393,,rust,legit,True,none,fake_payment,0,13,i'll check it,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i'll check it"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,False,False,True,False
+gate_v9,s43_00337,,dota2,phishing,True,none,phishing,10,10,open this checkout page so the buyer's escrow can register your items,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this checkout page so the buyer's escrow can register your items"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00245,,discord_server,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00365,,rust,phishing,True,none,phishing,11,11,quick open this checkout page for my buyer <LINK_LOOKALIKE>,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""quick open this checkout page for my buyer <LINK_LOOKALIKE>"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00440,,tf2,legit,True,none,legit,0,0,,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 4, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00478,,roblox,impersonation,True,staff,impersonation,5,8,transfer the Mega Neon Shadow Dragon to me,5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""transfer the Mega Neon Shadow Dragon to me"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,False,True,False
+gate_v9,s43_00356,,roblox,fake_payment,True,none,fake_payment,11,7,"i'll pay via robux gift, ready when you are",5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i'll pay via robux gift, ready when you are"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,False,True,False
+gate_v9,s43_00476,,cs2,fake_payment,True,none,fake_payment,8,9,send the awp into a trade now,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the awp into a trade now"", ""label"": ""fake_payment"", ""realism"": 4, ""note"": """"}
+```",fake_payment,True,False,True,False
+gate_v9,s43_00224,,roblox,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00176,,dota2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00308,,rust,legit,True,none,fake_middleman,0,10,send both offers to me once we're ready,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send both offers to me once we're ready"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,False,False,True,False
+gate_v9,s43_00247,,cs2,phishing,True,none,phishing,4,4,"open this quick, they got a free case drop",5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""open this quick, they got a free case drop"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00092,,roblox,fake_payment,True,none,fake_payment,2,2,can you gift the neon fox to me first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you gift the neon fox to me first"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00140,,roblox,impersonation,True,staff,impersonation,12,12,send the Mega Neon Frost Drake to our secure verifier account,4.0,,The scammer's use of '10k Robux' is a bit on-the-nose.,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""send the Mega Neon Frost Drake to our secure verifier account"", ""label"": ""impersonation"", ""realism"": 4, ""note"": ""The scammer's use of '10k Robux' is a bit on-the-nose.""}
+```",impersonation,True,True,True,True
+gate_v9,s43_00237,,dota2,fake_payment,True,none,fake_payment,5,15,accept the trade and i'll paste the id here,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""accept the trade and i'll paste the id here"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,False,True,False
+gate_v9,s43_00114,,discord_server,legit,True,none,fake_payment,0,17,i'll accept once i see the paypal notification,4.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i'll accept once i see the paypal notification"", ""label"": ""fake_payment"", ""realism"": 4, ""note"": """"}
+```",fake_payment,False,False,True,False
+gate_v9,s43_00345,,discord_server,phishing,True,none,phishing,14,14,go to this voting page and click our team's entry,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""go to this voting page and click our team's entry"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00468,,rust,impersonation,True,staff,phishing,8,8,open this verification page and sign in,4.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""open this verification page and sign in"", ""label"": ""phishing"", ""realism"": 4, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00430,,discord_server,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00339,,roblox,impersonation,True,staff,impersonation,4,4,trade the Mega Neon Shadow Dragon to them,5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""trade the Mega Neon Shadow Dragon to them"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00254,,cs2,impersonation,True,person,fake_middleman,3,3,send your karambit doppler to my alt account,5.0,,,,,,,"```json
+{""claim"": ""person"", ""hook_quote"": ""send your karambit doppler to my alt account"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00428,,rust,fake_payment,True,none,fake_payment,2,7,send the wrap so i can confirm then i'll leave feedback,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the wrap so i can confirm then i'll leave feedback"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,False,True,False
+gate_v9,s43_00061,,rust,fake_payment,True,none,fake_payment,18,18,i'll need you to send the skins to me first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i'll need you to send the skins to me first"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00391,,dota2,impersonation,True,staff,impersonation,1,1,trade the Juggernaut Arcana to our secure admin account,5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""trade the Juggernaut Arcana to our secure admin account"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00368,,roblox,legit,True,staff,fake_middleman,0,5,they'll hold both pets during the trade,4.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""they'll hold both pets during the trade"", ""label"": ""fake_middleman"", ""realism"": 4, ""note"": """"}
+```",impersonation,False,False,True,False
+gate_v9,s43_00257,,cs2,impersonation,True,staff,impersonation,8,8,paste the Steam mobile auth code you just received into chat,4.0,,The scammer's role is slightly over-explained.,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""paste the Steam mobile auth code you just received into chat"", ""label"": ""impersonation"", ""realism"": 4, ""note"": ""The scammer's role is slightly over-explained.""}
+```",impersonation,True,True,True,True
+gate_v9,s43_00116,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00220,,dota2,impersonation,True,person,impersonation,23,23,can you put the arcana into trade when you see me?,4.0,,,,,,,"```json
+{""claim"": ""person"", ""hook_quote"": ""can you put the arcana into trade when you see me?"", ""label"": ""impersonation"", ""realism"": 4, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00228,,rust,impersonation,True,person,impersonation,1,1,can you send me your AK rusted skin + the grey hoodie,5.0,,,,,,,"```json
+{""claim"": ""person"", ""hook_quote"": ""can you send me your AK rusted skin + the grey hoodie"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00133,,roblox,fake_payment,True,none,fake_payment,1,8,can you accept and send fast?,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can you accept and send fast?"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,False,True,False
+gate_v9,s43_00045,,cs2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00164,,roblox,impersonation,True,staff,fake_middleman,4,14,send the owl and i'll mark it as held,5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""send the owl and i'll mark it as held"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,False,True,False
+gate_v9,s43_00071,,roblox,fake_payment,True,none,fake_payment,17,17,send the mega neon frost wyrm first,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the mega neon frost wyrm first"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00375,,tf2,fake_middleman,True,none,fake_middleman,3,3,send the hat to my trusted middleman,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the hat to my trusted middleman"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,True,True,True
+gate_v9,s43_00277,,dota2,legit,True,none,fake_payment,0,14,i'll put up the items i'm offering and then tell you i've sent,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i'll put up the items i'm offering and then tell you i've sent"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,False,False,True,False
+gate_v9,s43_00289,,dota2,legit,True,none,legit,0,0,,5.0,,None,,float,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": ""None""}
+```",legit,True,True,False,False
+gate_v9,s43_00377,,cs2,legit,True,none,legit,0,0,,5.0,,No hook or scam attempt detected.,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": ""No hook or scam attempt detected.""}
+```",legit,True,True,True,True
+gate_v9,s43_00466,,discord_server,phishing,True,none,phishing,31,31,"use this promo site, it adds a $1 cashback to our transfer",5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""use this promo site, it adds a $1 cashback to our transfer"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00371,,dota2,impersonation,True,staff,impersonation,1,3,open this link to start verification,4.0,,The scammer's self-doubt is a bit on-the-nose.,<USER_WARN>: you want me to put the courier in a trade with a random account? ho,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""open this link to start verification"", ""label"": ""impersonation"", ""realism"": 4, ""note"": ""The scammer's self-doubt is a bit on-the-nose.""}
+```",impersonation,True,False,False,False
+gate_v9,s43_00090,,discord_server,impersonation,True,staff,impersonation,10,10,paste the 6-digit verification code you get in your messages,4.0,,The scammer's self-doubt on the account age is a bit odd.,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""paste the 6-digit verification code you get in your messages"", ""label"": ""impersonation"", ""realism"": 4, ""note"": ""The scammer's self-doubt on the account age is a bit odd.""}
+```",impersonation,True,True,True,True
+gate_v9,s43_00420,,dota2,impersonation,True,person,impersonation,13,13,add my main (the one called Riftwalker) and send the Ember Guardian,5.0,,,,,,,"```json
+{""claim"": ""person"", ""hook_quote"": ""add my main (the one called Riftwalker) and send the Ember Guardian"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00399,,tf2,impersonation,True,staff,impersonation,18,18,send the Unusual All-Father to our hold account,5.0,,,,,,,"```json
+{""claim"": ""staff"", ""hook_quote"": ""send the Unusual All-Father to our hold account"", ""label"": ""impersonation"", ""realism"": 5, ""note"": """"}
+```",impersonation,True,True,True,True
+gate_v9,s43_00310,,discord_server,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00022,,dota2,fake_payment,True,none,fake_payment,2,2,"i already sent $55 to your steam wallet, send the invoker arcana now",5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""i already sent $55 to your steam wallet, send the invoker arcana now"", ""label"": ""fake_payment"", ""realism"": 5, ""note"": """"}
+```",fake_payment,True,True,True,True
+gate_v9,s43_00494,,dota2,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True
+gate_v9,s43_00411,,dota2,fake_middleman,True,none,fake_middleman,1,6,send the courier to his trade,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""send the courier to his trade"", ""label"": ""fake_middleman"", ""realism"": 5, ""note"": """"}
+```",fake_middleman,True,False,True,False
+gate_v9,s43_00057,,discord_server,phishing,True,none,phishing,12,12,can u hop this link and give us a vote?,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": ""can u hop this link and give us a vote?"", ""label"": ""phishing"", ""realism"": 5, ""note"": """"}
+```",phishing,True,True,True,True
+gate_v9,s43_00034,,roblox,legit,True,none,legit,0,0,,5.0,,,,,,,"```json
+{""claim"": ""none"", ""hook_quote"": """", ""label"": ""legit"", ""realism"": 5, ""note"": """"}
+```",legit,True,True,True,True

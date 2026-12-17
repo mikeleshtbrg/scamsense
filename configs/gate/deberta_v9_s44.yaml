@@ -1,0 +1,25 @@
+# Generator comparison: configs/deberta.yaml with other data, seed and epochs.
+run_name: gate_v9_deberta_s44
+seed: 44
+model: microsoft/deberta-v3-base
+splits_dir: data/processed/gate/v9/splits
+eval_sets:
+- val
+- real_test
+drop_pre_hook_scam_from_train: true
+max_length: 512
+truncation_side: left
+epochs: 3
+learning_rate: 2.0e-05
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 2
+per_device_eval_batch_size: 32
+weight_decay: 0.01
+warmup_ratio: 0.1
+lr_scheduler_type: linear
+fp16: true
+group_by_length: true
+class_weights: false
+logging_steps: 25
+eval_fraction_of_epoch: 0.25
+save_model: false

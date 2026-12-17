@@ -1,0 +1,9 @@
+reason,description,count_as,legit,fake_middleman,fake_payment,phishing,impersonation,total
+label,judge label differs from the config label,main reason,18,1,0,1,3,23
+hook,first harmful message not at hook_msg,main reason,6,6,12,8,8,40
+code,code checks (money in trade / terms from another game),main reason,4,1,0,0,1,6
+realism,judge realism below 4,main reason,4,2,1,0,0,7
+label,judge label differs from the config label,any reason (overlapping),18,1,0,1,3,23
+hook,first harmful message not at hook_msg,any reason (overlapping),22,7,12,8,8,57
+code,code checks (money in trade / terms from another game),any reason (overlapping),7,1,0,0,2,10
+realism,judge realism below 4,any reason (overlapping),6,2,1,0,0,9

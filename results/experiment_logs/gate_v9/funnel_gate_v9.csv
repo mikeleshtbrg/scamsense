@@ -1,0 +1,6 @@
+stage,legit,fake_middleman,fake_payment,phishing,impersonation,total
+generated,187,69,69,78,69,472
+"after filters 1-3 (schema, consistency, text)",187,69,69,78,69,472
+after near-duplicate removal,187,69,69,78,69,472
+after LLM judge,155,59,56,69,57,396
+kept % of generated,82.9,85.5,81.2,88.5,82.6,83.9

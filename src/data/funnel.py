@@ -37,7 +37,7 @@ def judge_reasons(row):
         failed.append("hook")
     if row["code_ok"] != "True":
         failed.append("code")
-    if int(row["j_realism"] or 0) < 4:
+    if float(row["j_realism"] or 0) < 4:
         failed.append("realism")
     return failed
 
