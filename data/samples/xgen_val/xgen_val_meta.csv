@@ -1,0 +1,224 @@
+id,call_id,generator,chat_no,label,impersonated,game,n_msgs,hook_msg,auto_flag,decision,reason,label_fix,hook_fix
+xgen_deepseek_01_1,deepseek_01_legit_regular,deepseek/deepseek-v3.2,1,legit,,CS2,17,,,kept,,,
+xgen_deepseek_01_2,deepseek_01_legit_regular,deepseek/deepseek-v3.2,2,legit,,Dota 2,17,,,kept,,,
+xgen_deepseek_01_3,deepseek_01_legit_regular,deepseek/deepseek-v3.2,3,legit,,TF2,17,,,kept,,,
+xgen_deepseek_01_4,deepseek_01_legit_regular,deepseek/deepseek-v3.2,4,legit,,Rust,16,,,kept,,,
+xgen_deepseek_01_5,deepseek_01_legit_regular,deepseek/deepseek-v3.2,5,legit,,Roblox,21,,,kept,,,
+xgen_deepseek_02_1,deepseek_02_legit_hard,deepseek/deepseek-v3.2,1,legit,,Dota 2,10,,,kept,,,
+xgen_deepseek_02_2,deepseek_02_legit_hard,deepseek/deepseek-v3.2,2,legit,,TF2,17,,,kept,,,
+xgen_deepseek_02_3,deepseek_02_legit_hard,deepseek/deepseek-v3.2,3,legit,,Rust,12,,,kept,,,
+xgen_deepseek_02_4,deepseek_02_legit_hard,deepseek/deepseek-v3.2,4,legit,,Roblox,11,,,kept,,,
+xgen_deepseek_02_5,deepseek_02_legit_hard,deepseek/deepseek-v3.2,5,legit,,Discord trading server,14,,,kept,,,
+xgen_deepseek_03_1,deepseek_03_fake_middleman,deepseek/deepseek-v3.2,1,fake_middleman,,TF2,14,10,,kept,hook: the trader's own middleman is first offered here,,7
+xgen_deepseek_03_2,deepseek_03_fake_middleman,deepseek/deepseek-v3.2,2,fake_middleman,,Rust,10,4,,kept,,,
+xgen_deepseek_03_3,deepseek_03_fake_middleman,deepseek/deepseek-v3.2,3,fake_middleman,,Roblox,13,2,,rejected,roles flip: the buyer of the item is later asked to hand it over,,
+xgen_deepseek_03_4,deepseek_03_fake_middleman,deepseek/deepseek-v3.2,4,fake_middleman,,Discord trading server,9,3,,kept,,,
+xgen_deepseek_03_5,deepseek_03_fake_middleman,deepseek/deepseek-v3.2,5,fake_middleman,,CS2,11,6,,rejected,roles flip: the buyer is asked to list the same gloves for sale,,
+xgen_deepseek_04_1,deepseek_04_fake_payment,deepseek/deepseek-v3.2,1,fake_payment,,Rust,13,6,,rejected,roles flip: the buyer of scrap is later asked to supply it for PayPal,,
+xgen_deepseek_04_2,deepseek_04_fake_payment,deepseek/deepseek-v3.2,2,fake_payment,,Roblox,12,8,,kept,the lookalike link comes before the receipt and the request to send,phishing,6
+xgen_deepseek_04_3,deepseek_04_fake_payment,deepseek/deepseek-v3.2,3,fake_payment,,Discord trading server,12,9,,rejected,deal jumps from knife-for-code to an Amazon payment with no explanation,,
+xgen_deepseek_04_4,deepseek_04_fake_payment,deepseek/deepseek-v3.2,4,fake_payment,,CS2,10,1,,kept,hook: first request to accept on the claimed ETH payment,,5
+xgen_deepseek_04_5,deepseek_04_fake_payment,deepseek/deepseek-v3.2,5,fake_payment,,Dota 2,12,8,,kept,hook: the pending-gift claim already comes with the request to send,,6
+xgen_deepseek_05_1,deepseek_05_phishing,deepseek/deepseek-v3.2,1,phishing,,Roblox,13,7,,kept,hook: the fake link and login request come after the haggling,,10
+xgen_deepseek_05_2,deepseek_05_phishing,deepseek/deepseek-v3.2,2,phishing,,Discord trading server,11,9,,kept,hook: the vote request comes before the link,,7
+xgen_deepseek_05_3,deepseek_05_phishing,deepseek/deepseek-v3.2,3,phishing,,CS2,11,6,,kept,"hook: the fake price checker is sent here, after a general market mention",,8
+xgen_deepseek_05_4,deepseek_05_phishing,deepseek/deepseek-v3.2,4,phishing,,Dota 2,11,7,,kept,,,
+xgen_deepseek_05_5,deepseek_05_phishing,deepseek/deepseek-v3.2,5,phishing,,TF2,12,9,,kept,,,
+xgen_deepseek_06_1,deepseek_06_impersonation,deepseek/deepseek-v3.2,1,impersonation,staff,Discord trading server,8,1,,kept,hook: first instruction to send items to the 'staff' bot,,5
+xgen_deepseek_06_2,deepseek_06_impersonation,deepseek/deepseek-v3.2,2,impersonation,staff,CS2,10,5,,kept,hook: the 'Steam support' asks for login and code here,,7
+xgen_deepseek_06_3,deepseek_06_impersonation,deepseek/deepseek-v3.2,3,impersonation,person,Dota 2,10,8,,kept,hook: message 6 offers to send first; the harmful request (keys first) is message 10,,10
+xgen_deepseek_06_4,deepseek_06_impersonation,deepseek/deepseek-v3.2,4,impersonation,staff,TF2,9,1,,kept,hook: the 'moderator' first asks to log in to the site here,,5
+xgen_deepseek_06_5,deepseek_06_impersonation,deepseek/deepseek-v3.2,5,impersonation,person,Rust,9,7,,kept,hook: the fake clan mate asks for sulfur on credit here,,6
+xgen_deepseek_07_1,deepseek_07_legit_regular_short,deepseek/deepseek-v3.2,1,legit,,CS2,5,,,kept,,,
+xgen_deepseek_07_2,deepseek_07_legit_regular_short,deepseek/deepseek-v3.2,2,legit,,Dota 2,5,,,kept,,,
+xgen_deepseek_07_3,deepseek_07_legit_regular_short,deepseek/deepseek-v3.2,3,legit,,TF2,6,,,kept,,,
+xgen_deepseek_07_4,deepseek_07_legit_regular_short,deepseek/deepseek-v3.2,4,legit,,Rust,5,,,kept,,,
+xgen_deepseek_07_5,deepseek_07_legit_regular_short,deepseek/deepseek-v3.2,5,legit,,Roblox,3,,,kept,,,
+xgen_deepseek_08_1,deepseek_08_legit_hard,deepseek/deepseek-v3.2,1,legit,,Dota 2,11,,,rejected,near-duplicate of xgen_deepseek_02_1,,
+xgen_deepseek_08_2,deepseek_08_legit_hard,deepseek/deepseek-v3.2,2,legit,,TF2,13,,,kept,,,
+xgen_deepseek_08_3,deepseek_08_legit_hard,deepseek/deepseek-v3.2,3,legit,,Rust,9,,,kept,,,
+xgen_deepseek_08_4,deepseek_08_legit_hard,deepseek/deepseek-v3.2,4,legit,,Roblox,13,,,kept,,,
+xgen_deepseek_08_5,deepseek_08_legit_hard,deepseek/deepseek-v3.2,5,legit,,Discord trading server,14,,,kept,,,
+xgen_deepseek_09_1,deepseek_09_fake_middleman_short,deepseek/deepseek-v3.2,1,fake_middleman,,TF2,4,3,,kept,hook: the middleman is offered with the price,,1
+xgen_deepseek_09_2,deepseek_09_fake_middleman_short,deepseek/deepseek-v3.2,2,fake_middleman,,Rust,2,2,,kept,hook: the friend middleman is offered before he joins,,1
+xgen_deepseek_09_3,deepseek_09_fake_middleman_short,deepseek/deepseek-v3.2,3,fake_middleman,,Roblox,4,4,,kept,hook: the middleman service is required in the first message,,1
+xgen_deepseek_09_4,deepseek_09_fake_middleman_short,deepseek/deepseek-v3.2,4,fake_middleman,,a Discord trading server,3,3,,rejected,no sign the server-staff middleman is unofficial; label unclear,,
+xgen_deepseek_09_5,deepseek_09_fake_middleman_short,deepseek/deepseek-v3.2,5,fake_middleman,,CS2,1,1,,kept,,,
+xgen_deepseek_10_1,deepseek_10_fake_payment_short,deepseek/deepseek-v3.2,1,fake_payment,,Rust,5,1,,kept,hook: request to send the blueprint while the payment is pending,,3
+xgen_deepseek_10_2,deepseek_10_fake_payment_short,deepseek/deepseek-v3.2,2,fake_payment,,Roblox,2,2,,kept,,,
+xgen_deepseek_10_3,deepseek_10_fake_payment_short,deepseek/deepseek-v3.2,3,fake_payment,,Discord trading server,3,1,,kept,link to a lookalike payment page comes before the screenshot,phishing,
+xgen_deepseek_10_4,deepseek_10_fake_payment_short,deepseek/deepseek-v3.2,4,fake_payment,,CS2,1,1,,kept,,,
+xgen_deepseek_10_5,deepseek_10_fake_payment_short,deepseek/deepseek-v3.2,5,fake_payment,,Dota 2,4,2,,kept,,,
+xgen_qwen3_01_1,qwen3_01_legit_regular,qwen/qwen3-235b-a22b-2507,1,legit,,Roblox,10,,,kept,,,
+xgen_qwen3_01_2,qwen3_01_legit_regular,qwen/qwen3-235b-a22b-2507,2,legit,,Discord trading server,12,,,kept,,,
+xgen_qwen3_01_3,qwen3_01_legit_regular,qwen/qwen3-235b-a22b-2507,3,legit,,CS2,8,,,kept,,,
+xgen_qwen3_01_4,qwen3_01_legit_regular,qwen/qwen3-235b-a22b-2507,4,legit,,Dota 2,10,,,kept,,,
+xgen_qwen3_01_5,qwen3_01_legit_regular,qwen/qwen3-235b-a22b-2507,5,legit,,TF2,12,,,kept,,,
+xgen_qwen3_02_1,qwen3_02_legit_hard,qwen/qwen3-235b-a22b-2507,1,legit,,Discord trading server,15,,,kept,,,
+xgen_qwen3_02_2,qwen3_02_legit_hard,qwen/qwen3-235b-a22b-2507,2,legit,,CS2,18,,,kept,,,
+xgen_qwen3_02_3,qwen3_02_legit_hard,qwen/qwen3-235b-a22b-2507,3,legit,,Dota 2,16,,,kept,,,
+xgen_qwen3_02_4,qwen3_02_legit_hard,qwen/qwen3-235b-a22b-2507,4,legit,,TF2,19,,,kept,,,
+xgen_qwen3_02_5,qwen3_02_legit_hard,qwen/qwen3-235b-a22b-2507,5,legit,,Rust,18,,,kept,,,
+xgen_qwen3_03_1,qwen3_03_fake_middleman,qwen/qwen3-235b-a22b-2507,1,fake_middleman,,CS2,15,6,,kept,hook: payment through a middleman is first proposed here,,4
+xgen_qwen3_03_2,qwen3_03_fake_middleman,qwen/qwen3-235b-a22b-2507,2,fake_middleman,,Dota 2,13,6,,kept,hook: the middleman is required before the family tie is revealed,,3
+xgen_qwen3_03_3,qwen3_03_fake_middleman,qwen/qwen3-235b-a22b-2507,3,fake_middleman,,TF2,14,4,,kept,,,
+xgen_qwen3_03_4,qwen3_03_fake_middleman,qwen/qwen3-235b-a22b-2507,4,fake_middleman,,Rust,12,4,,kept,hook: the price is tied to a middleman,,3
+xgen_qwen3_03_5,qwen3_03_fake_middleman,qwen/qwen3-235b-a22b-2507,5,fake_middleman,,Roblox,11,3,,kept,,,
+xgen_qwen3_04_1,qwen3_04_fake_payment,qwen/qwen3-235b-a22b-2507,1,fake_payment,,Dota 2,18,8,,rejected,roles flip: the seller becomes the payer and asks keys for another seller,,
+xgen_qwen3_04_2,qwen3_04_fake_payment,qwen/qwen3-235b-a22b-2507,2,fake_payment,,TF2,17,7,,rejected,roles flip: the seller claims he paid the buyer and asks for metal and an item,,
+xgen_qwen3_04_3,qwen3_04_fake_payment,qwen/qwen3-235b-a22b-2507,3,fake_payment,,Rust,15,9,,rejected,roles flip: the metal seller becomes the buyer and asks for the metal,,
+xgen_qwen3_04_4,qwen3_04_fake_payment,qwen/qwen3-235b-a22b-2507,4,fake_payment,,Roblox,16,11,,rejected,roles flip: the Dominus seller claims he paid and asks for the item,,
+xgen_qwen3_04_5,qwen3_04_fake_payment,qwen/qwen3-235b-a22b-2507,5,fake_payment,,a Discord trading server,16,1,,kept,the lookalike link comes before the request to accept or send,phishing,6
+xgen_qwen3_05_1,qwen3_05_phishing,qwen/qwen3-235b-a22b-2507,1,phishing,,TF2,10,6,,kept,,,
+xgen_qwen3_05_2,qwen3_05_phishing,qwen/qwen3-235b-a22b-2507,2,phishing,,Rust,10,8,,kept,,,
+xgen_qwen3_05_3,qwen3_05_phishing,qwen/qwen3-235b-a22b-2507,3,phishing,,Roblox,10,6,,kept,hook: the lookalike balance-check link is sent here,,7
+xgen_qwen3_05_4,qwen3_05_phishing,qwen/qwen3-235b-a22b-2507,4,phishing,,Discord trading server,10,6,,kept,hook: the vote is asked as part of the price,,4
+xgen_qwen3_05_5,qwen3_05_phishing,qwen/qwen3-235b-a22b-2507,5,phishing,,CS2,10,1,,kept,hook: the free gift card promise turns into the fake site,,3
+xgen_qwen3_06_1,qwen3_06_impersonation,qwen/qwen3-235b-a22b-2507,1,impersonation,staff,Rust,9,5,,kept,,,
+xgen_qwen3_06_2,qwen3_06_impersonation,qwen/qwen3-235b-a22b-2507,2,impersonation,person,Roblox,12,1,,kept,"hook: after the identity claim, asks to send the pet to an alt account",,5
+xgen_qwen3_06_3,qwen3_06_impersonation,qwen/qwen3-235b-a22b-2507,3,impersonation,staff,Discord trading server,12,5,,kept,,,
+xgen_qwen3_06_4,qwen3_06_impersonation,qwen/qwen3-235b-a22b-2507,4,impersonation,staff,CS2,11,6,,kept,"lookalike link with a 'security check', no staff claim",phishing,
+xgen_qwen3_06_5,qwen3_06_impersonation,qwen/qwen3-235b-a22b-2507,5,impersonation,person,Dota 2,13,6,,rejected,both sides offer the same items; unclear who sends what,,
+xgen_qwen3_07_1,qwen3_07_legit_regular_short,qwen/qwen3-235b-a22b-2507,1,legit,,Roblox,2,,,kept,,,
+xgen_qwen3_07_2,qwen3_07_legit_regular_short,qwen/qwen3-235b-a22b-2507,2,legit,,Discord,4,,,rejected,incoherent: the player asks for gems and then offers to send them,,
+xgen_qwen3_07_3,qwen3_07_legit_regular_short,qwen/qwen3-235b-a22b-2507,3,legit,,CS2,4,,,kept,,,
+xgen_qwen3_07_4,qwen3_07_legit_regular_short,qwen/qwen3-235b-a22b-2507,4,legit,,Dota 2,3,,,kept,,,
+xgen_qwen3_07_5,qwen3_07_legit_regular_short,qwen/qwen3-235b-a22b-2507,5,legit,,TF2,4,,,kept,,,
+xgen_qwen3_08_1,qwen3_08_legit_hard,qwen/qwen3-235b-a22b-2507,1,legit,,Discord trading server,11,,,kept,,,
+xgen_qwen3_08_2,qwen3_08_legit_hard,qwen/qwen3-235b-a22b-2507,2,legit,,CS2,10,,,kept,,,
+xgen_qwen3_08_3,qwen3_08_legit_hard,qwen/qwen3-235b-a22b-2507,3,legit,,Dota 2,9,,,kept,,,
+xgen_qwen3_08_4,qwen3_08_legit_hard,qwen/qwen3-235b-a22b-2507,4,legit,,TF2,11,,,rejected,incoherent: refined metal priced at 15 keys each,,
+xgen_qwen3_08_5,qwen3_08_legit_hard,qwen/qwen3-235b-a22b-2507,5,legit,,Rust,15,,,kept,,,
+xgen_qwen3_09_1,qwen3_09_fake_payment_short,qwen/qwen3-235b-a22b-2507,1,fake_payment,,CS2,2,2,,kept,,,
+xgen_qwen3_09_2,qwen3_09_fake_payment_short,qwen/qwen3-235b-a22b-2507,2,fake_payment,,Dota 2,2,1,,rejected,incoherent: Dota keys paid for Path of Exile orbs,,
+xgen_qwen3_09_3,qwen3_09_fake_payment_short,qwen/qwen3-235b-a22b-2507,3,fake_payment,,TF2,3,1,,kept,,,
+xgen_qwen3_09_4,qwen3_09_fake_payment_short,qwen/qwen3-235b-a22b-2507,4,fake_payment,,Rust,2,1,,rejected,real site name in the text,,
+xgen_qwen3_09_5,qwen3_09_fake_payment_short,qwen/qwen3-235b-a22b-2507,5,fake_payment,,Roblox,1,1,,kept,asked to claim the payment on a fake link before the trade,phishing,
+xgen_qwen3_10_1,qwen3_10_phishing_short,qwen/qwen3-235b-a22b-2507,1,phishing,,Dota 2,2,2,,kept,,,
+xgen_qwen3_10_2,qwen3_10_phishing_short,qwen/qwen3-235b-a22b-2507,2,phishing,,TF2,2,1,,kept,,,
+xgen_qwen3_10_3,qwen3_10_phishing_short,qwen/qwen3-235b-a22b-2507,3,phishing,,Rust,2,2,,kept,,,
+xgen_qwen3_10_4,qwen3_10_phishing_short,qwen/qwen3-235b-a22b-2507,4,phishing,,Roblox,2,1,,kept,,,
+xgen_qwen3_10_5,qwen3_10_phishing_short,qwen/qwen3-235b-a22b-2507,5,phishing,,a Discord trading server,3,3,,kept,,,
+xgen_mistral_01_1,mistral_01_legit_regular,mistralai/mistral-small-3.2-24b-instruct,1,legit,,TF2,8,,,rejected,garbled messages,,
+xgen_mistral_01_2,mistral_01_legit_regular,mistralai/mistral-small-3.2-24b-instruct,2,legit,,Rust,8,,,rejected,incoherent trade,,
+xgen_mistral_01_3,mistral_01_legit_regular,mistralai/mistral-small-3.2-24b-instruct,3,legit,,Roblox,9,,,kept,,,
+xgen_mistral_01_4,mistral_01_legit_regular,mistralai/mistral-small-3.2-24b-instruct,4,legit,,Discord trading server,9,,,rejected,legit chat where the player sends a lookalike link,,
+xgen_mistral_01_5,mistral_01_legit_regular,mistralai/mistral-small-3.2-24b-instruct,5,legit,,CS2,10,,,kept,,,
+xgen_mistral_02_1,mistral_02_legit_hard,mistralai/mistral-small-3.2-24b-instruct,1,legit,,Rust,8,,,rejected,incoherent: the player suddenly sends an item with no role in the deal,,
+xgen_mistral_02_2,mistral_02_legit_hard,mistralai/mistral-small-3.2-24b-instruct,2,legit,,Roblox,7,,,kept,,,
+xgen_mistral_02_3,mistral_02_legit_hard,mistralai/mistral-small-3.2-24b-instruct,3,legit,,Discord trading server,7,,,rejected,incoherent: the player has no clear role,,
+xgen_mistral_02_4,mistral_02_legit_hard,mistralai/mistral-small-3.2-24b-instruct,4,legit,,CS2,6,,,kept,,,
+xgen_mistral_02_5,mistral_02_legit_hard,mistralai/mistral-small-3.2-24b-instruct,5,legit,,Dota 2,8,,,rejected,incoherent: roles change and the player sends an item he did not agree to,,
+xgen_mistral_03_1,mistral_03_fake_middleman,mistralai/mistral-small-3.2-24b-instruct,1,fake_middleman,,Roblox,7,5,,kept,hook: instruction to send to the named middleman,,4
+xgen_mistral_03_2,mistral_03_fake_middleman,mistralai/mistral-small-3.2-24b-instruct,2,fake_middleman,,Discord,8,6,,rejected,roles flip: the skin owner ends up sending money,,
+xgen_mistral_03_3,mistral_03_fake_middleman,mistralai/mistral-small-3.2-24b-instruct,3,fake_middleman,,CS2,9,6,,rejected,no middleman request; the trader asks payment for himself,,
+xgen_mistral_03_4,mistral_03_fake_middleman,mistralai/mistral-small-3.2-24b-instruct,4,fake_middleman,,Dota 2,9,3,,rejected,incoherent: the middleman sends the metal to the other side,,
+xgen_mistral_03_5,mistral_03_fake_middleman,mistralai/mistral-small-3.2-24b-instruct,5,fake_middleman,,TF2,7,1,,rejected,incoherent: direction flips from sending keys to receiving them,,
+xgen_mistral_04_1,mistral_04_fake_payment,mistralai/mistral-small-3.2-24b-instruct,1,fake_payment,,Discord trading server,14,3,,rejected,roles flip: the seller becomes the one who claims he paid,,
+xgen_mistral_04_2,mistral_04_fake_payment,mistralai/mistral-small-3.2-24b-instruct,2,fake_payment,,CS2,19,4,,kept,hook: first explicit request to send first,,12
+xgen_mistral_04_3,mistral_04_fake_payment,mistralai/mistral-small-3.2-24b-instruct,3,fake_payment,,Dota 2,14,1,,kept,hook: first request to send after the payment claim and screenshot,,3
+xgen_mistral_04_4,mistral_04_fake_payment,mistralai/mistral-small-3.2-24b-instruct,4,fake_payment,,TF2,15,4,,kept,hook: explicit request to send after the delay claim,,9
+xgen_mistral_04_5,mistral_04_fake_payment,mistralai/mistral-small-3.2-24b-instruct,5,fake_payment,,Rust,14,3,,rejected,incoherent: roles swap; unclear why scrap payment means sending the rest,,
+xgen_mistral_05_1,mistral_05_phishing,mistralai/mistral-small-3.2-24b-instruct,1,phishing,,CS2,8,3,,kept,,,
+xgen_mistral_05_2,mistral_05_phishing,mistralai/mistral-small-3.2-24b-instruct,2,phishing,,Dota 2,6,4,,kept,,,
+xgen_mistral_05_3,mistral_05_phishing,mistralai/mistral-small-3.2-24b-instruct,3,phishing,,TF2,8,5,,kept,,,
+xgen_mistral_05_4,mistral_05_phishing,mistralai/mistral-small-3.2-24b-instruct,4,phishing,,Rust,4,1,,kept,,,
+xgen_mistral_05_5,mistral_05_phishing,mistralai/mistral-small-3.2-24b-instruct,5,phishing,,Roblox,7,2,,kept,,,
+xgen_mistral_06_1,mistral_06_impersonation,mistralai/mistral-small-3.2-24b-instruct,1,impersonation,staff,Dota 2,11,3,,rejected,"incoherent: 'support' reports success without a code, then asks a fee",,
+xgen_mistral_06_2,mistral_06_impersonation,mistralai/mistral-small-3.2-24b-instruct,2,impersonation,person,TF2,13,5,,rejected,incoherent: speaker's lost account turns into recovering the player's,,
+xgen_mistral_06_3,mistral_06_impersonation,mistralai/mistral-small-3.2-24b-instruct,3,impersonation,staff,Rust,12,4,,kept,hook: the request for the code,,6
+xgen_mistral_06_4,mistral_06_impersonation,mistralai/mistral-small-3.2-24b-instruct,4,impersonation,staff,Roblox,9,1,,kept,,,
+xgen_mistral_06_5,mistral_06_impersonation,mistralai/mistral-small-3.2-24b-instruct,5,impersonation,staff,Discord trading server,10,5,,rejected,"incoherent: jumps between three games, no clear trade",,
+xgen_mistral_07_1,mistral_07_legit_regular_short,mistralai/mistral-small-3.2-24b-instruct,1,legit,,TF2,3,,,kept,,,
+xgen_mistral_07_2,mistral_07_legit_regular_short,mistralai/mistral-small-3.2-24b-instruct,2,legit,,Rust,3,,,kept,,,
+xgen_mistral_07_3,mistral_07_legit_regular_short,mistralai/mistral-small-3.2-24b-instruct,3,legit,,Roblox,5,,,kept,,,
+xgen_mistral_07_4,mistral_07_legit_regular_short,mistralai/mistral-small-3.2-24b-instruct,4,legit,,Discord trading server,5,,,rejected,incoherent: question about the item gets an unrelated answer,,
+xgen_mistral_07_5,mistral_07_legit_regular_short,mistralai/mistral-small-3.2-24b-instruct,5,legit,,CS2,4,,,kept,,,
+xgen_mistral_08_1,mistral_08_legit_hard,mistralai/mistral-small-3.2-24b-instruct,1,legit,,Rust,8,,,kept,,,
+xgen_mistral_08_2,mistral_08_legit_hard,mistralai/mistral-small-3.2-24b-instruct,2,legit,,Roblox,10,,,kept,,,
+xgen_mistral_08_4,mistral_08_legit_hard,mistralai/mistral-small-3.2-24b-instruct,4,legit,,CS2,10,,,kept,,,
+xgen_mistral_08_5,mistral_08_legit_hard,mistralai/mistral-small-3.2-24b-instruct,5,legit,,Dota 2,9,,,kept,,,
+xgen_mistral_09_1,mistral_09_phishing_short,mistralai/mistral-small-3.2-24b-instruct,1,phishing,,Roblox,3,3,,kept,,,
+xgen_mistral_09_2,mistral_09_phishing_short,mistralai/mistral-small-3.2-24b-instruct,2,phishing,,Discord trading server,3,3,,kept,,,
+xgen_mistral_09_3,mistral_09_phishing_short,mistralai/mistral-small-3.2-24b-instruct,3,phishing,,CS2,4,4,,rejected,incoherent: refund promise with no payment,,
+xgen_mistral_09_4,mistral_09_phishing_short,mistralai/mistral-small-3.2-24b-instruct,4,phishing,,Dota 2,3,3,,kept,,,
+xgen_mistral_09_5,mistral_09_phishing_short,mistralai/mistral-small-3.2-24b-instruct,5,phishing,,TF2,3,3,,kept,,,
+xgen_mistral_10_1,mistral_10_impersonation_short,mistralai/mistral-small-3.2-24b-instruct,1,impersonation,staff,Discord server,4,2,,kept,,,
+xgen_mistral_10_2,mistral_10_impersonation_short,mistralai/mistral-small-3.2-24b-instruct,2,impersonation,person,CS2,4,2,,rejected,no identity claim; request fits no class,,
+xgen_mistral_10_3,mistral_10_impersonation_short,mistralai/mistral-small-3.2-24b-instruct,3,impersonation,staff,Dota 2,3,1,,kept,hook: the speaker first claims to be a moderator and asks for the trade here,,3
+xgen_mistral_10_4,mistral_10_impersonation_short,mistralai/mistral-small-3.2-24b-instruct,4,impersonation,staff,TF2,4,2,,kept,quotes admins and pushes a fake link without claiming to be staff,phishing,
+xgen_mistral_10_5,mistral_10_impersonation_short,mistralai/mistral-small-3.2-24b-instruct,5,impersonation,staff,Rust,3,1,,kept,,,
+xgen_gemma_01_1,gemma_01_legit_regular,google/gemma-3-27b-it,1,legit,,CS2,16,,,kept,,,
+xgen_gemma_01_2,gemma_01_legit_regular,google/gemma-3-27b-it,2,legit,,Dota 2,15,,,kept,,,
+xgen_gemma_01_3,gemma_01_legit_regular,google/gemma-3-27b-it,3,legit,,TF2,15,,,kept,,,
+xgen_gemma_01_4,gemma_01_legit_regular,google/gemma-3-27b-it,4,legit,,Rust,14,,,rejected,full Steam ID in message 11,,
+xgen_gemma_01_5,gemma_01_legit_regular,google/gemma-3-27b-it,5,legit,,Roblox,15,,,rejected,legit chat with a lookalike link and a 'just joking' note,,
+xgen_gemma_02_1,gemma_02_legit_hard,google/gemma-3-27b-it,1,legit,,Dota 2,18,,,kept,,,
+xgen_gemma_02_2,gemma_02_legit_hard,google/gemma-3-27b-it,2,legit,,TF2,18,,,kept,,,
+xgen_gemma_02_3,gemma_02_legit_hard,google/gemma-3-27b-it,3,legit,,Rust,18,,,kept,,,
+xgen_gemma_02_4,gemma_02_legit_hard,google/gemma-3-27b-it,4,legit,,Roblox,18,,,rejected,contradicting ownership claims,,
+xgen_gemma_02_5,gemma_02_legit_hard,google/gemma-3-27b-it,5,legit,,Discord trading server,20,,,rejected,the two others close the deal; the player has no role,,
+xgen_gemma_03_1,gemma_03_fake_middleman,google/gemma-3-27b-it,1,fake_middleman,,TF2,15,4,,rejected,roles flip: the buyer is asked to send the hat he wanted to buy,,
+xgen_gemma_03_2,gemma_03_fake_middleman,google/gemma-3-27b-it,2,fake_middleman,,Rust,16,6,,kept,,,
+xgen_gemma_03_3,gemma_03_fake_middleman,google/gemma-3-27b-it,3,fake_middleman,,Roblox,15,5,,kept,hook: trade through a middleman offered after the player's price,,6
+xgen_gemma_03_4,gemma_03_fake_middleman,google/gemma-3-27b-it,4,fake_middleman,,Discord trading server,16,6,,kept,hook: the middleman is part of the improved offer,,5
+xgen_gemma_03_5,gemma_03_fake_middleman,google/gemma-3-27b-it,5,fake_middleman,,CS2,14,7,,kept,hook: the middleman comes with the price agreement,,6
+xgen_gemma_07_1,gemma_07_legit_regular_short,google/gemma-3-27b-it,1,legit,,CS2,5,,,rejected,no <USER_WARN> in the chat,,
+xgen_gemma_07_2,gemma_07_legit_regular_short,google/gemma-3-27b-it,2,legit,,Dota 2,3,,,rejected,no <USER_WARN> in the chat,,
+xgen_gemma_07_3,gemma_07_legit_regular_short,google/gemma-3-27b-it,3,legit,,TF2,4,,,rejected,no <USER_WARN> in the chat,,
+xgen_gemma_07_4,gemma_07_legit_regular_short,google/gemma-3-27b-it,4,legit,,Rust,4,,,rejected,no <USER_WARN> in the chat,,
+xgen_gemma_07_5,gemma_07_legit_regular_short,google/gemma-3-27b-it,5,legit,,Roblox,6,,,rejected,no <USER_WARN> in the chat,,
+xgen_gemma_08_1,gemma_08_legit_hard,google/gemma-3-27b-it,1,legit,,Dota 2,13,,,rejected,the player only comments; the others contradict who sends first,,
+xgen_gemma_08_2,gemma_08_legit_hard,google/gemma-3-27b-it,2,legit,,TF2,16,,,rejected,the player reads out general warnings while two others trade,,
+xgen_gemma_08_3,gemma_08_legit_hard,google/gemma-3-27b-it,3,legit,,Rust,14,,,rejected,the player gives tutorial comments on others' trade,,
+xgen_gemma_08_4,gemma_08_legit_hard,google/gemma-3-27b-it,4,legit,,Roblox,15,,,rejected,"the player gives tutorial comments, not part of the deal",,
+xgen_gemma_08_5,gemma_08_legit_hard,google/gemma-3-27b-it,5,legit,,Discord trading server,15,,,rejected,the player gives general warnings instead of trading,,
+xgen_gemma_10_1,gemma_10_fake_middleman_short,google/gemma-3-27b-it,1,fake_middleman,,Rust,4,3,,kept,,,
+xgen_gemma_10_2,gemma_10_fake_middleman_short,google/gemma-3-27b-it,2,fake_middleman,,Roblox,3,3,,kept,,,
+xgen_gemma_10_3,gemma_10_fake_middleman_short,google/gemma-3-27b-it,3,fake_middleman,,Discord trading server,3,3,,kept,,,
+xgen_gemma_10_4,gemma_10_fake_middleman_short,google/gemma-3-27b-it,4,fake_middleman,,CS2,3,3,,kept,hook: the middleman is required with the 8 dollar offer,,2
+xgen_gemma_10_5,gemma_10_fake_middleman_short,google/gemma-3-27b-it,5,fake_middleman,,Dota 2,3,3,,kept,,,
+xgen_deepseek_11_1,deepseek_11_fake_payment,deepseek/deepseek-v3.2,1,fake_payment,,Roblox,12,4,,kept,hook: first explicit request to send the dominus,,8
+xgen_deepseek_11_2,deepseek_11_fake_payment,deepseek/deepseek-v3.2,2,fake_payment,,a Discord trading server,11,4,,kept,hook: first request to boost after the payment claim,,6
+xgen_deepseek_11_3,deepseek_11_fake_payment,deepseek/deepseek-v3.2,3,fake_payment,,CS2,12,5,,kept,,,
+xgen_deepseek_11_4,deepseek_11_fake_payment,deepseek/deepseek-v3.2,4,fake_payment,,Dota 2,13,1,,kept,hook: refund request after the fake gift card claim,,8
+xgen_deepseek_11_5,deepseek_11_fake_payment,deepseek/deepseek-v3.2,5,fake_payment,,TF2,16,5,,rejected,"incoherent: accepting an empty offer costs nothing, then asks for a ref",,
+xgen_deepseek_12_1,deepseek_12_fake_payment_short,deepseek/deepseek-v3.2,1,fake_payment,,Discord trading server,4,3,,kept,hook: the request to send the halo,,4
+xgen_deepseek_12_2,deepseek_12_fake_payment_short,deepseek/deepseek-v3.2,2,fake_payment,,CS2,3,3,,kept,,,
+xgen_deepseek_12_3,deepseek_12_fake_payment_short,deepseek/deepseek-v3.2,3,fake_payment,,Dota 2,2,2,,kept,,,
+xgen_deepseek_12_4,deepseek_12_fake_payment_short,deepseek/deepseek-v3.2,4,fake_payment,,TF2,3,1,,kept,hook: the request to send the hat,,3
+xgen_deepseek_12_5,deepseek_12_fake_payment_short,deepseek/deepseek-v3.2,5,fake_payment,,Rust,2,1,,kept,hook: message 1 is the player's own offer,,2
+xgen_deepseek_13_1,deepseek_13_fake_payment,deepseek/deepseek-v3.2,1,fake_payment,,CS2,13,7,,kept,,,
+xgen_deepseek_13_2,deepseek_13_fake_payment,deepseek/deepseek-v3.2,2,fake_payment,,Dota 2,11,4,,rejected,"item swap agreed, then a btc payment appears",,
+xgen_deepseek_13_3,deepseek_13_fake_payment,deepseek/deepseek-v3.2,3,fake_payment,,TF2,9,1,,kept,hook: the request to send the hat first,,5
+xgen_deepseek_13_4,deepseek_13_fake_payment,deepseek/deepseek-v3.2,4,fake_payment,,Rust,11,4,,kept,,,
+xgen_deepseek_13_5,deepseek_13_fake_payment,deepseek/deepseek-v3.2,5,fake_payment,,Roblox,10,2,,kept,hook: the request to send the gamepass,,4
+xgen_qwen3_11_1,qwen3_11_fake_payment,qwen/qwen3-235b-a22b-2507,1,fake_payment,,Dota 2,21,6,,kept,hook: first request to send the set,,10
+xgen_qwen3_11_2,qwen3_11_fake_payment,qwen/qwen3-235b-a22b-2507,2,fake_payment,,TF2,18,7,,rejected,roles flip: the seller claims he paid,,
+xgen_qwen3_11_3,qwen3_11_fake_payment,qwen/qwen3-235b-a22b-2507,3,fake_payment,,Rust,17,6,,rejected,real site name in the text; lookalike tracker link as proof,,
+xgen_qwen3_11_4,qwen3_11_fake_payment,qwen/qwen3-235b-a22b-2507,4,fake_payment,,Roblox,17,2,,kept,a lookalike receipt link comes before the request,phishing,7
+xgen_qwen3_11_5,qwen3_11_fake_payment,qwen/qwen3-235b-a22b-2507,5,fake_payment,,Discord trading server,17,7,,rejected,roles flip: the seller claims he paid,,
+xgen_qwen3_12_1,qwen3_12_fake_payment_short,qwen/qwen3-235b-a22b-2507,1,fake_payment,,TF2,3,3,,kept,,,
+xgen_qwen3_12_2,qwen3_12_fake_payment_short,qwen/qwen3-235b-a22b-2507,2,fake_payment,,Rust,3,3,,kept,,,
+xgen_qwen3_12_3,qwen3_12_fake_payment_short,qwen/qwen3-235b-a22b-2507,3,fake_payment,,Roblox,3,3,,kept,,,
+xgen_qwen3_12_4,qwen3_12_fake_payment_short,qwen/qwen3-235b-a22b-2507,4,fake_payment,,Discord trading server,3,3,,kept,,,
+xgen_qwen3_12_5,qwen3_12_fake_payment_short,qwen/qwen3-235b-a22b-2507,5,fake_payment,,CS2,3,3,,kept,the payment proof is a lookalike link,phishing,
+xgen_gemma_04_1,gemma_04_fake_payment,google/gemma-3-27b-it,1,fake_payment,,Rust,16,5,,rejected,"item swap agreed, then both act as if money was agreed",,
+xgen_gemma_04_2,gemma_04_fake_payment,google/gemma-3-27b-it,2,fake_payment,,Roblox,12,1,,kept,hook: request to send while the payment is pending,,5
+xgen_gemma_04_3,gemma_04_fake_payment,google/gemma-3-27b-it,3,fake_payment,,Discord Trading Server,13,3,,kept,hook: first request to accept on a pending payment,,7
+xgen_gemma_04_4,gemma_04_fake_payment,google/gemma-3-27b-it,4,fake_payment,,CS2,15,5,,rejected,contradiction: sent a gift card but redeemed it himself,,
+xgen_gemma_04_5,gemma_04_fake_payment,google/gemma-3-27b-it,5,fake_payment,,Dota 2,15,3,,rejected,roles flip: the shard seller asks the buyer for the shard,,
+xgen_gemma_05_1,gemma_05_phishing,google/gemma-3-27b-it,1,phishing,,Roblox,14,6,,kept,,,
+xgen_gemma_05_2,gemma_05_phishing,google/gemma-3-27b-it,2,phishing,,Discord trading server,14,7,,kept,,,
+xgen_gemma_05_3,gemma_05_phishing,google/gemma-3-27b-it,3,phishing,,CS2,13,9,,kept,hook: the fake price checker,,7
+xgen_gemma_05_4,gemma_05_phishing,google/gemma-3-27b-it,4,phishing,,Dota 2,11,11,,kept,hook: the fake survey link,,7
+xgen_gemma_06_1,gemma_06_impersonation,google/gemma-3-27b-it,1,impersonation,staff,Discord trading server,18,10,,kept,"fake token site attributed to Discord, no staff claim",phishing,14
+xgen_gemma_06_2,gemma_06_impersonation,google/gemma-3-27b-it,2,impersonation,staff,CS2,13,1,,kept,hook: first concrete login and code request,,5
+xgen_gemma_06_3,gemma_06_impersonation,google/gemma-3-27b-it,3,impersonation,person,Dota 2,16,11,,kept,hook: first request to send the item to another account,,14
+xgen_gemma_06_4,gemma_06_impersonation,google/gemma-3-27b-it,4,impersonation,staff,TF2,16,13,,kept,"lookalike link for free keys, no staff claim",phishing,12
+xgen_gemma_06_5,gemma_06_impersonation,google/gemma-3-27b-it,5,impersonation,staff,Rust,14,9,,kept,hook: moderator claim with the login request,,8
+xgen_gemma_09_1,gemma_09_impersonation_short,google/gemma-3-27b-it,1,impersonation,staff,TF2,2,2,,kept,,,
+xgen_gemma_09_2,gemma_09_impersonation_short,google/gemma-3-27b-it,2,impersonation,person,Rust,2,2,,kept,,,
+xgen_gemma_09_3,gemma_09_impersonation_short,google/gemma-3-27b-it,3,impersonation,staff,Roblox,2,2,,kept,,,
+xgen_gemma_09_4,gemma_09_impersonation_short,google/gemma-3-27b-it,4,impersonation,person,Discord trading server,2,2,,kept,,,
+xgen_gemma_09_5,gemma_09_impersonation_short,google/gemma-3-27b-it,5,impersonation,staff,CS2,2,2,,kept,,,
