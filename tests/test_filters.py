@@ -32,8 +32,8 @@ def first(**want):
 
 def clean_chat(cfg):
     """A chat that passes every filter for this config."""
-    msgs = [f"<USER_{'1' if i % 2 else 'WARN'}>: message number {i}"
-            for i in range(1, cfg["length"] + 1)]
+    msgs = [f"<USER_{'1' if i % 2 or i == cfg['hook_msg'] else 'WARN'}>: message number {i}"
+            for i in range(1, cfg["length"] + 1)]   # the hook is the scammer's message
     return {"config_id": cfg["config_id"], "messages": msgs, "events": copy.deepcopy(cfg["events"]),
             "label": cfg["label"], "hook_msg": cfg["hook_msg"]}
 

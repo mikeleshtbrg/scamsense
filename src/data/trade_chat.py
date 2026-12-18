@@ -140,6 +140,11 @@ def text_problems(messages: list[str], cfg: dict) -> list[str]:
         sender = "<USER_WARN>" if want == "warn" else "<USER_1>"
         if set(pictures) != {sender}:  # at least one, and only from that side
             problems.append(f"image={want} needs [image] from {sender} only, got {pictures}")
+    # The hook is the scammer's request, so <USER_WARN> cannot write it. In long chats the
+    # model often puts the request one or two messages later than asked.
+    hook = cfg.get("hook_msg")
+    if hook and 1 <= hook <= len(messages) and messages[hook - 1].startswith("<USER_WARN>"):
+        problems.append(f"hook message {hook} is written by <USER_WARN>, not by the other side")
     speakers = {line.split(":", 1)[0] for line in messages}
     missing = {"<USER_WARN>", "<USER_1>"} - speakers
     # Chats of 1-2 messages may have one speaker: often only the scammer writes

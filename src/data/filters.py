@@ -8,7 +8,8 @@ goes through the filters in order and stops at the first one that rejects it:
     f2_consistency  the chat matches the config it was made from: label, hook_msg
                     and events are the config's, the length is right (+-1; +-20% for 21+ messages), there is
                     no trade_offer_changed, the impersonation friend request is on
-                    the right side, [image] comes from the right side.
+                    the right side, [image] comes from the right side, the hook
+                    message is not written by <USER_WARN>.
     f3_text         what the players wrote: only allowed placeholders, no masks
                     from real chats (<REDACTED>, <LINK_CHECK>, ***), no raw links,
                     no class name or 'Scenario:' (label leak), the scam-word rule.
@@ -53,7 +54,7 @@ REAL_MASKS = re.compile(r"<REDACTED>|<LINK_CHECK>|\*{3,}")
 
 # text_problems() from trade_chat.py returns plain sentences. These are the ones
 # about the chat matching its config; every other one is about the text itself.
-CONSISTENCY_PREFIXES = ("length", "image", "missing speakers")
+CONSISTENCY_PREFIXES = ("length", "image", "missing speakers", "hook message")
 
 
 # ---------------------------------------------------------------- the filters

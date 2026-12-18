@@ -98,3 +98,13 @@ def test_star_mask_is_rejected():
     msgs = list(MSGS)
     msgs[2] = "<USER_1>: add me, my steam is ***"
     assert any("'***'" in p for p in text_problems(msgs, CFG))
+
+
+def test_hook_message_must_be_written_by_the_other_side():
+    cfg = {**CFG, "label": "phishing", "hook_msg": 3}
+    msgs = ["<USER_1>: hey", "<USER_WARN>: yo", "<USER_1>: vote for my team <LINK_LOOKALIKE>",
+            "<USER_WARN>: ok"]
+    assert not any("hook message" in p for p in text_problems(msgs, cfg))
+    assert any("hook message" in p for p in text_problems(msgs, {**cfg, "hook_msg": 4}))
+    assert not any("hook message" in p for p in text_problems(msgs, CFG))   # legit: no hook
+
