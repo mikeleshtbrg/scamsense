@@ -153,11 +153,14 @@ def test_declining_legit_victim_sends_no_offer(configs):
 
 def test_post_hook_offer_share_near_half(configs):
     """About half of fake_middleman / fake_payment chats have a trade_offer,
-    so its presence is not a strong legit cue (legit ~85%)."""
+    so its presence is not a strong legit cue (legit ~85%). The event rates are the
+    same as in batch 1; the share is a bit lower with more short chats, because a chat
+    whose hook is the last message has no room for an offer after it (seed 42: 52%,
+    seed 43: 47%, seed 44: 44%)."""
     for lab in ("fake_middleman", "fake_payment"):
         group = [c for c in configs if c["label"] == lab]
         share = sum(any(e["type"] == "trade_offer" for e in c["events"]) for c in group) / len(group)
-        assert 0.45 <= share <= 0.60, (lab, share)
+        assert 0.40 <= share <= 0.60, (lab, share)
 
 
 def test_image_rates_exact_per_class(configs):
@@ -275,3 +278,19 @@ def test_official_middleman_fits_short_chats():
             events = build_events(random.Random(seed), cfg, SPACE["events"])
             assert all(0 <= e["after_msg"] <= length for e in events)
             assert any(e["attrs"].get("sender") == "other" for e in events)
+
+
+def test_no_warn_image_in_one_message_chats():
+    """With image.no_warn_in_one_message, <USER_WARN> never has to send an [image] in a
+    chat where only the other side writes; the image counts per class stay exact."""
+    space = {**SPACE, "image": {**SPACE["image"], "no_warn_in_one_message": True}}
+    configs = sample_configs(SEED, N, GEN["label_mix"], space)
+    assert not [c["config_id"] for c in configs if c["length"] == 1 and c["image"] == "warn"]
+    off = {**SPACE, "image": {k: v for k, v in SPACE["image"].items() if k != "no_warn_in_one_message"}}
+    before = sample_configs(SEED, N, GEN["label_mix"], off)
+    for lab in GEN["label_mix"]:
+        assert (Counter(c["image"] for c in configs if c["label"] == lab)
+                == Counter(c["image"] for c in before if c["label"] == lab))
+    strip = lambda cs: [{k: v for k, v in c.items() if k != "image"} for c in cs]
+    assert strip(configs) == strip(before)
+

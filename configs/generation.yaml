@@ -1,7 +1,7 @@
 # Synthetic chat generation. Scripts read this file; no hard-coded paths.
 model: gpt-5-mini
 temperature: 1.0
-seed: 43              # 17.12: new configs (length bands, hook from message 1); seed 42 = batch 1, kept
+seed: 44              # 18.12: length bands 45/40/15 (attribute_space_v2.yaml); seed 43 = attribute_space.yaml (500 chats of the generator comparison); seed 42 = batch 1
 n_configs: 6000
 pilot_size: 50
 label_mix:
@@ -11,7 +11,7 @@ label_mix:
   phishing: 0.15
   impersonation: 0.15
 paths:
-  attribute_space: configs/attribute_space.yaml
+  attribute_space: configs/attribute_space_v2.yaml   # seed 43 was sampled with configs/attribute_space.yaml
   configs_sampled: configs/sampled/
   out_raw: data/raw/synthetic/
   log: results/experiment_logs/generation_log.jsonl

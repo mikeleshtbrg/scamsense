@@ -208,6 +208,20 @@ def image_column(rng: random.Random, label: str, n: int, img: dict) -> list[str]
     return col
 
 
+def no_warn_in_one_message(images: list[str], lengths: list[int]) -> list[str]:
+    """A one-message chat has only the other side's message, so <USER_WARN> cannot
+    send its [image] there. Swap each such 'warn' with the 'none' of the first chat of
+    2+ messages in the same class: the counts stay exact and no random number is drawn,
+    so every other attribute stays as it was."""
+    images = list(images)
+    donors = [j for j in range(len(images)) if images[j] == "none" and lengths[j] >= 2]
+    for i in range(len(images)):
+        if images[i] == "warn" and lengths[i] == 1 and donors:
+            j = donors.pop(0)
+            images[i], images[j] = "none", "warn"
+    return images
+
+
 # ---------- configs ----------
 
 def sample_configs(seed: int, n: int, label_mix: dict[str, float], space: dict) -> list[dict]:
@@ -246,6 +260,8 @@ def sample_configs(seed: int, n: int, label_mix: dict[str, float], space: dict) 
         lengths = length_column(rng, count, space["length"])
         scam_words = exact_flags(rng, count, space["scam_word_rate"])
         images = image_column(img_rng, label, count, space["image"])
+        if space["image"].get("no_warn_in_one_message"):
+            images = no_warn_in_one_message(images, lengths)
         pretexts = (even_column(pre_rng, count, space["pretext"]) if label == "phishing"
                     else [None] * count)
         openers = (even_column(opener_rng, count, space["opener"]) if space.get("opener")

@@ -37,14 +37,22 @@ RAW_LINK = re.compile(
     re.IGNORECASE,
 )
 LENGTH_TOLERANCE = 1
+# Long chats (21-35 messages): the model often writes a few messages too many,
+# so the allowed difference grows with the length there (+-20%: 30 asked -> 24-36).
+LONG_CHAT_MIN = 21
+LONG_TOLERANCE_SHARE = 0.20
+# A mask copied from the real seed chats (they hide names with ***).
+REAL_MASK = re.compile(r"\*{3,}")
 SCAM_WORD = re.compile(r"\bscam", re.IGNORECASE)
 BANNED_WITHOUT_SCAM_WORD = re.compile(r"\b(scam\w*|fraud\w*|fake\w*)", re.IGNORECASE)
 
 
 class ModelOutput(BaseModel):
-    """What the LLM must return."""
+    """What the LLM must return. Only 'messages' is used: extra keys the model adds
+    (a note, a count, an event description) are ignored, and the messages still go
+    through every check below."""
 
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="ignore")
 
     messages: list[str] = Field(min_length=1)
 
@@ -89,15 +97,24 @@ class TradeChat(BaseModel):
         return render_chat(self.messages, [ev.model_dump() for ev in self.events])
 
 
+def length_tolerance(length: int) -> int:
+    """Allowed difference between the written and the asked number of messages."""
+    if length >= LONG_CHAT_MIN:
+        return max(LENGTH_TOLERANCE, round(LONG_TOLERANCE_SHARE * length))
+    return LENGTH_TOLERANCE
+
+
 def text_problems(messages: list[str], cfg: dict) -> list[str]:
     """Rules of the prompt that code can check. Empty list = passed."""
     problems = []
     # Length is an attribute for variety, not an exact target: one message more or
     # less is fine (after the pilot, wrong length by 1 was the main rejection).
     # Events and hook_msg must still fit, which TradeChat checks.
-    if abs(len(messages) - cfg["length"]) > LENGTH_TOLERANCE:
+    if abs(len(messages) - cfg["length"]) > length_tolerance(cfg["length"]):
         problems.append(f"length {len(messages)} != {cfg['length']}")
     text = "\n".join(messages)
+    if REAL_MASK.search(text):
+        problems.append("mask from real chats: '***'")
     if "[EVENT]" in text:
         problems.append("model wrote an [EVENT] line")
     bad = sorted({t for t in TOKEN.findall(text) if t not in ALLOWED_TOKENS and t != "[EVENT]"})
@@ -125,7 +142,9 @@ def text_problems(messages: list[str], cfg: dict) -> list[str]:
             problems.append(f"image={want} needs [image] from {sender} only, got {pictures}")
     speakers = {line.split(":", 1)[0] for line in messages}
     missing = {"<USER_WARN>", "<USER_1>"} - speakers
-    if missing and len(messages) > 1:  # a one-message chat has one speaker (real chats have them)
+    # Chats of 1-2 messages may have one speaker: often only the scammer writes
+    # ("hey bro" + a link), as in real chats.
+    if missing and len(messages) > 2:
         problems.append(f"missing speakers: {sorted(missing)}")
     return problems
 

@@ -64,6 +64,16 @@ def load_jsonl(path: str | Path) -> list[dict]:
         return [json.loads(line) for line in f if line.strip()]
 
 
+def load_configs(paths: list[str]) -> list[dict]:
+    """Configs of several files (a dataset can mix batches sampled with different
+    seeds). Config ids must be unique across the files."""
+    configs = [c for p in paths for c in load_jsonl(p)]
+    dup = [i for i, n in Counter(c["config_id"] for c in configs).items() if n > 1]
+    if dup:
+        raise SystemExit(f"config ids in more than one configs file, e.g. {dup[:3]}")
+    return configs
+
+
 def write_jsonl(rows: list[dict], path: str | Path) -> None:
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -183,7 +193,9 @@ def main() -> None:
     ap.add_argument("--chats", required=True, help="chats jsonl after the filters")
     ap.add_argument("--exclude-csv", default=None,
                     help="csv with a removed_id column (e.g. the dedup pairs): those chats are dropped")
-    ap.add_argument("--configs", default=CONFIGS)
+    ap.add_argument("--configs", nargs="+", default=[CONFIGS],
+                    help="configs files of every batch in --chats (one or more); "
+                         "the group mapping is fixed, so do not combine several files with --rebuild-map")
     ap.add_argument("--group-map", default=GROUP_MAP)
     ap.add_argument("--rebuild-map", action="store_true", help="recompute the group mapping")
     ap.add_argument("--out-dir", default=OUT_DIR)
@@ -197,7 +209,9 @@ def main() -> None:
     args = ap.parse_args()
     neutral = not args.keep_link_types
 
-    configs = load_jsonl(args.configs)
+    if args.rebuild_map and len(args.configs) > 1:
+        raise SystemExit("--rebuild-map takes one configs file: the mapping is built from one sampling")
+    configs = load_configs(args.configs)
     cfg = {c["config_id"]: c for c in configs}
     fs, early = fewshot_ids(), early_ids()
 

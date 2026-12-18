@@ -6,7 +6,7 @@ goes through the filters in order and stops at the first one that rejects it:
     f1_schema       the chat has the TradeChat shape (Pydantic): '<USER_x>: text'
                     lines, hook_msg inside the chat, hook_msg null only for legit.
     f2_consistency  the chat matches the config it was made from: label, hook_msg
-                    and events are the config's, the length is right (+-1), there is
+                    and events are the config's, the length is right (+-1; +-20% for 21+ messages), there is
                     no trade_offer_changed, the impersonation friend request is on
                     the right side, [image] comes from the right side.
     f3_text         what the players wrote: only allowed placeholders, no masks

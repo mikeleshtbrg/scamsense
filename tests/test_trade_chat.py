@@ -63,10 +63,38 @@ def test_length_one_off_passes_two_off_fails():
     assert any("length" in p for p in text_problems(MSGS[:2], CFG))
 
 
-def test_one_message_chat_has_one_speaker():
-    """A one-message chat (the scammer's request alone) is fine; from two messages
-    on, both sides must speak."""
-    cfg = {**CFG, "length": 1}
-    assert text_problems(["<USER_1>: 5 keys for ur knife?"], cfg) == []
+def test_short_chats_may_have_one_speaker():
+    """A chat of 1-2 messages may have one speaker (only the scammer writes, as in
+    real chats); from three messages on, both sides must speak."""
+    assert text_problems(["<USER_1>: 5 keys for ur knife?"], {**CFG, "length": 1}) == []
+    assert text_problems(["<USER_1>: hey bro", "<USER_1>: vote for my team <LINK_LOOKALIKE>"],
+                         {**CFG, "length": 2}) == []
     assert any("missing speakers" in p
-               for p in text_problems(["<USER_1>: hi", "<USER_1>: 5 keys?"], {**CFG, "length": 2}))
+               for p in text_problems(["<USER_1>: hi", "<USER_1>: u there", "<USER_1>: 5 keys?"],
+                                      {**CFG, "length": 3}))
+
+
+def test_long_chats_get_a_relative_tolerance():
+    """From 21 messages on, +-20% (30 asked -> 24..36); shorter chats keep +-1."""
+    msgs = [MSGS[i % 4] for i in range(40)]
+    cfg = {**CFG, "length": 30}
+    assert not any("length" in p for p in text_problems(msgs[:36], cfg))
+    assert not any("length" in p for p in text_problems(msgs[:24], cfg))
+    assert any("length" in p for p in text_problems(msgs[:37], cfg))
+    assert any("length" in p for p in text_problems(msgs[:23], cfg))
+    assert any("length" in p for p in text_problems(msgs[:22], {**CFG, "length": 20}))
+
+
+def test_extra_output_keys_are_ignored():
+    """Only 'messages' is used; notes or counts the model adds do not reject the chat."""
+    for extra in ({"note": "After message 17: trade"}, {"count": 34}, {"error": None}):
+        chat, problems = build_chat(json.dumps({"messages": MSGS, **extra}), CFG)
+        assert chat is not None and problems == [], extra
+    chat, problems = build_chat(json.dumps({"note": "no messages"}), CFG)
+    assert chat is None and "bad output" in problems[0]
+
+
+def test_star_mask_is_rejected():
+    msgs = list(MSGS)
+    msgs[2] = "<USER_1>: add me, my steam is ***"
+    assert any("'***'" in p for p in text_problems(msgs, CFG))

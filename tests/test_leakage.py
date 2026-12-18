@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from src.data.split import (EARLY_LOG, GROUP_MAP, OUT_DIR, SPLITS, assign_groups,
+from src.data.split import (EARLY_LOG, GROUP_MAP, OUT_DIR, SPLITS, assign_groups, load_configs,
                             early_ids, fewshot_ids, group_key, load_jsonl, make_prefixes)
 
 NEAR_DUP = 0.8   # TF-IDF cosine between two chats in different splits
@@ -181,3 +181,12 @@ def test_prefixes_have_a_neutral_link():
     assert chat["messages"][0].endswith("<LINK_LOOKALIKE>")
     typed = make_prefixes(chat, neutral_link=False)
     assert "<LINK_LOOKALIKE>" in typed[-1]["text"]
+
+
+def test_load_configs_joins_files_and_rejects_duplicates(tmp_path):
+    a, b = tmp_path / "a.jsonl", tmp_path / "b.jsonl"
+    a.write_text('{"config_id": "s42_00001"}\n', encoding="utf-8")
+    b.write_text('{"config_id": "s44_00001"}\n', encoding="utf-8")
+    assert [c["config_id"] for c in load_configs([str(a), str(b)])] == ["s42_00001", "s44_00001"]
+    with pytest.raises(SystemExit):
+        load_configs([str(a), str(a)])
