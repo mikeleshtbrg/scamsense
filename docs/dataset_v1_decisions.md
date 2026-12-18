@@ -41,6 +41,15 @@ Each decision below was checked against the generation logs, the code or the rea
    keys are a normal Steam trading currency for Rust skins too, and 6-digit codes are right for Discord,
    Roblox and phishing pages. The real errors (an AWP Asiimov in MW, an M4 in Rust) are under 0.5% of the
    chats. Listed as a limitation.
+10. **The hook message must be written by the other side (added after reading batch 2).** A manual read of
+   50 batch-2 chats (10 per class, before the judge) found the main request one or two messages after the
+   marked hook in 6 of 40 scam chats. In 31 of 117 long scam chats the marked hook message was written by
+   `<USER_WARN>` (batch 1: 4.2% of all scam chats, the comparison: 3.5%). The generator and filter 2 now
+   reject such a chat, so batch 3 retries instead of losing it at the judge; batch 2 was filtered again
+   with the same rule (54 chats removed). Off-by-one hooks written by the scammer are still left to the
+   judge, as in batch 1. The same read found unrealistic moments the judge does not catch (an item changes
+   owner, a reply to a message nobody wrote); the judge check on hand-scored chats showed the same kind of
+   defect before, so it is a limitation of the whole dataset.
 9. The impersonation opener "new acc" no longer repeats (1.8% of the comparison chats), so the prompt stays.
 
 Practical: generation runs on one machine per batch; the LLM judge runs on Kaggle as before; v1.0 is split
