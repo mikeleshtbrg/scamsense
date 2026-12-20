@@ -3,7 +3,7 @@
 import pandas as pd
 
 from src.evaluation.style_check import (
-    as_text, opener_table, prefixes, prehook_counts, top_class_ngrams, words,
+    as_text, opener_table, prefixes, prehook_counts, sample_chats, top_class_ngrams, words,
 )
 
 
@@ -48,3 +48,13 @@ def test_prehook_counts():
     assert t.loc["phishing", "pre-hook prefixes"] == 10
     assert t.loc["phishing", "given the right class"] == 5
     assert t.loc["phishing", "%"] == 50.0
+
+
+def test_sample_keeps_class_shares_and_size():
+    df = pd.concat([toy()] * 10, ignore_index=True)            # 100 chats, 50 / 50
+    df["chat_id"] = [f"c{i}" for i in range(len(df))]
+    s = sample_chats(df, 21, seed=1)
+    assert len(s) == 21 and s["chat_id"].is_unique
+    assert sorted(s["label"].value_counts().tolist()) == [10, 11]
+    assert s.equals(sample_chats(df, 21, seed=1))               # same seed, same sample
+    assert sample_chats(df, 500, seed=1) is df                  # a run not larger than n is kept whole

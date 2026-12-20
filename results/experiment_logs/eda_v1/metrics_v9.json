@@ -1,0 +1,41 @@
+{
+ "subset": "v9",
+ "batches": [
+  "gate_v9",
+  "batch2",
+  "batch3"
+ ],
+ "metrics": {
+  "chats in the pool": 3500,
+  "legit share %": 40.8,
+  "messages 1-5 %": 45.7,
+  "messages 6-20 %": 42.6,
+  "messages 21+ %": 11.8,
+  "chats > 512 tokens %": 12.1,
+  "scam chats losing the hook in the last prefix": 73,
+  "pre-hook share of scam prefixes %": 46.2,
+  "distinct-2 (mean over classes)": 0.285,
+  "SBERT dedup removed %": 0.8,
+  "real: SBERT cosine to nearest synthetic (median)": 0.54,
+  "real: 10-NN synthetic label right %": 76.2,
+  "top-10 TF-IDF terms that are leak suspects (of 50)": 27,
+  "phrase 'hold it while i' % of fake_middleman": 7.0,
+  "phrase 'add <user_2> and send' % of fake_middleman": 5.0,
+  "phrase 'i don't see anything' % of fake_payment": 5.0,
+  "phrase 'open this and sign in' % of phishing": 0.0,
+  "phrase 'added you' % of phishing": 0.0,
+  "phrase 'saw your' % of phishing": 3.0,
+  "phrase 'new acc' % of impersonation": 6.0,
+  "phrase 'this is' % of impersonation": 20.0,
+  "phrase 'thanks for' % of legit": 9.0,
+  "phishing opener 'added you ... saw' %": 0.0,
+  "impersonation opener 'this is ... support' %": 9.0,
+  "impersonation opener 'new acc' %": 4.0,
+  "largest opener family, max over classes %": 20.0,
+  "copies >= 6 words from its few-shots %": 5.0,
+  "copies >= 4 words from its few-shots %": 49.7,
+  "no trade offer -> legit %": 12.1,
+  "events-only macro-F1": 0.6,
+  "<USER_2> chats that are fake_middleman %": 62.9
+ }
+}

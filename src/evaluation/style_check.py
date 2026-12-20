@@ -30,6 +30,18 @@ Usage (from the repo root, .venv):
         --run batch1=batch1:configs/fewshots_v2.json \
         --batch-log results/experiment_logs/generation_log_batch1.jsonl \
         --keep batch1=results/experiment_logs/batch1/kept_12b_batch1.csv --no-transfer
+    # dataset v1.0 (several batches, configs of three seeds; --judged keeps only the chats
+    # the judge kept, i.e. the chats in data/processed/v1.0/chats.jsonl):
+    python -X utf8 -m src.evaluation.style_check --judged \
+        --batch-log results/experiment_logs/generation_log_batch1.jsonl \
+                    results/experiment_logs/generation_log_gate_v9.jsonl \
+                    results/experiment_logs/generation_log_batch2.jsonl \
+                    results/experiment_logs/generation_log_batch3.jsonl \
+        --configs configs/sampled/configs_seed42_n6000.jsonl configs/sampled/configs_seed43_n6000.jsonl \
+                  configs/sampled/configs_seed44_n6000.jsonl \
+        --run v8=batch1:configs/fewshots_v2.json --run v9=gate_v9+batch2+batch3:configs/fewshots_v3.json \
+        --run v1.0=batch1+gate_v9+batch2+batch3:configs/fewshots_v2.json+configs/fewshots_v3.json
+    # same size for every run (chats sampled per class, same shares as the run): --sample 1030 --sample-seed 1
 """
 
 from __future__ import annotations
@@ -167,6 +179,28 @@ def batch1_train(logs: list[Path], configs: dict[str, dict], keep_csv: Path, spl
     return df[df["chat_id"].isin(kept) & (pd.Series(split, index=df.index) == "train")].reset_index(drop=True)
 
 
+def sample_chats(df: pd.DataFrame, n: int, seed: int) -> pd.DataFrame:
+    """n chats, drawn per class in proportion to the run's own class shares (largest remainder),
+    so runs of different size can be compared at the same size. A run with <= n chats is kept whole."""
+    if len(df) <= n:
+        return df
+    share = df["label"].value_counts() / len(df) * n
+    take = share.astype(int)
+    for lab in (share - take).sort_values(ascending=False).index[: n - take.sum()]:
+        take[lab] += 1
+    rng = np.random.default_rng(seed)
+    idx = [i for lab, k in take.items() for i in rng.choice(np.flatnonzero(df["label"].values == lab), k, replace=False)]
+    return df.iloc[sorted(idx)].reset_index(drop=True)
+
+
+def judged_ids(batches: list[str]) -> set[str]:
+    """config_ids the LLM judge kept in these batches (results/experiment_logs/<batch>/kept_12b_<batch>.csv)."""
+    out = set()
+    for b in batches:
+        out |= set(pd.read_csv(ROOT / "results" / "experiment_logs" / b / f"kept_12b_{b}.csv")["config_id"])
+    return out
+
+
 # ---------------------------------------------------------------- measures
 
 def has(texts: pd.Series, phrase: str) -> np.ndarray:
@@ -230,8 +264,10 @@ def top_class_ngrams(df: pd.DataFrame, n: int = 4, k: int = 3) -> pd.DataFrame:
     return pd.DataFrame(rows).set_index("class")
 
 
-def copy_table(df: pd.DataFrame, fewshot_file: Path) -> pd.DataFrame:
-    fs = json.load(open(fewshot_file, encoding="utf-8"))["examples"]
+def copy_table(df: pd.DataFrame, fewshot_files: list[Path]) -> pd.DataFrame:
+    """Several files (a run that joins batches with different few-shot files): the union of their
+    examples, so a chat counts as copying if it shares a run with any of them."""
+    fs = [e for f in fewshot_files for e in json.load(open(f, encoding="utf-8"))["examples"]]
     fs_words = [words(e["messages"]) for e in fs]
     grams = {n: set().union(*[{tuple(ws[i:i + n]) for ws in c for i in range(len(ws) - n + 1)}
                               for c in fs_words]) for n in (4, 6)}
@@ -345,10 +381,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--run", action="append", required=True,
                     help="name=run_id_or_batch:fewshots_file, e.g. v9=20261206T101010Z:configs/fewshots_v3.json")
     ap.add_argument("--log", default="results/experiment_logs/generation_log.jsonl")
-    ap.add_argument("--batch-log", default="results/experiment_logs/generation_log_batch1.jsonl")
-    ap.add_argument("--configs", default="configs/sampled/configs_seed42_n6000.jsonl")
+    ap.add_argument("--batch-log", nargs="+", default=["results/experiment_logs/generation_log_batch1.jsonl"],
+                    help="one or more batch generation logs")
+    ap.add_argument("--configs", nargs="+", default=["configs/sampled/configs_seed42_n6000.jsonl"],
+                    help="one or more sampled-configs files (several seeds are joined)")
     ap.add_argument("--keep", action="append", default=[],
                     help="name=csv: for that run keep only the config_ids in the csv (e.g. the judge's kept list)")
+    ap.add_argument("--judged", action="store_true",
+                    help="every run whose source is batch names: keep only the chats the judge kept "
+                         "(results/experiment_logs/<batch>/kept_12b_<batch>.csv)")
+    ap.add_argument("--sample", type=int, default=0,
+                    help="compare at the same size: draw this many chats from every larger run, per class")
+    ap.add_argument("--sample-seed", type=int, default=1)
     ap.add_argument("--kept", default="results/experiment_logs/batch1/kept_12b_batch1.csv",
                     help="check (A): batch-1 chats the judge kept")
     ap.add_argument("--split-map", default="configs/splits/group_split_seed42.json",
@@ -360,10 +404,10 @@ def main(argv: list[str] | None = None) -> int:
                     help="also write every chat of that run as readable Markdown")
     args = ap.parse_args(argv)
 
-    configs = {c["config_id"]: c for c in read_jsonl(ROOT / args.configs)}
+    configs = {c["config_id"]: c for f in args.configs for c in read_jsonl(ROOT / f)}
     bcfg = yaml.safe_load(open(ROOT / args.baselines, encoding="utf-8"))
     seed, tcfg = bcfg["seed"], bcfg["tfidf"]
-    logs = [ROOT / args.log, ROOT / args.batch_log]
+    logs = [ROOT / args.log] + [ROOT / f for f in args.batch_log]
     keep = {n: set(pd.read_csv(ROOT / f)["config_id"]) for n, f in (k.split("=", 1) for k in args.keep)}
 
     runs = {}
@@ -373,7 +417,11 @@ def main(argv: list[str] | None = None) -> int:
         df = load_run(source, logs, configs)
         if name in keep:
             df = df[df["chat_id"].isin(keep[name])].reset_index(drop=True)
-        runs[name] = (df, ROOT / fewshots)
+        if args.judged:
+            df = df[df["chat_id"].isin(judged_ids(source.split("+")))].reset_index(drop=True)
+        if args.sample:
+            df = sample_chats(df, args.sample, args.sample_seed)
+        runs[name] = (df, [ROOT / f for f in fewshots.split("+")])
 
     if args.dump_chats:
         name, path = args.dump_chats
@@ -387,9 +435,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"check (A): trained on {len(tr)} batch-1 train chats", file=sys.stderr)
 
     out = ["# Style check: openers, template phrases, few-shot copying, TF-IDF before the hook", ""]
-    out.append("Runs: " + "; ".join(f"**{n}** = {len(df)} chats ({', '.join(f'{lab} {k}' for lab, k in df['label'].value_counts().reindex(LABELS).fillna(0).astype(int).items())}), few-shots `{fs.relative_to(ROOT).as_posix()}`"
+    out.append("Runs: " + "; ".join(f"**{n}** = {len(df)} chats ({', '.join(f'{lab} {k}' for lab, k in df['label'].value_counts().reindex(LABELS).fillna(0).astype(int).items())}), few-shots {' + '.join(f'`{f.relative_to(ROOT).as_posix()}`' for f in fs)}"
                                     for n, (df, fs) in runs.items()))
     out.append("")
+    if args.judged:
+        out += ["Only the chats the LLM judge kept (the chats of the dataset).", ""]
+    if args.sample:
+        out += [f"Every run with more than {args.sample} chats is a sample of {args.sample} chats "
+                f"(per class, same class shares as the run; seed {args.sample_seed}).", ""]
     op, ng, cp, gm, ta, cv = {}, {}, {}, {}, {}, {}
     for name, (df, fs) in runs.items():
         op[name], ng[name], cp[name], gm[name] = opener_table(df), top_class_ngrams(df), copy_table(df, fs), game_table(df)
