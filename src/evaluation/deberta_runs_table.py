@@ -108,7 +108,8 @@ def main() -> None:
     args = ap.parse_args()
     runs = list(args.runs)
     if args.prefix:
-        runs += sorted({p.name[: -len("_val.json")] for p in METRICS.glob(f"{args.prefix}*_val.json")} - set(runs))
+        found = {p.name[: -len("_train_log.json")] for p in LOGS.glob(f"{args.prefix}*_train_log.json")}
+        runs += sorted(found - set(runs))       # one row per trained run (not per *_val.json: xgen_val matches too)
     if not runs:
         raise SystemExit("no runs given / found")
 
