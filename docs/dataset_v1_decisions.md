@@ -55,3 +55,18 @@ Each decision below was checked against the generation logs, the code or the rea
 Practical: generation runs on one machine per batch; the LLM judge runs on Kaggle as before; v1.0 is split
 into `data/processed/splits` (the batch-1 split is rebuilt with `src.data.rebuild_batch` when needed);
 `src/data/freeze_dataset.py` writes the manifest with counts per class, batch, generator and length band.
+
+## Batches as run (18-20.12)
+
+| batch | configs | generated | after filters 1-4 | kept by the judge |
+|---|---|---|---|---|
+| batch2 | 1,300 | 1,292 | 1,236 | 1,030 (83%) |
+| batch3 | 2,500 | 2,487 | 2,456 | 2,074 (85%) |
+
+Generation ran on a separate Azure OpenAI resource (Germany West Central; the student subscription allows only a
+few regions), same model and version (gpt-5-mini 2025-08-07, Global Standard, automatic version upgrades off).
+Cost from the logged tokens: batch 2 $3.81, batch 3 $8.08. Batch 3 was run twice with the same command (the second
+run retried the 56 configs that had failed 3 attempts; 43 succeeded). The judge returned no answer for the 4
+longest batch-3 chats (the last batch on one GPU; most likely out of memory), so they are not in the dataset.
+Long chats are kept less often by the judge (batch 2: 71%, batch 3: 66%; short chats 88-90%).
+

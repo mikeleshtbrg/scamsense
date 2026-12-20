@@ -1,0 +1,112 @@
+{
+  "version": "v1.0",
+  "created_utc": "2026-12-20T08:30:24Z",
+  "chats_file": "data/processed/v1.0/chats.jsonl",
+  "chats_sha256": "3cc477a1ec6015d313dda201c7598510ddf88fae632a4190daa85dbf4c7058d5",
+  "n_chats": 5081,
+  "per_class": {
+    "legit": 2100,
+    "fake_middleman": 709,
+    "fake_payment": 703,
+    "phishing": 825,
+    "impersonation": 744
+  },
+  "per_class_share": {
+    "legit": 0.413,
+    "fake_middleman": 0.14,
+    "fake_payment": 0.138,
+    "phishing": 0.162,
+    "impersonation": 0.146
+  },
+  "per_prompt_version": {
+    "v8": 1581,
+    "v9": 3500
+  },
+  "per_length_band": {
+    "6-20 (one range)": 1581,
+    "long": 388,
+    "normal": 1512,
+    "short": 1600
+  },
+  "batches": [
+    {
+      "batch": "batch1",
+      "prompt_version": "v8",
+      "configs_file": "configs/sampled/configs_seed42_n6000.jsonl",
+      "configs_sha256": "752f94cd6090c7890050950af92f995b927078e868d55066d972785a30c68da2",
+      "chats": 1581,
+      "per_class": {
+        "legit": 671,
+        "fake_middleman": 219,
+        "fake_payment": 207,
+        "phishing": 245,
+        "impersonation": 239
+      },
+      "per_length_band": {
+        "6-20 (one range)": 1581
+      },
+      "judged_file_sha256": "2b615e7e2c7cecba66e381b50846122b816f01a810c0ed6f0a85a215bc453f56"
+    },
+    {
+      "batch": "gate_v9",
+      "prompt_version": "v9",
+      "configs_file": "configs/sampled/configs_seed43_n6000.jsonl",
+      "configs_sha256": "bc2ecdf07f6f9a575e26e367f8dc199f53fae6a19f08cb980329ccc019a9c881",
+      "chats": 396,
+      "per_class": {
+        "legit": 155,
+        "fake_middleman": 59,
+        "fake_payment": 56,
+        "phishing": 69,
+        "impersonation": 57
+      },
+      "per_length_band": {
+        "long": 30,
+        "normal": 248,
+        "short": 118
+      },
+      "judged_file_sha256": "f15e3088bc5e673e6e4d8bb1fa2fb9a595f829399bc1263befb5eaee4df390a6"
+    },
+    {
+      "batch": "batch2",
+      "prompt_version": "v9",
+      "configs_file": "configs/sampled/configs_seed44_n6000.jsonl",
+      "configs_sha256": "5b2001a9a881512954bfc6b048c46bd5a934c544de26ba05bfb32d870403e8c4",
+      "chats": 1030,
+      "per_class": {
+        "legit": 421,
+        "fake_middleman": 157,
+        "fake_payment": 136,
+        "phishing": 173,
+        "impersonation": 143
+      },
+      "per_length_band": {
+        "long": 127,
+        "normal": 391,
+        "short": 512
+      },
+      "judged_file_sha256": "254c35326e3ade52a695e6c44b20044d9a09b10f5971779d03354d1b12558717"
+    },
+    {
+      "batch": "batch3",
+      "prompt_version": "v9",
+      "configs_file": "configs/sampled/configs_seed44_n6000.jsonl",
+      "configs_sha256": "5b2001a9a881512954bfc6b048c46bd5a934c544de26ba05bfb32d870403e8c4",
+      "chats": 2074,
+      "per_class": {
+        "legit": 853,
+        "fake_middleman": 274,
+        "fake_payment": 304,
+        "phishing": 338,
+        "impersonation": 305
+      },
+      "per_length_band": {
+        "long": 231,
+        "normal": 873,
+        "short": 970
+      },
+      "judged_file_sha256": "84f392d9ffa2557019054aaedea7ec690960c7834c651c5ff37c9d89b83b2b88"
+    }
+  ],
+  "rule": "Frozen: do not edit these chats. A changed dataset gets a new version."
+}
