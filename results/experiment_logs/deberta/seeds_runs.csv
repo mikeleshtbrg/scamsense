@@ -1,0 +1,8 @@
+run,learning_rate,class_weights,seed,epochs_planned,stopped_at_epoch,best_val_chat_f1_during_training,train_min,val_chat_f1,val_fa_rate,val_fa,xgen_chat_f1,xgen_fa_rate,xgen_fa,real_chat_f1,real_detected,real_legit_fa_n,real_legit_fa,val_fake_middleman_recall,xgen_fake_middleman_recall,under_cap,config,xgen_fa_n,real_detected_n
+deberta_v1_lr2e5_cw_s42,2e-05,True,42.0,3.0,2.0,0.9988873708180066,36.2,0.999,0.0,0/259,0.693,0.03636363636363636,2/55,0.418,10/21,1,1/18,1.0,0.455,True,deberta_v1_lr2e5_cw,2.0,10.0
+deberta_v1_lr2e5_cw_s43,2e-05,True,43.0,3.0,3.0,0.9977649521869519,52.4,0.998,0.015444015444015444,4/259,0.836,0.18181818181818182,10/55,0.478,13/21,5,5/18,1.0,0.773,False,deberta_v1_lr2e5_cw,10.0,13.0
+deberta_v1_lr2e5_cw_s44,2e-05,True,44.0,3.0,2.0,1.0,35.1,1.0,0.003861003861003861,1/259,0.777,0.16363636363636364,9/55,0.421,11/21,3,3/18,1.0,0.864,False,deberta_v1_lr2e5_cw,9.0,11.0
+deberta_v1_lr2e5_s42,2e-05,False,42.0,3.0,2.5,0.9982039409064486,43.4,0.998,0.003861003861003861,1/259,0.805,0.05454545454545454,3/55,0.433,11/21,3,3/18,0.992,0.636,False,deberta_v1_lr2e5,3.0,11.0
+deberta_v1_lr2e5_s43,2e-05,False,43.0,3.0,3.0,1.0,52.4,1.0,0.007722007722007722,2/259,0.81,0.09090909090909091,5/55,0.486,12/21,3,3/18,1.0,0.818,False,deberta_v1_lr2e5,5.0,12.0
+deberta_v1_lr2e5_s44,2e-05,False,44.0,3.0,2.0,1.0,35.9,1.0,0.003861003861003861,1/259,0.813,0.05454545454545454,3/55,0.402,10/21,3,3/18,1.0,0.773,False,deberta_v1_lr2e5,3.0,10.0
+llama_zs_v2,,,,,,,,0.511,0.0,0/81,0.732,0.03636363636363636,2/55,0.446,11/21,1,1/18,0.556,0.955,True,llama_zs_v2,2.0,11.0

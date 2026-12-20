@@ -1,0 +1,3 @@
+config,n_seeds,seeds_under_cap,val_chat_f1_mean,val_chat_f1_sd,val_fa_rate_mean,val_fa_rate_sd,xgen_chat_f1_mean,xgen_chat_f1_sd,xgen_fa_n_mean,xgen_fa_n_sd,real_chat_f1_mean,real_chat_f1_sd,real_detected_n_mean,real_detected_n_sd,real_legit_fa_n_mean,real_legit_fa_n_sd,xgen_fake_middleman_recall_mean,xgen_fake_middleman_recall_sd,stopped_at_epoch_mean,stopped_at_epoch_sd,train_min_mean,train_min_sd,under_cap_mean
+deberta_v1_lr2e5_cw,3,1,0.999,0.001,0.0064,0.008,0.7687,0.0719,7.0,4.3589,0.439,0.0338,11.3333,1.5275,3.0,2.0,0.6973,0.2147,2.3333,0.5774,41.2333,9.6862,False
+deberta_v1_lr2e5,3,0,0.9993,0.0012,0.0051,0.0022,0.8093,0.004,3.6667,1.1547,0.4403,0.0425,11.0,1.0,3.0,0.0,0.7423,0.0948,2.5,0.5,43.9,8.2614,False
