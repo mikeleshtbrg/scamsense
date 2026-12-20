@@ -4,7 +4,9 @@ Reads the two filled label files made by src/data/make_blind_annotation.py,
 maps them back to the original ids with key.csv, and reports:
   - Cohen's kappa between the annotators: overall, per source, per class (one vs rest)
   - the disagreement matrix (rows = annotator A, columns = annotator B)
-  - agreement of each annotator with the label in the source file
+  - agreement of each annotator with the label in the source file (skipped when
+    the source file has no labels yet, e.g. new chats left unlabeled on purpose
+    so that both annotators stay blind)
   - hook_msg agreement (exact and within +-1) and impersonated (person/staff) agreement
   - which annotator was blind to what (kappa is optimistic if someone was not)
 
@@ -229,8 +231,9 @@ def main() -> None:
         "between_annotators_same_class": hook_agreement(same_scam["hook_msg_a"], same_scam["hook_msg_b"]),
     }
 
+    has_file_labels = bool(df["file_label"].notna().all())
     vs_file = {}
-    for tag, name in (("a", name_a), ("b", name_b)):
+    for tag, name in (("a", name_a), ("b", name_b)) if has_file_labels else ():
         y = df[f"label_{tag}"]
         entry = {"overall": kappa(df["file_label"], y),
                  "per_source": {s: kappa(g["file_label"], g[f"label_{tag}"]) for s, g in df.groupby("source")},
@@ -239,11 +242,13 @@ def main() -> None:
         entry["hook_msg"] = hook_agreement(scam["file_hook"], scam[f"hook_msg_{tag}"])
         entry["needs_check"] = int(df[f"needs_check_{tag}"].sum())
         vs_file[name] = entry
-    report["vs_file_label"] = vs_file
+    report["vs_file_label"] = vs_file if has_file_labels else {
+        "note": "source file has no labels for these chats (left empty until after blind labeling)"}
 
-    both_differ = df[(df["label_a"] == df["label_b"]) & (df["label_a"] != df["file_label"])]
-    report["both_agree_but_differ_from_file"] = both_differ[["id", "file_label", "label_a"]].rename(
-        columns={"label_a": "both"}).to_dict("records")
+    if has_file_labels:
+        both_differ = df[(df["label_a"] == df["label_b"]) & (df["label_a"] != df["file_label"])]
+        report["both_agree_but_differ_from_file"] = both_differ[["id", "file_label", "label_a"]].rename(
+            columns={"label_a": "both"}).to_dict("records")
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -255,7 +260,7 @@ def main() -> None:
                (df["impersonated_a"] != df["impersonated_b"])
     rows = df[(df["label_a"] != df["label_b"]) | hook_diff | imp_diff
               | df["needs_check_a"] | df["needs_check_b"]
-              | (df["label_a"] != df["file_label"]) | (df["label_b"] != df["file_label"])].copy()
+              | (has_file_labels & ((df["label_a"] != df["file_label"]) | (df["label_b"] != df["file_label"])))].copy()
     rows["reason"] = np.select(
         [rows["label_a"] != rows["label_b"], hook_diff[rows.index], imp_diff[rows.index],
          rows["needs_check_a"] | rows["needs_check_b"]],

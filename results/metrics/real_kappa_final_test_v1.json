@@ -1,0 +1,170 @@
+{
+  "dataset": "data\\samples\\real_test\\final_test_v1_unlabeled.jsonl",
+  "date": "2026-12-20",
+  "annotators": {
+    "a": "mikele",
+    "b": "vered"
+  },
+  "n_chats": 21,
+  "n_per_source": {
+    "real": 21
+  },
+  "blindness": {
+    "mikele": "did not see these chats before labeling",
+    "vered": "collected and transcribed the 21 chats (saw them before labeling)",
+    "setup": "blind files: chat text only, new ids, different order per annotator; no label, hook_msg, source, legit_subtype, impersonated or notes shown",
+    "caveat": "if an annotator built the set or transcribed chats, kappa and agreement with the file label are optimistic"
+  },
+  "inter_annotator": {
+    "overall": {
+      "n": 21,
+      "kappa": 0.688,
+      "observed_agreement": 0.81,
+      "note": null,
+      "ci95_bootstrap": [
+        0.38,
+        0.922
+      ]
+    },
+    "per_source": {
+      "real": {
+        "n": 21,
+        "kappa": 0.688,
+        "observed_agreement": 0.81,
+        "note": null
+      }
+    },
+    "per_class_one_vs_rest": {
+      "legit": {
+        "kappa": 0.69,
+        "count_a": 7,
+        "count_b": 8
+      },
+      "fake_middleman": {
+        "kappa": 0.715,
+        "count_a": 10,
+        "count_b": 11
+      },
+      "fake_payment": {
+        "kappa": 0.774,
+        "count_a": 3,
+        "count_b": 2
+      },
+      "phishing": {
+        "kappa": null,
+        "note": "class not used by either side"
+      },
+      "impersonation": {
+        "kappa": 0.0,
+        "count_a": 1,
+        "count_b": 0
+      }
+    },
+    "disagreement_matrix": {
+      "rows": "mikele",
+      "cols": "vered",
+      "overall": {
+        "legit": {
+          "legit": 6,
+          "fake_middleman": 1,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "fake_middleman": {
+          "legit": 1,
+          "fake_middleman": 9,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "fake_payment": {
+          "legit": 1,
+          "fake_middleman": 0,
+          "fake_payment": 2,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "phishing": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "impersonation": {
+          "legit": 0,
+          "fake_middleman": 1,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 0
+        }
+      },
+      "per_source": {
+        "real": {
+          "legit": {
+            "legit": 6,
+            "fake_middleman": 1,
+            "fake_payment": 0,
+            "phishing": 0,
+            "impersonation": 0
+          },
+          "fake_middleman": {
+            "legit": 1,
+            "fake_middleman": 9,
+            "fake_payment": 0,
+            "phishing": 0,
+            "impersonation": 0
+          },
+          "fake_payment": {
+            "legit": 1,
+            "fake_middleman": 0,
+            "fake_payment": 2,
+            "phishing": 0,
+            "impersonation": 0
+          },
+          "phishing": {
+            "legit": 0,
+            "fake_middleman": 0,
+            "fake_payment": 0,
+            "phishing": 0,
+            "impersonation": 0
+          },
+          "impersonation": {
+            "legit": 0,
+            "fake_middleman": 1,
+            "fake_payment": 0,
+            "phishing": 0,
+            "impersonation": 0
+          }
+        }
+      }
+    }
+  },
+  "phishing_vs_impersonation": {
+    "n_disagreements": 0,
+    "n_with_staff_claim": 0,
+    "ids": []
+  },
+  "impersonated_agreement": {
+    "n_both_impersonation": 0,
+    "same": 0
+  },
+  "hook_msg": {
+    "between_annotators_both_scam": {
+      "n": 12,
+      "exact": 0.25,
+      "within_1": 0.25,
+      "mean_abs_diff": 17.08
+    },
+    "between_annotators_same_class": {
+      "n": 11,
+      "exact": 0.273,
+      "within_1": 0.273,
+      "mean_abs_diff": 17.82
+    }
+  },
+  "vs_file_label": {
+    "note": "source file has no labels for these chats (left empty until after blind labeling)"
+  }
+}
