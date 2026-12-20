@@ -14,6 +14,12 @@ Writes (run name from the config, e.g. deberta_e1):
         - timing: seconds per epoch, train examples per second, GPU
         - recall: per class, and for impersonation split by truncated / not truncated prefixes
 
+Options in the config (all optional, old configs still run):
+    class_weights: true            weighted cross-entropy, weight = n / (n_classes * n_class) on the train prefixes used
+    save_checkpoints: true         save at every evaluation (keeps the best and the last), reload the best at the end
+    early_stopping_patience: N     stop after N evaluations without a better val chat macro-F1 (needs save_checkpoints)
+    save_model: true               keep the best weights in outputs/<run>/final/ (checkpoints are deleted afterwards)
+
 Usage (from the repo root):
     python -m src.training.train_deberta --config configs/deberta.yaml
     python -m src.training.train_deberta --config configs/deberta.yaml --smoke   # tiny run, outputs/smoke/
@@ -24,6 +30,7 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import json
+import shutil
 import time
 from pathlib import Path
 
@@ -33,7 +40,7 @@ import torch
 import yaml
 from sklearn.metrics import f1_score, recall_score
 from transformers import (AutoModelForSequenceClassification, AutoTokenizer, DataCollatorWithPadding,
-                          Trainer, TrainingArguments)
+                          EarlyStoppingCallback, Trainer, TrainingArguments)
 
 from src.evaluation.evaluate import LABELS, save_metrics
 from src.models.baselines import load_split, write_report
@@ -71,6 +78,30 @@ class SequentialEvalTrainer(Trainer):
         return torch.utils.data.SequentialSampler(eval_dataset)
 
 
+class WeightedTrainer(SequentialEvalTrainer):
+    """Cross-entropy with one weight per class (rare classes count more in the loss)."""
+
+    def __init__(self, *args, class_weights: torch.Tensor, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.class_weights = class_weights
+        # the loss below is a plain mean per batch, so the Trainer must divide it by the accumulation steps itself
+        self.model_accepts_loss_kwargs = False
+
+    def compute_loss(self, model, inputs, return_outputs=False, **kwargs):
+        labels = inputs.pop("labels")
+        outputs = model(**inputs)
+        logits = outputs.logits.float()
+        loss = torch.nn.functional.cross_entropy(logits, labels, weight=self.class_weights.to(logits.device))
+        return (loss, outputs) if return_outputs else loss
+
+
+def class_weight_vector(train: pd.DataFrame) -> torch.Tensor:
+    """n / (n_classes * n_class) for every label in LABELS (a class missing from train gets weight 1)."""
+    counts = train["y_true"].value_counts()
+    n, k = len(train), len(LABELS)
+    return torch.tensor([n / (k * counts[l]) if counts.get(l, 0) else 1.0 for l in LABELS], dtype=torch.float32)
+
+
 def chat_macro_f1(df: pd.DataFrame, y_pred: list[str]) -> float:
     """Macro-F1 on the last prefix of each chat (the headline metric), over classes present in y_true."""
     d = df.assign(y_pred=y_pred).sort_values(["chat_id", "k"]).groupby("chat_id").tail(1)
@@ -105,6 +136,13 @@ def training_args(cfg: dict, out_dir: Path, smoke: bool) -> TrainingArguments:
         eval_steps=cfg["eval_fraction_of_epoch"] / cfg["epochs"],   # a float < 1 = share of all training steps
         save_strategy="no", report_to="none", dataloader_num_workers=2, disable_tqdm=False,
     )
+    if smoke:
+        kw["max_steps"] = 4
+        kw["eval_steps"] = 2                 # two evaluations, so checkpoints / best-model reload are exercised too
+    if cfg.get("save_checkpoints"):
+        # save at every evaluation, keep the best and the last, reload the best (by val chat macro-F1) at the end
+        kw.update(save_strategy="steps", save_steps=kw["eval_steps"], save_total_limit=2,
+                  load_best_model_at_end=True, metric_for_best_model="chat_macro_f1", greater_is_better=True)
     if "warmup_ratio" in fields:
         kw["warmup_ratio"] = cfg["warmup_ratio"]
     else:                                    # transformers 5: warmup_steps < 1 is a share of all steps
@@ -114,8 +152,6 @@ def training_args(cfg: dict, out_dir: Path, smoke: bool) -> TrainingArguments:
             kw["train_sampling_strategy"] = "group_by_length"
         else:
             kw["group_by_length"] = True
-    if smoke:
-        kw["max_steps"] = 4
     return TrainingArguments(**kw)
 
 
@@ -158,14 +194,17 @@ def recall_summary(df: pd.DataFrame) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser(description="Fine-tune DeBERTa-v3 on ScamSense prefixes.")
     ap.add_argument("--config", default="configs/deberta.yaml")
-    ap.add_argument("--smoke", action="store_true", help="40 train / 30 eval prefixes, 4 steps; writes to outputs/smoke/")
+    ap.add_argument("--smoke", action="store_true",
+                    help="40 train prefixes, 3 chats per eval set, 4 steps; writes to outputs/smoke/")
     args = ap.parse_args()
 
     cfg = yaml.safe_load(open(args.config, encoding="utf-8"))
     if "test" in cfg["eval_sets"]:
         raise SystemExit("the synthetic test split is kept for the final run; use val and real_test")
-    if cfg.get("class_weights"):
-        raise SystemExit("class_weights: true is not implemented yet (the first run is without them)")
+    if cfg.get("early_stopping_patience") and not cfg.get("save_checkpoints"):
+        raise SystemExit("early_stopping_patience needs save_checkpoints: true (the best checkpoint is reloaded)")
+    if "val" not in cfg["eval_sets"]:
+        raise SystemExit("eval_sets must include val (early stopping and the training curve use it)")
     seed = set_seed(cfg["seed"])
     run = cfg["run_name"] + ("_smoke" if args.smoke else "")
     root = Path("outputs/smoke") if args.smoke else Path(".")
@@ -204,14 +243,29 @@ def main() -> None:
         **{dtype_arg: torch.float32})
     model.float()
     targs = training_args(cfg, Path("outputs") / run, args.smoke)
-    trainer = SequentialEvalTrainer(model=model, args=targs, train_dataset=train_ds, eval_dataset=eval_ds["val"],
-                      data_collator=DataCollatorWithPadding(tok), processing_class=tok,
-                      compute_metrics=make_compute_metrics(evals["val"]))
+    common = dict(model=model, args=targs, train_dataset=train_ds, eval_dataset=eval_ds["val"],
+                  data_collator=DataCollatorWithPadding(tok), processing_class=tok,
+                  compute_metrics=make_compute_metrics(evals["val"]))
+    if cfg.get("early_stopping_patience"):
+        common["callbacks"] = [EarlyStoppingCallback(early_stopping_patience=int(cfg["early_stopping_patience"]))]
+    weights = class_weight_vector(train) if cfg.get("class_weights") else None
+    if weights is not None:
+        print("class weights:", {l: round(float(w), 3) for l, w in zip(LABELS, weights)})
+        trainer = WeightedTrainer(**common, class_weights=weights)
+    else:
+        trainer = SequentialEvalTrainer(**common)
 
     t0 = time.time()
     result = trainer.train()
     train_sec = time.time() - t0
     history = trainer.state.log_history
+    best = {"best_val_chat_macro_f1": trainer.state.best_metric,
+            "best_checkpoint": trainer.state.best_model_checkpoint,
+            "stopped_at_epoch": round(float(trainer.state.epoch or 0), 2),
+            "stopped_at_step": int(trainer.state.global_step),
+            "early_stopped": bool(cfg.get("early_stopping_patience"))
+            and trainer.state.global_step < trainer.state.max_steps}
+    print("best model:", best)
 
     # ---- final predictions on every evaluation set
     summary = {}
@@ -226,7 +280,8 @@ def main() -> None:
         d[COLS].to_csv(pred_dir / f"{name}.csv", index=False)
         config = {"model": cfg["model"], "eval_set": set_name, "seed": seed, **{k: cfg[k] for k in (
             "drop_pre_hook_scam_from_train", "max_length", "truncation_side", "epochs", "learning_rate",
-            "class_weights")}, "train_prefixes": int(len(train))}
+            "class_weights")}, "early_stopping_patience": cfg.get("early_stopping_patience"),
+            "best": best, "train_prefixes": int(len(train))}
         path = save_metrics(d[COLS], name, metric_dir, config)
         write_report(d[COLS], metric_dir / f"{name}_report.txt")
         m = json.loads(path.read_text(encoding="utf-8"))["metrics"]
@@ -259,6 +314,8 @@ def main() -> None:
                    "train_samples_per_second_trainer": result.metrics.get("train_samples_per_second"),
                    "optimizer_steps": trainer.state.max_steps,
                    "note": "train_sec_total includes the val evaluations during training; *_without_eval subtracts them"},
+        "best": best,
+        "class_weights": None if weights is None else {l: float(w) for l, w in zip(LABELS, weights)},
         "per_epoch": per_epoch_table(history),
         "final": {s: {"recall": v["recall"], "predict_sec": v["predict_sec"]} for s, v in summary.items()},
         "log_history": history,
@@ -272,7 +329,12 @@ def main() -> None:
     print("saved", out)
 
     if cfg.get("save_model") and not args.smoke:
-        trainer.save_model(str(Path("outputs") / run / "final"))
+        final = Path("outputs") / run / "final"
+        trainer.save_model(str(final))       # the best weights when save_checkpoints is on
+        print("saved model", final)
+    if cfg.get("save_checkpoints"):
+        for ckpt in (Path("outputs") / run).glob("checkpoint-*"):
+            shutil.rmtree(ckpt, ignore_errors=True)   # optimizer states are large; the best weights are in final/
 
 
 if __name__ == "__main__":

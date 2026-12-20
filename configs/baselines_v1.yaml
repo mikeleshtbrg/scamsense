@@ -1,0 +1,16 @@
+# TF-IDF reference on dataset v1.0 (neutral <LINK>), next to the DeBERTa grid.
+# Used to compare labels with DeBERTa on the real scams, not to choose a DeBERTa config.
+#   python -m src.models.baselines --model tfidf --config configs/baselines_v1.yaml --name tfidf_v1
+
+seed: 42
+splits_dir: data/processed/splits
+eval_sets: [val, xgen_val, real_test]   # never "test" before the final run
+drop_pre_hook_scam_from_train: true
+
+tfidf:
+  ngram_range: [1, 2]
+  min_df: 2
+  sublinear_tf: true
+  max_features: 50000
+  C: 1.0
+  max_iter: 2000
