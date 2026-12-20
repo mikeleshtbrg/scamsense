@@ -1,0 +1,7 @@
+label_a,label_b,idx_a,idx_b,cosine
+fake_middleman,fake_payment,138,279,0.9139642119407654
+fake_middleman,fake_payment,352,434,0.9020383954048157
+legit,fake_middleman,525,2001,0.9103797674179077
+legit,fake_middleman,979,1486,0.9059716463088989
+fake_middleman,phishing,1296,1484,0.9099529981613159
+legit,fake_payment,1452,1884,0.9024447798728943

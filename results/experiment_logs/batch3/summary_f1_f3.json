@@ -1,0 +1,46 @@
+{
+  "n_in": 2487,
+  "n_kept": 2487,
+  "removed_by_filter": {},
+  "per_class": {
+    "legit": {
+      "in": 1004,
+      "f1_schema": 0,
+      "f2_consistency": 0,
+      "f3_text": 0,
+      "kept": 1004
+    },
+    "fake_middleman": {
+      "in": 354,
+      "f1_schema": 0,
+      "f2_consistency": 0,
+      "f3_text": 0,
+      "kept": 354
+    },
+    "fake_payment": {
+      "in": 368,
+      "f1_schema": 0,
+      "f2_consistency": 0,
+      "f3_text": 0,
+      "kept": 368
+    },
+    "phishing": {
+      "in": 381,
+      "f1_schema": 0,
+      "f2_consistency": 0,
+      "f3_text": 0,
+      "kept": 381
+    },
+    "impersonation": {
+      "in": 380,
+      "f1_schema": 0,
+      "f2_consistency": 0,
+      "f3_text": 0,
+      "kept": 380
+    }
+  },
+  "inputs": [
+    "data/raw/synthetic/chats_seed44_batch3.jsonl"
+  ],
+  "run_at": "2026-12-19T16:31:55Z"
+}
