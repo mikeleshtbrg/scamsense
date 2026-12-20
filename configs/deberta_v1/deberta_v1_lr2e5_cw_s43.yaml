@@ -1,0 +1,36 @@
+# DeBERTa-v3-base on dataset v1.0: the same config as deberta_v1_lr2e5_cw_s42 with seed 43 (spread over 3 seeds).
+# The config is chosen on xgen_val (chats from other generators), not on the synthetic val.
+# val drives early stopping and the training curve; real_test is reported, not used for the choice.
+# Run (repo root, one GPU):
+#   CUDA_VISIBLE_DEVICES=0 python -m src.training.train_deberta --config configs/deberta_v1/deberta_v1_lr2e5_cw_s43.yaml
+
+run_name: deberta_v1_lr2e5_cw_s43
+seed: 43
+model: microsoft/deberta-v3-base
+splits_dir: data/processed/splits      # dataset v1.0, neutral <LINK> placeholder in every prefix
+eval_sets: [val, xgen_val, real_test]  # never "test" before the final run
+
+# Data
+drop_pre_hook_scam_from_train: true    # train only on scam prefixes that already contain the hook
+max_length: 512
+truncation_side: left
+
+# Training
+epochs: 3
+learning_rate: 2.0e-5
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 2         # effective batch 16 on one GPU (same as the earlier runs)
+per_device_eval_batch_size: 32
+weight_decay: 0.01
+warmup_ratio: 0.1
+lr_scheduler_type: linear
+fp16: true
+group_by_length: true
+class_weights: true
+
+# Evaluation, checkpoints, early stopping
+logging_steps: 25
+eval_fraction_of_epoch: 0.5            # val loss + val macro-F1 twice per epoch (6 points over 3 epochs)
+save_checkpoints: true                 # checkpoint at every evaluation, best one reloaded at the end
+early_stopping_patience: 2             # stop after one epoch (2 evaluations) without a better val chat macro-F1
+save_model: true                       # best weights in outputs/<run_name>/final/

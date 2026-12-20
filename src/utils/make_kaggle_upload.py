@@ -3,11 +3,15 @@
 Code (src/, configs/), the train / val / xgen_val / real_test prefixes of dataset v1.0 and the Llama zero-shot v2
 reference results. The synthetic test split is left out on purpose.
 
-Usage (repo root):  python -m src.utils.make_kaggle_upload
+Usage (repo root):
+    python -m src.utils.make_kaggle_upload
+    python -m src.utils.make_kaggle_upload --include-runs deberta_v1_lr2e5_cw_s42 deberta_v1_lr2e5_s42
+        also packs the metrics, predictions and training logs of runs already trained (for a mean over seeds)
 """
 
 from __future__ import annotations
 
+import argparse
 import zipfile
 from pathlib import Path
 
@@ -15,19 +19,28 @@ SPLITS = ["train", "val", "xgen_val", "real_test"]
 OUT = Path("outputs/kaggle/scamsense_deberta_upload.zip")
 
 
-def files() -> list[Path]:
+def files(include_runs: list[str]) -> list[Path]:
     out = [p for p in Path("src").rglob("*") if p.is_file() and "__pycache__" not in p.parts]
     out += [p for p in Path("configs").rglob("*") if p.is_file()]
     out += [Path("requirements.txt")]
     out += [Path(f"data/processed/splits/{s}_prefixes.jsonl") for s in SPLITS]
     out += sorted(Path("results/metrics").glob("llama_zs_v2_*"))
     out += sorted(Path("results/predictions").glob("llama_zs_v2_*.csv"))
+    for run in include_runs:
+        found = sorted(Path("results/metrics").glob(f"{run}_*")) + sorted(Path("results/predictions").glob(f"{run}_*.csv"))
+        found += [Path(f"results/experiment_logs/deberta/{run}_train_log.json")]
+        if len(found) < 4:
+            raise SystemExit(f"no results for {run}")
+        out += found
     return out
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--include-runs", nargs="*", default=[])
+    args = ap.parse_args()
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    fs = files()
+    fs = files(args.include_runs)
     missing = [p for p in fs if not p.exists()]
     if missing:
         raise SystemExit(f"missing: {missing}")
