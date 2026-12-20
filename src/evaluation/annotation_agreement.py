@@ -9,6 +9,9 @@ maps them back to the original ids with key.csv, and reports:
     so that both annotators stay blind)
   - hook_msg agreement (exact and within +-1) and impersonated (person/staff) agreement
   - which annotator was blind to what (kappa is optimistic if someone was not)
+  - with --by FIELD ...: the same kappa, agreement with the file label and hook
+    agreement per value of extra fields of the source records (e.g. length_band,
+    batch), to see where the labels or hooks of a generator go wrong
 
 Writes the metrics JSON and a disagreements CSV to settle together afterwards.
 
@@ -156,6 +159,8 @@ def main() -> None:
     ap.add_argument("--blind-a", default="", help="what annotator A already knew before labeling")
     ap.add_argument("--blind-b", default="", help="what annotator B already knew before labeling")
     ap.add_argument("--check-only", action="store_true", help="only validate the two files")
+    ap.add_argument("--by", nargs="*", default=[],
+                    help="extra fields of the source records to report per value, e.g. length_band batch")
     args = ap.parse_args()
 
     name_a = args.name_a or Path(args.a).stem.replace("labels_", "")
@@ -174,7 +179,10 @@ def main() -> None:
         return
 
     src = pd.DataFrame([json.loads(l) for l in Path(args.input).open(encoding="utf-8") if l.strip()])
-    src = src[["id", "source", "label", "hook_msg", "impersonated"]].rename(
+    missing = [f for f in args.by if f not in src.columns]
+    if missing:
+        raise SystemExit(f"--by fields not in {args.input}: {missing}")
+    src = src[["id", "source", "label", "hook_msg", "impersonated", *args.by]].rename(
         columns={"label": "file_label", "hook_msg": "file_hook", "impersonated": "file_imp"})
     df = (A.add_suffix("_a").rename(columns={"id_a": "id"})
           .merge(B.add_suffix("_b").rename(columns={"id_b": "id"}), on="id")
@@ -250,6 +258,21 @@ def main() -> None:
         report["both_agree_but_differ_from_file"] = both_differ[["id", "file_label", "label_a"]].rename(
             columns={"label_a": "both"}).to_dict("records")
 
+    if args.by:
+        report["per_field"] = {}
+        for field in args.by:
+            groups = {}
+            for val, g in df.groupby(field):
+                entry = {"between_annotators": kappa(g["label_a"], g["label_b"])}
+                if has_file_labels:
+                    for tag, name in (("a", name_a), ("b", name_b)):
+                        y = g[f"label_{tag}"]
+                        scam = g[(g["file_label"] != "legit") & (y != "legit")]
+                        entry[f"vs_file_{name}"] = kappa(g["file_label"], y)
+                        entry[f"hook_vs_file_{name}"] = hook_agreement(scam["file_hook"], scam[f"hook_msg_{tag}"])
+                groups[str(val)] = entry
+            report["per_field"][field] = groups
+
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -277,6 +300,10 @@ def main() -> None:
     print(f"kappa overall: {overall['kappa']} (observed {overall['observed_agreement']}, CI95 {overall['ci95_bootstrap']})")
     for s, v in report["inter_annotator"]["per_source"].items():
         print(f"  {s}: kappa {v['kappa']} observed {v['observed_agreement']} (n={v['n']})")
+    for field, groups in report.get("per_field", {}).items():
+        for val, e in groups.items():
+            ia = e["between_annotators"]
+            print(f"  {field}={val}: kappa {ia['kappa']} observed {ia['observed_agreement']} (n={ia['n']})")
     print(f"phishing vs impersonation disagreements: {len(pi)}")
     print(f"rows to settle: {len(rows)} -> {args.disagreements}")
     print(f"saved: {out}")

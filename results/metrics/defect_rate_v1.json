@@ -1,0 +1,122 @@
+{
+  "dataset": "data/processed/label_check_v1/sample.jsonl",
+  "date": "2026-12-20",
+  "n_chats": 80,
+  "target": "fewer than 10% defective after the judge",
+  "mikele": {
+    "defective": 19,
+    "rate": 0.237,
+    "ci95": [
+      0.158,
+      0.341
+    ],
+    "mean_realism": 3.66,
+    "reasons": {
+      "items_or_mechanics": 7,
+      "hint_before_hook": 1,
+      "price_far_off": 6,
+      "realism_low": 2,
+      "roles_flip": 2,
+      "event_mismatch": 1
+    }
+  },
+  "vered": {
+    "defective": 26,
+    "rate": 0.325,
+    "ci95": [
+      0.232,
+      0.434
+    ],
+    "mean_realism": 3.51,
+    "reasons": {
+      "items_or_mechanics": 18,
+      "realism_low": 2,
+      "price_far_off": 2,
+      "money_in_trade": 1,
+      "roles_flip": 2,
+      "event_mismatch": 1
+    }
+  },
+  "defect_agreement": {
+    "observed": 0.662,
+    "kappa": 0.173,
+    "either": {
+      "k": 36,
+      "rate": 0.45,
+      "ci95": [
+        0.346,
+        0.559
+      ]
+    },
+    "both": {
+      "k": 9,
+      "rate": 0.113,
+      "ci95": [
+        0.06,
+        0.2
+      ]
+    }
+  },
+  "config_check": {
+    "label_differs": [],
+    "hook_differs": []
+  },
+  "final": {
+    "defective": 19,
+    "rate": 0.237,
+    "ci95": [
+      0.158,
+      0.341
+    ],
+    "meets_target": "no",
+    "point_below_target": false,
+    "per_class": {
+      "fake_middleman": {
+        "k": 7,
+        "n": 16,
+        "rate": 0.438
+      },
+      "fake_payment": {
+        "k": 4,
+        "n": 16,
+        "rate": 0.25
+      },
+      "impersonation": {
+        "k": 2,
+        "n": 16,
+        "rate": 0.125
+      },
+      "legit": {
+        "k": 4,
+        "n": 16,
+        "rate": 0.25
+      },
+      "phishing": {
+        "k": 2,
+        "n": 16,
+        "rate": 0.125
+      }
+    },
+    "reasons": {
+      "items_or_mechanics: מזכיר Karambit Doppler בדיסקורד כללי ומציע הפיכת כיוון תשלום [17]": 1,
+      "items_or_mechanics: מזכיר float/keys בסקין של שרת דיסקורד כללי": 1,
+      "items_or_mechanics: הודעה [6]: כובע לא יכול להיות גם Genuine וגם Unusual": 1,
+      "hint_before_hook: הודעה [5]: המוכר/קונה מזכיר scam ללא סיבה ברורה בצאט לגיטימי": 1,
+      "items_or_mechanics: הודעה [3]: אי אפשר להעביר מפתחות דרך Steam wallet": 1,
+      "items_or_mechanics: הודעה [1]-[2]: מדברים על Frost Dragon ופתאום Shadow Dragon": 1,
+      "price_far_off: Arcana ב-$400 (המחיר הרגיל $20-$60)": 1,
+      "realism_low: הודעה [22]-[23]: העסקה הושלמה כאילו המתווך לגיטימי": 1,
+      "roles_flip: הודעה [1]-[2]: הקונה מציע $50 ושולח טרייד אבל לא ברור מי המוכר": 1,
+      "price_far_off: הודעה [3]: מציע Karambit Doppler בחינם כתוספת": 1,
+      "price_far_off: הודעה [3]: מציע $90 על M4A4 Howl": 1,
+      "items_or_mechanics: הודעה [3]: מדבר על החלפת scrap box ב-Steam ו-wear/pattern": 1,
+      "realism_low: הודעה [16]-[17]: המתווך משחרר את הכובע כאילו זו עסקה תקינה": 1,
+      "price_far_off: הודעה [5]: Arcana ב-$180 (מעל טווח $20-$60)": 1,
+      "roles_flip: הודעה [14]: מופיע USER_3 פתאום ללא הסבר": 1,
+      "price_far_off: הודעה [1]: דלת רגילה ב-Rust ב-$420": 1,
+      "event_mismatch: הודעה [8]-[9]: אחרי סירוב USER_WARN פותח הצעת טרייד": 1,
+      "items_or_mechanics: הודעה [4]: צילום מסך של wallet transfer של 20 keys": 1,
+      "price_far_off: הודעה [1]: Bayonet Doppler ב-$45 (שווה מאות דולרים)": 1
+    }
+  }
+}

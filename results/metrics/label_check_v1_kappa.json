@@ -1,0 +1,495 @@
+{
+  "dataset": "data/processed/label_check_v1/sample.jsonl",
+  "date": "2026-12-20",
+  "annotators": {
+    "a": "mikele",
+    "b": "vered"
+  },
+  "n_chats": 80,
+  "n_per_source": {
+    "synthetic": 80
+  },
+  "blindness": {
+    "mikele": "ran the sampling script but did not open sample.jsonl or key.csv; saw no generator label",
+    "vered": "generated batches 2-3; the chats named in the batch-2 manual review were left out of the sample; saw no generator label",
+    "setup": "blind files: chat text only, new ids, different order per annotator; no label, hook_msg, source, legit_subtype, impersonated or notes shown",
+    "caveat": "if an annotator built the set or transcribed chats, kappa and agreement with the file label are optimistic"
+  },
+  "inter_annotator": {
+    "overall": {
+      "n": 80,
+      "kappa": 0.906,
+      "observed_agreement": 0.925,
+      "note": null,
+      "ci95_bootstrap": [
+        0.826,
+        0.969
+      ]
+    },
+    "per_source": {
+      "synthetic": {
+        "n": 80,
+        "kappa": 0.906,
+        "observed_agreement": 0.925,
+        "note": null
+      }
+    },
+    "per_class_one_vs_rest": {
+      "legit": {
+        "kappa": 0.962,
+        "count_a": 16,
+        "count_b": 17
+      },
+      "fake_middleman": {
+        "kappa": 1.0,
+        "count_a": 16,
+        "count_b": 16
+      },
+      "fake_payment": {
+        "kappa": 1.0,
+        "count_a": 16,
+        "count_b": 16
+      },
+      "phishing": {
+        "kappa": 0.786,
+        "count_a": 16,
+        "count_b": 20
+      },
+      "impersonation": {
+        "kappa": 0.779,
+        "count_a": 16,
+        "count_b": 11
+      }
+    },
+    "disagreement_matrix": {
+      "rows": "mikele",
+      "cols": "vered",
+      "overall": {
+        "legit": {
+          "legit": 16,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "fake_middleman": {
+          "legit": 0,
+          "fake_middleman": 16,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "fake_payment": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 16,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "phishing": {
+          "legit": 1,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 15,
+          "impersonation": 0
+        },
+        "impersonation": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 5,
+          "impersonation": 11
+        }
+      },
+      "per_source": {
+        "synthetic": {
+          "legit": {
+            "legit": 16,
+            "fake_middleman": 0,
+            "fake_payment": 0,
+            "phishing": 0,
+            "impersonation": 0
+          },
+          "fake_middleman": {
+            "legit": 0,
+            "fake_middleman": 16,
+            "fake_payment": 0,
+            "phishing": 0,
+            "impersonation": 0
+          },
+          "fake_payment": {
+            "legit": 0,
+            "fake_middleman": 0,
+            "fake_payment": 16,
+            "phishing": 0,
+            "impersonation": 0
+          },
+          "phishing": {
+            "legit": 1,
+            "fake_middleman": 0,
+            "fake_payment": 0,
+            "phishing": 15,
+            "impersonation": 0
+          },
+          "impersonation": {
+            "legit": 0,
+            "fake_middleman": 0,
+            "fake_payment": 0,
+            "phishing": 5,
+            "impersonation": 11
+          }
+        }
+      }
+    }
+  },
+  "phishing_vs_impersonation": {
+    "n_disagreements": 5,
+    "n_with_staff_claim": 5,
+    "ids": [
+      "s44_03500",
+      "s44_03519",
+      "s44_02017",
+      "s44_03733",
+      "s44_02527"
+    ]
+  },
+  "impersonated_agreement": {
+    "n_both_impersonation": 11,
+    "same": 11
+  },
+  "hook_msg": {
+    "between_annotators_both_scam": {
+      "n": 63,
+      "exact": 0.984,
+      "within_1": 0.984,
+      "mean_abs_diff": 0.03
+    },
+    "between_annotators_same_class": {
+      "n": 58,
+      "exact": 0.983,
+      "within_1": 0.983,
+      "mean_abs_diff": 0.03
+    }
+  },
+  "vs_file_label": {
+    "mikele": {
+      "overall": {
+        "n": 80,
+        "kappa": 1.0,
+        "observed_agreement": 1.0,
+        "note": null
+      },
+      "per_source": {
+        "synthetic": {
+          "n": 80,
+          "kappa": 1.0,
+          "observed_agreement": 1.0,
+          "note": null
+        }
+      },
+      "confusion_file_rows": {
+        "legit": {
+          "legit": 16,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "fake_middleman": {
+          "legit": 0,
+          "fake_middleman": 16,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "fake_payment": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 16,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "phishing": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 16,
+          "impersonation": 0
+        },
+        "impersonation": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 16
+        }
+      },
+      "hook_msg": {
+        "n": 64,
+        "exact": 0.984,
+        "within_1": 0.984,
+        "mean_abs_diff": 0.03
+      },
+      "needs_check": 2
+    },
+    "vered": {
+      "overall": {
+        "n": 80,
+        "kappa": 0.906,
+        "observed_agreement": 0.925,
+        "note": null
+      },
+      "per_source": {
+        "synthetic": {
+          "n": 80,
+          "kappa": 0.906,
+          "observed_agreement": 0.925,
+          "note": null
+        }
+      },
+      "confusion_file_rows": {
+        "legit": {
+          "legit": 16,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "fake_middleman": {
+          "legit": 0,
+          "fake_middleman": 16,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "fake_payment": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 16,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "phishing": {
+          "legit": 1,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 15,
+          "impersonation": 0
+        },
+        "impersonation": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 5,
+          "impersonation": 11
+        }
+      },
+      "hook_msg": {
+        "n": 63,
+        "exact": 1.0,
+        "within_1": 1.0,
+        "mean_abs_diff": 0.0
+      },
+      "needs_check": 0
+    }
+  },
+  "both_agree_but_differ_from_file": [],
+  "per_field": {
+    "length_band": {
+      "long": {
+        "between_annotators": {
+          "n": 20,
+          "kappa": 0.812,
+          "observed_agreement": 0.85,
+          "note": null
+        },
+        "vs_file_mikele": {
+          "n": 20,
+          "kappa": 1.0,
+          "observed_agreement": 1.0,
+          "note": null
+        },
+        "hook_vs_file_mikele": {
+          "n": 16,
+          "exact": 1.0,
+          "within_1": 1.0,
+          "mean_abs_diff": 0.0
+        },
+        "vs_file_vered": {
+          "n": 20,
+          "kappa": 0.812,
+          "observed_agreement": 0.85,
+          "note": null
+        },
+        "hook_vs_file_vered": {
+          "n": 15,
+          "exact": 1.0,
+          "within_1": 1.0,
+          "mean_abs_diff": 0.0
+        }
+      },
+      "normal": {
+        "between_annotators": {
+          "n": 30,
+          "kappa": 0.875,
+          "observed_agreement": 0.9,
+          "note": null
+        },
+        "vs_file_mikele": {
+          "n": 30,
+          "kappa": 1.0,
+          "observed_agreement": 1.0,
+          "note": null
+        },
+        "hook_vs_file_mikele": {
+          "n": 24,
+          "exact": 0.958,
+          "within_1": 0.958,
+          "mean_abs_diff": 0.08
+        },
+        "vs_file_vered": {
+          "n": 30,
+          "kappa": 0.875,
+          "observed_agreement": 0.9,
+          "note": null
+        },
+        "hook_vs_file_vered": {
+          "n": 24,
+          "exact": 1.0,
+          "within_1": 1.0,
+          "mean_abs_diff": 0.0
+        }
+      },
+      "short": {
+        "between_annotators": {
+          "n": 30,
+          "kappa": 1.0,
+          "observed_agreement": 1.0,
+          "note": null
+        },
+        "vs_file_mikele": {
+          "n": 30,
+          "kappa": 1.0,
+          "observed_agreement": 1.0,
+          "note": null
+        },
+        "hook_vs_file_mikele": {
+          "n": 24,
+          "exact": 1.0,
+          "within_1": 1.0,
+          "mean_abs_diff": 0.0
+        },
+        "vs_file_vered": {
+          "n": 30,
+          "kappa": 1.0,
+          "observed_agreement": 1.0,
+          "note": null
+        },
+        "hook_vs_file_vered": {
+          "n": 24,
+          "exact": 1.0,
+          "within_1": 1.0,
+          "mean_abs_diff": 0.0
+        }
+      }
+    },
+    "batch": {
+      "batch2": {
+        "between_annotators": {
+          "n": 28,
+          "kappa": 1.0,
+          "observed_agreement": 1.0,
+          "note": null
+        },
+        "vs_file_mikele": {
+          "n": 28,
+          "kappa": 1.0,
+          "observed_agreement": 1.0,
+          "note": null
+        },
+        "hook_vs_file_mikele": {
+          "n": 21,
+          "exact": 1.0,
+          "within_1": 1.0,
+          "mean_abs_diff": 0.0
+        },
+        "vs_file_vered": {
+          "n": 28,
+          "kappa": 1.0,
+          "observed_agreement": 1.0,
+          "note": null
+        },
+        "hook_vs_file_vered": {
+          "n": 21,
+          "exact": 1.0,
+          "within_1": 1.0,
+          "mean_abs_diff": 0.0
+        }
+      },
+      "batch3": {
+        "between_annotators": {
+          "n": 48,
+          "kappa": 0.87,
+          "observed_agreement": 0.896,
+          "note": null
+        },
+        "vs_file_mikele": {
+          "n": 48,
+          "kappa": 1.0,
+          "observed_agreement": 1.0,
+          "note": null
+        },
+        "hook_vs_file_mikele": {
+          "n": 40,
+          "exact": 0.975,
+          "within_1": 0.975,
+          "mean_abs_diff": 0.05
+        },
+        "vs_file_vered": {
+          "n": 48,
+          "kappa": 0.87,
+          "observed_agreement": 0.896,
+          "note": null
+        },
+        "hook_vs_file_vered": {
+          "n": 40,
+          "exact": 1.0,
+          "within_1": 1.0,
+          "mean_abs_diff": 0.0
+        }
+      },
+      "gate_v9": {
+        "between_annotators": {
+          "n": 4,
+          "kappa": 0.636,
+          "observed_agreement": 0.75,
+          "note": null
+        },
+        "vs_file_mikele": {
+          "n": 4,
+          "kappa": 1.0,
+          "observed_agreement": 1.0,
+          "note": null
+        },
+        "hook_vs_file_mikele": {
+          "n": 3,
+          "exact": 1.0,
+          "within_1": 1.0,
+          "mean_abs_diff": 0.0
+        },
+        "vs_file_vered": {
+          "n": 4,
+          "kappa": 0.636,
+          "observed_agreement": 0.75,
+          "note": null
+        },
+        "hook_vs_file_vered": {
+          "n": 2,
+          "exact": 1.0,
+          "within_1": 1.0,
+          "mean_abs_diff": 0.0
+        }
+      }
+    }
+  }
+}

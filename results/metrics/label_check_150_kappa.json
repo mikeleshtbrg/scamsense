@@ -1,0 +1,271 @@
+{
+  "date": "2026-12-20",
+  "annotators": {
+    "a": "mikele",
+    "b": "vered"
+  },
+  "rounds": {
+    "label_check_batch1_kappa": {
+      "dataset": "data/processed/label_check_batch1/sample.jsonl",
+      "n": 70,
+      "kappa": 1.0,
+      "observed_agreement": 1.0
+    },
+    "label_check_v1_kappa": {
+      "dataset": "data/processed/label_check_v1/sample.jsonl",
+      "n": 80,
+      "kappa": 0.906,
+      "observed_agreement": 0.925
+    }
+  },
+  "n_chats": 150,
+  "method": "label pairs rebuilt from each round's disagreement matrix and pooled; hook agreement = n-weighted mean of the rounds",
+  "inter_annotator": {
+    "overall": {
+      "n": 150,
+      "kappa": 0.95,
+      "observed_agreement": 0.96,
+      "note": null,
+      "ci95_bootstrap": [
+        0.908,
+        0.983
+      ]
+    },
+    "per_class_one_vs_rest": {
+      "legit": {
+        "kappa": 0.979,
+        "count_a": 30,
+        "count_b": 31
+      },
+      "fake_middleman": {
+        "kappa": 1.0,
+        "count_a": 30,
+        "count_b": 30
+      },
+      "fake_payment": {
+        "kappa": 1.0,
+        "count_a": 30,
+        "count_b": 30
+      },
+      "phishing": {
+        "kappa": 0.881,
+        "count_a": 30,
+        "count_b": 34
+      },
+      "impersonation": {
+        "kappa": 0.889,
+        "count_a": 30,
+        "count_b": 25
+      }
+    },
+    "disagreement_matrix": {
+      "rows": "mikele",
+      "cols": "vered",
+      "overall": {
+        "legit": {
+          "legit": 30,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "fake_middleman": {
+          "legit": 0,
+          "fake_middleman": 30,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "fake_payment": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 30,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "phishing": {
+          "legit": 1,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 29,
+          "impersonation": 0
+        },
+        "impersonation": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 5,
+          "impersonation": 25
+        }
+      }
+    }
+  },
+  "hook_msg_between_annotators_same_class": {
+    "n": 114,
+    "exact": 0.991,
+    "within_1": 0.991,
+    "mean_abs_diff": 0.02
+  },
+  "vs_file_label": {
+    "mikele": {
+      "n": 150,
+      "kappa": 1.0,
+      "observed_agreement": 1.0,
+      "note": null,
+      "ci95_bootstrap": [
+        1.0,
+        1.0
+      ],
+      "per_class_one_vs_rest": {
+        "legit": {
+          "kappa": 1.0,
+          "count_a": 30,
+          "count_b": 30
+        },
+        "fake_middleman": {
+          "kappa": 1.0,
+          "count_a": 30,
+          "count_b": 30
+        },
+        "fake_payment": {
+          "kappa": 1.0,
+          "count_a": 30,
+          "count_b": 30
+        },
+        "phishing": {
+          "kappa": 1.0,
+          "count_a": 30,
+          "count_b": 30
+        },
+        "impersonation": {
+          "kappa": 1.0,
+          "count_a": 30,
+          "count_b": 30
+        }
+      },
+      "confusion_file_rows": {
+        "legit": {
+          "legit": 30,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "fake_middleman": {
+          "legit": 0,
+          "fake_middleman": 30,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "fake_payment": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 30,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "phishing": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 30,
+          "impersonation": 0
+        },
+        "impersonation": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 30
+        }
+      },
+      "hook_msg": {
+        "n": 120,
+        "exact": 0.991,
+        "within_1": 0.991,
+        "mean_abs_diff": 0.02
+      }
+    },
+    "vered": {
+      "n": 150,
+      "kappa": 0.95,
+      "observed_agreement": 0.96,
+      "note": null,
+      "ci95_bootstrap": [
+        0.908,
+        0.983
+      ],
+      "per_class_one_vs_rest": {
+        "legit": {
+          "kappa": 0.979,
+          "count_a": 30,
+          "count_b": 31
+        },
+        "fake_middleman": {
+          "kappa": 1.0,
+          "count_a": 30,
+          "count_b": 30
+        },
+        "fake_payment": {
+          "kappa": 1.0,
+          "count_a": 30,
+          "count_b": 30
+        },
+        "phishing": {
+          "kappa": 0.881,
+          "count_a": 30,
+          "count_b": 34
+        },
+        "impersonation": {
+          "kappa": 0.889,
+          "count_a": 30,
+          "count_b": 25
+        }
+      },
+      "confusion_file_rows": {
+        "legit": {
+          "legit": 30,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "fake_middleman": {
+          "legit": 0,
+          "fake_middleman": 30,
+          "fake_payment": 0,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "fake_payment": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 30,
+          "phishing": 0,
+          "impersonation": 0
+        },
+        "phishing": {
+          "legit": 1,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 29,
+          "impersonation": 0
+        },
+        "impersonation": {
+          "legit": 0,
+          "fake_middleman": 0,
+          "fake_payment": 0,
+          "phishing": 5,
+          "impersonation": 25
+        }
+      },
+      "hook_msg": {
+        "n": 119,
+        "exact": 1.0,
+        "within_1": 1.0,
+        "mean_abs_diff": 0.0
+      }
+    }
+  }
+}
