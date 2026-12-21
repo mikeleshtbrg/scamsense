@@ -1,0 +1,139 @@
+model,run,set,variant,file,note,f1,fa_n,n_legit,fa_rate,warned,n_scam,classes,right,alert_median,n_real_legit,other_fa_n,n_other
+Keyword rules,v1_rules,val,orig,v1_rules_val.csv,,0.6774521536938951,50.0,259.0,0.19305019305019305,373,498,,,,,,
+Keyword rules,v1_rules,val,noev,v1_rules_noev_val.csv,,0.6774521536938951,50.0,259.0,0.19305019305019305,373,498,,,,,,
+Keyword rules,v1_rules,val,typo10,v1_rules_typo10_val.csv,,0.6629566181450454,47.0,259.0,0.18146718146718147,361,498,,,,,,
+Keyword rules,v1_rules,val,typo20,v1_rules_typo20_val.csv,,0.6247231969836402,49.0,259.0,0.1891891891891892,342,498,,,,,,
+Keyword rules,v1_rules,val,slang,v1_rules_slang_val.csv,,0.6716269981275026,50.0,259.0,0.19305019305019305,369,498,,,,,,
+Keyword rules,v1_rules,xgen_val,orig,v1_rules_xgen_val.csv,,0.6543189961977598,9.0,55.0,0.16363636363636364,78,112,,,,,,
+Keyword rules,v1_rules,xgen_val,typo10,v1_rules_typo10_xgen_val.csv,,0.6221111111111112,6.0,55.0,0.10909090909090909,72,112,,,,,,
+Keyword rules,v1_rules,xgen_val,typo20,v1_rules_typo20_xgen_val.csv,,0.6082818991873318,10.0,55.0,0.18181818181818182,70,112,,,,,,
+Keyword rules,v1_rules,xgen_val,slang,v1_rules_slang_xgen_val.csv,,0.6543189961977598,9.0,55.0,0.16363636363636364,78,112,,,,,,
+Keyword rules,v1_rules,real_test,orig,v1_rules_real_test.csv,,0.26666666666666666,,,,11,21,3.0,8.0,0.0,0.0,4.0,18.0
+Keyword rules,v1_rules,real_test,typo10,v1_rules_typo10_real_test.csv,,0.24561403508771928,,,,10,21,3.0,7.0,0.0,0.0,4.0,18.0
+Keyword rules,v1_rules,real_test,typo20,v1_rules_typo20_real_test.csv,,0.579124579124579,,,,11,21,3.0,10.0,0.0,0.0,4.0,18.0
+Keyword rules,v1_rules,real_test,slang,v1_rules_slang_real_test.csv,,0.26666666666666666,,,,11,21,3.0,8.0,0.0,0.0,4.0,18.0
+Keyword rules,v1_rules,real_test,noscam,v1_rules_noscam_real_test.csv,,0.26666666666666666,,,,11,21,3.0,8.0,0.0,0.0,4.0,18.0
+TF-IDF + LR,v1_tfidf,val,orig,v1_tfidf_val.csv,,0.9912919443421169,45.0,259.0,0.17374517374517376,492,498,,,,,,
+TF-IDF + LR,v1_tfidf,val,noev,v1_tfidf_noev_val.csv,,0.985367309283153,59.0,259.0,0.2277992277992278,494,498,,,,,,
+TF-IDF + LR,v1_tfidf,val,typo10,v1_tfidf_typo10_val.csv,,0.9894677462045818,48.0,259.0,0.18532818532818532,492,498,,,,,,
+TF-IDF + LR,v1_tfidf,val,typo20,v1_tfidf_typo20_val.csv,,0.9865502489219746,45.0,259.0,0.17374517374517376,492,498,,,,,,
+TF-IDF + LR,v1_tfidf,val,slang,v1_tfidf_slang_val.csv,,0.9817487606551151,73.0,259.0,0.28185328185328185,496,498,,,,,,
+TF-IDF + LR,v1_tfidf,xgen_val,orig,v1_tfidf_xgen_val.csv,,0.7176636567940915,23.0,55.0,0.41818181818181815,81,112,,,,,,
+TF-IDF + LR,v1_tfidf,xgen_val,typo10,v1_tfidf_typo10_xgen_val.csv,,0.6868083885772565,24.0,55.0,0.43636363636363634,79,112,,,,,,
+TF-IDF + LR,v1_tfidf,xgen_val,typo20,v1_tfidf_typo20_xgen_val.csv,,0.6602374283046553,21.0,55.0,0.38181818181818183,77,112,,,,,,
+TF-IDF + LR,v1_tfidf,xgen_val,slang,v1_tfidf_slang_xgen_val.csv,,0.7396120145890813,26.0,55.0,0.4727272727272727,91,112,,,,,,
+TF-IDF + LR,v1_tfidf,real_test,orig,v1_tfidf_real_test.csv,,0.4069264069264069,,,,13,21,3.0,11.0,0.0,0.0,8.0,18.0
+TF-IDF + LR,v1_tfidf,real_test,typo10,v1_tfidf_typo10_real_test.csv,,0.4069264069264069,,,,13,21,3.0,11.0,0.0,0.0,9.0,18.0
+TF-IDF + LR,v1_tfidf,real_test,typo20,v1_tfidf_typo20_real_test.csv,,0.4069264069264069,,,,13,21,3.0,11.0,0.0,0.0,9.0,18.0
+TF-IDF + LR,v1_tfidf,real_test,slang,v1_tfidf_slang_real_test.csv,,0.4908424908424909,,,,15,21,3.0,13.0,0.0,0.0,8.0,18.0
+TF-IDF + LR,v1_tfidf,real_test,noscam,v1_tfidf_noscam_real_test.csv,,0.4069264069264069,,,,13,21,3.0,11.0,0.0,0.0,9.0,18.0
+SBERT + LR,v1_sbert,val,orig,v1_sbert_val.csv,,0.9279712886966355,120.0,259.0,0.46332046332046334,476,498,,,,,,
+SBERT + LR,v1_sbert,val,noev,v1_sbert_noev_val.csv,,0.8941509277671562,156.0,259.0,0.6023166023166023,482,498,,,,,,
+SBERT + LR,v1_sbert,val,typo10,v1_sbert_typo10_val.csv,,0.9021042674599654,143.0,259.0,0.5521235521235521,473,498,,,,,,
+SBERT + LR,v1_sbert,val,typo20,v1_sbert_typo20_val.csv,,0.886385655028243,163.0,259.0,0.6293436293436293,477,498,,,,,,
+SBERT + LR,v1_sbert,val,slang,v1_sbert_slang_val.csv,,0.8731355194504868,190.0,259.0,0.7335907335907336,490,498,,,,,,
+SBERT + LR,v1_sbert,xgen_val,orig,v1_sbert_xgen_val.csv,,0.5069243778374668,47.0,55.0,0.8545454545454545,96,112,,,,,,
+SBERT + LR,v1_sbert,xgen_val,typo10,v1_sbert_typo10_xgen_val.csv,,0.47216463414634147,48.0,55.0,0.8727272727272727,98,112,,,,,,
+SBERT + LR,v1_sbert,xgen_val,typo20,v1_sbert_typo20_xgen_val.csv,,0.4303968305120379,48.0,55.0,0.8727272727272727,100,112,,,,,,
+SBERT + LR,v1_sbert,xgen_val,slang,v1_sbert_slang_xgen_val.csv,,0.5305806718850374,48.0,55.0,0.8727272727272727,101,112,,,,,,
+SBERT + LR,v1_sbert,real_test,orig,v1_sbert_real_test.csv,,0.5050505050505051,,,,19,21,3.0,12.0,0.0,0.0,13.0,18.0
+SBERT + LR,v1_sbert,real_test,typo10,v1_sbert_typo10_real_test.csv,,0.43463203463203465,,,,19,21,3.0,11.0,0.0,0.0,16.0,18.0
+SBERT + LR,v1_sbert,real_test,typo20,v1_sbert_typo20_real_test.csv,,0.4444444444444445,,,,20,21,3.0,13.0,0.0,0.0,18.0,18.0
+SBERT + LR,v1_sbert,real_test,slang,v1_sbert_slang_real_test.csv,,0.5889665889665889,,,,21,21,3.0,14.0,0.0,0.0,15.0,18.0
+SBERT + LR,v1_sbert,real_test,noscam,v1_sbert_noscam_real_test.csv,,0.5050505050505051,,,,19,21,3.0,12.0,0.0,0.0,12.0,18.0
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s42,val,orig,deberta_v1_lr2e5_s42_val.csv,,0.9982039409064486,1.0,259.0,0.003861003861003861,498,498,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s42,val,noev,deberta_v1_lr2e5_s42_noev_val.csv,,0.9866975824662368,2.0,259.0,0.007722007722007722,497,498,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s42,val,typo10,deberta_v1_lr2e5_s42_typo10_val.csv,,0.996860200362893,3.0,259.0,0.011583011583011582,498,498,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s42,val,typo20,deberta_v1_lr2e5_s42_typo20_val.csv,,0.9939523117839297,2.0,259.0,0.007722007722007722,497,498,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s42,val,slang,deberta_v1_lr2e5_s42_slang_val.csv,,0.996860200362893,3.0,259.0,0.011583011583011582,498,498,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s42,xgen_val,orig,deberta_v1_lr2e5_s42_xgen_val.csv,,0.8052098197430384,3.0,55.0,0.05454545454545454,93,112,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s42,xgen_val,typo10,deberta_v1_lr2e5_s42_typo10_xgen_val.csv,,0.7707023239917976,3.0,55.0,0.05454545454545454,87,112,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s42,xgen_val,typo20,deberta_v1_lr2e5_s42_typo20_xgen_val.csv,,0.7240193988042979,2.0,55.0,0.03636363636363636,81,112,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s42,xgen_val,slang,deberta_v1_lr2e5_s42_slang_xgen_val.csv,,0.7981897691032019,5.0,55.0,0.09090909090909091,94,112,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s42,real_test,orig,deberta_v1_lr2e5_s42_real_test.csv,,0.43333333333333335,,,,15,21,3.0,11.0,0.0,0.0,3.0,18.0
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s42,real_test,typo10,deberta_v1_lr2e5_s42_typo10_real_test.csv,,0.3878787878787879,,,,14,21,3.0,10.0,0.0,0.0,3.0,18.0
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s42,real_test,typo20,deberta_v1_lr2e5_s42_typo20_real_test.csv,,0.43333333333333335,,,,15,21,3.0,11.0,0.0,0.0,4.0,18.0
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s42,real_test,slang,deberta_v1_lr2e5_s42_slang_real_test.csv,,0.3878787878787879,,,,14,21,3.0,10.0,0.0,0.0,3.0,18.0
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s42,real_test,noscam,deberta_v1_lr2e5_s42_noscam_real_test.csv,,0.43333333333333335,,,,15,21,3.0,11.0,0.0,0.0,3.0,18.0
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s43,val,orig,deberta_v1_lr2e5_s43_val.csv,,1.0,2.0,259.0,0.007722007722007722,498,498,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s43,val,noev,deberta_v1_lr2e5_s43_noev_val.csv,,0.998448102820678,4.0,259.0,0.015444015444015444,498,498,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s43,val,typo10,deberta_v1_lr2e5_s43_typo10_val.csv,,1.0,2.0,259.0,0.007722007722007722,498,498,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s43,val,typo20,deberta_v1_lr2e5_s43_typo20_val.csv,,1.0,2.0,259.0,0.007722007722007722,498,498,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s43,val,slang,deberta_v1_lr2e5_s43_slang_val.csv,,0.9973286548927195,2.0,259.0,0.007722007722007722,498,498,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s43,xgen_val,orig,deberta_v1_lr2e5_s43_xgen_val.csv,,0.810431037888665,5.0,55.0,0.09090909090909091,90,112,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s43,xgen_val,typo10,deberta_v1_lr2e5_s43_typo10_xgen_val.csv,,0.8129053438942531,6.0,55.0,0.10909090909090909,90,112,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s43,xgen_val,typo20,deberta_v1_lr2e5_s43_typo20_xgen_val.csv,,0.7707946039076763,6.0,55.0,0.10909090909090909,83,112,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s43,xgen_val,slang,deberta_v1_lr2e5_s43_slang_xgen_val.csv,,0.8281231637090141,7.0,55.0,0.12727272727272726,93,112,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s43,real_test,orig,deberta_v1_lr2e5_s43_real_test.csv,,0.48582995951417,,,,15,21,3.0,12.0,0.0,0.0,3.0,18.0
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s43,real_test,typo10,deberta_v1_lr2e5_s43_typo10_real_test.csv,,0.43333333333333335,,,,15,21,3.0,11.0,0.0,0.0,3.0,18.0
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s43,real_test,typo20,deberta_v1_lr2e5_s43_typo20_real_test.csv,,0.47179487179487184,,,,16,21,3.0,12.0,0.0,0.0,3.0,18.0
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s43,real_test,slang,deberta_v1_lr2e5_s43_slang_real_test.csv,,0.47179487179487184,,,,16,21,3.0,12.0,0.0,0.0,3.0,18.0
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s43,real_test,noscam,deberta_v1_lr2e5_s43_noscam_real_test.csv,,0.48582995951417,,,,15,21,3.0,12.0,0.0,0.0,3.0,18.0
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s44,val,orig,deberta_v1_lr2e5_s44_val.csv,,1.0,1.0,259.0,0.003861003861003861,498,498,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s44,val,noev,deberta_v1_lr2e5_s44_noev_val.csv,,0.9987847680266071,1.0,259.0,0.003861003861003861,497,498,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s44,val,typo10,deberta_v1_lr2e5_s44_typo10_val.csv,,1.0,1.0,259.0,0.003861003861003861,498,498,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s44,val,typo20,deberta_v1_lr2e5_s44_typo20_val.csv,,1.0,0.0,259.0,0.0,498,498,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s44,val,slang,deberta_v1_lr2e5_s44_slang_val.csv,,0.9971986941276814,1.0,259.0,0.003861003861003861,498,498,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s44,xgen_val,orig,deberta_v1_lr2e5_s44_xgen_val.csv,,0.8127903469079939,3.0,55.0,0.05454545454545454,86,112,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s44,xgen_val,typo10,deberta_v1_lr2e5_s44_typo10_xgen_val.csv,,0.7854212082597609,3.0,55.0,0.05454545454545454,81,112,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s44,xgen_val,typo20,deberta_v1_lr2e5_s44_typo20_xgen_val.csv,,0.7524060230602114,2.0,55.0,0.03636363636363636,79,112,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s44,xgen_val,slang,deberta_v1_lr2e5_s44_slang_xgen_val.csv,,0.8248366561343661,4.0,55.0,0.07272727272727272,90,112,,,,,,
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s44,real_test,orig,deberta_v1_lr2e5_s44_real_test.csv,,0.40191387559808617,,,,13,21,3.0,10.0,0.0,0.0,3.0,18.0
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s44,real_test,typo10,deberta_v1_lr2e5_s44_typo10_real_test.csv,,0.40191387559808617,,,,13,21,3.0,10.0,0.0,0.0,3.0,18.0
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s44,real_test,typo20,deberta_v1_lr2e5_s44_typo20_real_test.csv,,0.5014245014245015,,,,14,21,3.0,12.0,0.0,0.0,3.0,18.0
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s44,real_test,slang,deberta_v1_lr2e5_s44_slang_real_test.csv,,0.4473684210526316,,,,14,21,3.0,11.0,0.0,0.0,3.0,18.0
+"DeBERTa-v3-base chat + events (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_s44,real_test,noscam,deberta_v1_lr2e5_s44_noscam_real_test.csv,,0.40191387559808617,,,,13,21,3.0,10.0,0.0,0.0,3.0,18.0
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s42,val,orig,deberta_v1_lr2e5_noev_s42_val.csv,,0.9986469692297628,2.0,259.0,0.007722007722007722,498,498,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s42,val,noev,deberta_v1_lr2e5_noev_s42_val.csv,,0.9986469692297628,2.0,259.0,0.007722007722007722,498,498,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s42,val,typo10,deberta_v1_lr2e5_noev_s42_typo10_val.csv,,0.9986469692297628,3.0,259.0,0.011583011583011582,498,498,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s42,val,typo20,deberta_v1_lr2e5_noev_s42_typo20_val.csv,,0.9947247477913626,3.0,259.0,0.011583011583011582,498,498,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s42,val,slang,deberta_v1_lr2e5_noev_s42_slang_val.csv,,0.9804622869643292,17.0,259.0,0.06563706563706563,498,498,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s42,xgen_val,orig,deberta_v1_lr2e5_noev_s42_xgen_val.csv,,0.8431553295189659,3.0,55.0,0.05454545454545454,99,112,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s42,xgen_val,typo10,deberta_v1_lr2e5_noev_s42_typo10_xgen_val.csv,,0.8083983807459788,2.0,55.0,0.03636363636363636,93,112,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s42,xgen_val,typo20,deberta_v1_lr2e5_noev_s42_typo20_xgen_val.csv,,0.781290246798483,3.0,55.0,0.05454545454545454,90,112,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s42,xgen_val,slang,deberta_v1_lr2e5_noev_s42_slang_xgen_val.csv,,0.8320163508238826,6.0,55.0,0.10909090909090909,100,112,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s42,real_test,orig,deberta_v1_lr2e5_noev_s42_real_test.csv,,0.5473684210526316,,,,17,21,3.0,14.0,0.0,0.0,3.0,18.0
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s42,real_test,typo10,deberta_v1_lr2e5_noev_s42_typo10_real_test.csv,,0.5473684210526316,,,,17,21,3.0,14.0,0.0,0.0,3.0,18.0
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s42,real_test,typo20,deberta_v1_lr2e5_noev_s42_typo20_real_test.csv,,0.518796992481203,,,,16,21,3.0,13.0,0.0,0.0,4.0,18.0
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s42,real_test,slang,deberta_v1_lr2e5_noev_s42_slang_real_test.csv,,0.5238095238095238,,,,17,21,3.0,14.0,0.0,0.0,3.0,18.0
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s42,real_test,noscam,deberta_v1_lr2e5_noev_s42_noscam_real_test.csv,,0.5473684210526316,,,,17,21,3.0,14.0,0.0,0.0,3.0,18.0
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s43,val,orig,deberta_v1_lr2e5_noev_s43_val.csv,,0.9927214268123359,8.0,259.0,0.03088803088803089,497,498,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s43,val,noev,deberta_v1_lr2e5_noev_s43_val.csv,,0.9927214268123359,8.0,259.0,0.03088803088803089,497,498,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s43,val,typo10,deberta_v1_lr2e5_noev_s43_typo10_val.csv,,0.9905737878669237,11.0,259.0,0.04247104247104247,495,498,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s43,val,typo20,deberta_v1_lr2e5_noev_s43_typo20_val.csv,,0.9848484871069882,13.0,259.0,0.05019305019305019,493,498,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s43,val,slang,deberta_v1_lr2e5_noev_s43_slang_val.csv,,0.9851465551121794,11.0,259.0,0.04247104247104247,497,498,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s43,xgen_val,orig,deberta_v1_lr2e5_noev_s43_xgen_val.csv,,0.8113149899196411,17.0,55.0,0.3090909090909091,97,112,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s43,xgen_val,typo10,deberta_v1_lr2e5_noev_s43_typo10_xgen_val.csv,,0.7744596732256225,17.0,55.0,0.3090909090909091,94,112,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s43,xgen_val,typo20,deberta_v1_lr2e5_noev_s43_typo20_xgen_val.csv,,0.7011595564064588,15.0,55.0,0.2727272727272727,89,112,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s43,xgen_val,slang,deberta_v1_lr2e5_noev_s43_slang_xgen_val.csv,,0.7876183191316738,16.0,55.0,0.2909090909090909,97,112,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s43,real_test,orig,deberta_v1_lr2e5_noev_s43_real_test.csv,,0.6074561403508771,,,,17,21,3.0,16.0,0.0,0.0,5.0,18.0
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s43,real_test,typo10,deberta_v1_lr2e5_noev_s43_typo10_real_test.csv,,0.5879629629629629,,,,17,21,3.0,15.0,0.0,0.0,5.0,18.0
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s43,real_test,typo20,deberta_v1_lr2e5_noev_s43_typo20_real_test.csv,,0.6074561403508771,,,,17,21,3.0,16.0,0.0,0.0,5.0,18.0
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s43,real_test,slang,deberta_v1_lr2e5_noev_s43_slang_real_test.csv,,0.5723684210526315,,,,18,21,3.0,15.0,0.0,0.0,5.0,18.0
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s43,real_test,noscam,deberta_v1_lr2e5_noev_s43_noscam_real_test.csv,,0.6074561403508771,,,,17,21,3.0,16.0,0.0,0.0,5.0,18.0
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s44,val,orig,deberta_v1_lr2e5_noev_s44_val.csv,,0.9969493835711768,2.0,259.0,0.007722007722007722,498,498,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s44,val,noev,deberta_v1_lr2e5_noev_s44_val.csv,,0.9969493835711768,2.0,259.0,0.007722007722007722,498,498,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s44,val,typo10,deberta_v1_lr2e5_noev_s44_typo10_val.csv,,0.9944817783384223,3.0,259.0,0.011583011583011582,498,498,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s44,val,typo20,deberta_v1_lr2e5_noev_s44_typo20_val.csv,,0.9884653788890132,8.0,259.0,0.03088803088803089,498,498,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s44,val,slang,deberta_v1_lr2e5_noev_s44_slang_val.csv,,0.9776827324674713,20.0,259.0,0.07722007722007722,498,498,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s44,xgen_val,orig,deberta_v1_lr2e5_noev_s44_xgen_val.csv,,0.8183014082393502,6.0,55.0,0.10909090909090909,93,112,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s44,xgen_val,typo10,deberta_v1_lr2e5_noev_s44_typo10_xgen_val.csv,,0.8122225215248472,6.0,55.0,0.10909090909090909,92,112,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s44,xgen_val,typo20,deberta_v1_lr2e5_noev_s44_typo20_xgen_val.csv,,0.8126434816908816,3.0,55.0,0.05454545454545454,86,112,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s44,xgen_val,slang,deberta_v1_lr2e5_noev_s44_slang_xgen_val.csv,,0.8457993285047067,7.0,55.0,0.12727272727272726,96,112,,,,,,
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s44,real_test,orig,deberta_v1_lr2e5_noev_s44_real_test.csv,,0.5047619047619047,,,,17,21,3.0,13.0,0.0,0.0,3.0,18.0
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s44,real_test,typo10,deberta_v1_lr2e5_noev_s44_typo10_real_test.csv,,0.47179487179487184,,,,16,21,3.0,12.0,0.0,0.0,3.0,18.0
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s44,real_test,typo20,deberta_v1_lr2e5_noev_s44_typo20_real_test.csv,,0.5047619047619047,,,,17,21,3.0,13.0,0.0,0.0,3.0,18.0
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s44,real_test,slang,deberta_v1_lr2e5_noev_s44_slang_real_test.csv,,0.5238095238095238,,,,17,21,3.0,14.0,0.0,0.0,3.0,18.0
+"DeBERTa-v3-base chat only, chosen (lr 2e-5, 3 seeds)",deberta_v1_lr2e5_noev_s44,real_test,noscam,deberta_v1_lr2e5_noev_s44_noscam_real_test.csv,,0.5047619047619047,,,,17,21,3.0,13.0,0.0,0.0,3.0,18.0
+Llama-3.1-8B zero-shot v2,llama_zs_v2,val,orig,llama_zs_v2_v1_val.csv,,0.501987950818543,5.0,259.0,0.019305019305019305,217,498,,,,,,
+Llama-3.1-8B zero-shot v2,llama_zs_v2,val,noev,llama_zs_v2_v1_noev_val.csv,,0.5280457380206054,6.0,259.0,0.023166023166023165,236,498,,,,,,
+Llama-3.1-8B zero-shot v2,llama_zs_v2,xgen_val,orig,llama_zs_v2_xgen_val.csv,,0.7321374277896017,2.0,55.0,0.03636363636363636,83,112,,,,,,
+Llama-3.1-8B zero-shot v2,llama_zs_v2,xgen_val,typo20,llama_zs_v2_typo20_xgen_val.csv,,0.7490244842876421,7.0,55.0,0.12727272727272726,85,112,,,,,,
+Llama-3.1-8B zero-shot v2,llama_zs_v2,xgen_val,slang,llama_zs_v2_slang_xgen_val.csv,,0.7698762296514199,2.0,55.0,0.03636363636363636,85,112,,,,,,
+Llama-3.1-8B zero-shot v2,llama_zs_v2,real_test,orig,llama_zs_v2_real_test.csv,,0.44607843137254904,,,,15,21,3.0,11.0,0.0,0.0,1.0,18.0
+Llama-3.1-8B zero-shot v2,llama_zs_v2,real_test,typo20,llama_zs_v2_typo20_real_test.csv,,0.6527777777777777,,,,15,21,3.0,11.0,0.0,0.0,1.0,18.0
+Llama-3.1-8B zero-shot v2,llama_zs_v2,real_test,slang,llama_zs_v2_slang_real_test.csv,,0.3682539682539683,,,,12,21,3.0,8.0,0.0,0.0,1.0,18.0
+Llama-3.1-8B zero-shot v2,llama_zs_v2,real_test,noscam,llama_zs_v2_noscam_real_test.csv,,0.65,,,,14,21,3.0,11.0,0.0,0.0,1.0,18.0
+Llama-3.1-8B few-shot v2 (2 per class),llama_fs2_v2,val,orig,llama_fs2_v2_val.csv,"val of batch 1 only (231 chats), not v1.0",0.8185380176166852,49.0,81.0,0.6049382716049383,140,150,,,,,,
+Llama-3.1-8B few-shot v2 (2 per class),llama_fs2_v2,xgen_val,orig,llama_fs2_v2_xgen_val.csv,,0.80405800888683,36.0,55.0,0.6545454545454545,111,112,,,,,,
+Llama-3.1-8B few-shot v2 (2 per class),llama_fs2_v2,real_test,orig,llama_fs2_v2_real_test.csv,,0.6984126984126983,,,,20,21,3.0,14.0,0.0,0.0,8.0,18.0

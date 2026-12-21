@@ -1,0 +1,16 @@
+variant,set,prefixes,prefixes_changed,chats,chats_changed,word_change_rate_last_prefix,event_lines_removed_last_prefix,file,sha256
+noev,val,8231,5078,757,655,0.0,807,data/processed/robustness/noev/val_prefixes.jsonl,324035855044bb63
+typo10,val,8231,7838,757,752,0.0718,0,data/processed/robustness/typo10/val_prefixes.jsonl,73c5437ac93ab293
+typo20,val,8231,8098,757,757,0.1416,0,data/processed/robustness/typo20/val_prefixes.jsonl,a48efe5906bb6624
+slang,val,8231,8026,757,756,0.1247,0,data/processed/robustness/slang/val_prefixes.jsonl,f5e9eb10f7e5fdf0
+noscam,val,8231,315,757,69,0.0007,0,data/processed/robustness/noscam/val_prefixes.jsonl,346e0544824370a8
+noev,xgen_val,1528,0,167,0,0.0,0,data/processed/robustness/noev/xgen_val_prefixes.jsonl,6bf42209f55d782c
+typo10,xgen_val,1528,1219,167,148,0.0633,0,data/processed/robustness/typo10/xgen_val_prefixes.jsonl,0ba45ba78d41e2ca
+typo20,xgen_val,1528,1418,167,162,0.1165,0,data/processed/robustness/typo20/xgen_val_prefixes.jsonl,2666e6cd290fe5f2
+slang,xgen_val,1528,1151,167,147,0.0608,0,data/processed/robustness/slang/xgen_val_prefixes.jsonl,0a4bd26cc2e3c01b
+noscam,xgen_val,1528,219,167,39,0.0035,0,data/processed/robustness/noscam/xgen_val_prefixes.jsonl,a28454de8d30d71c
+noev,real_test,782,0,39,0,0.0,0,data/processed/robustness/noev/real_test_prefixes.jsonl,04a191f0016345d0
+typo10,real_test,782,737,39,37,0.0685,0,data/processed/robustness/typo10/real_test_prefixes.jsonl,1a08a207f436b810
+typo20,real_test,782,758,39,39,0.1177,0,data/processed/robustness/typo20/real_test_prefixes.jsonl,d1577233910ce0a3
+slang,real_test,782,725,39,39,0.0837,0,data/processed/robustness/slang/real_test_prefixes.jsonl,a2903cbe918015d9
+noscam,real_test,782,198,39,11,0.0031,0,data/processed/robustness/noscam/real_test_prefixes.jsonl,1e59955c5c39f799
