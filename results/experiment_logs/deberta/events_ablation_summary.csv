@@ -1,0 +1,66 @@
+set,slice,metric,chat_events_mean,chat_events_sd,chat_only_mean,chat_only_sd,delta_mean,delta_sd,n_seeds,n_chats
+val,all,alert_time_median_exact,0.0,0.0,0.0,0.0,0.0,0.0,3,497
+val,all,chat_macro_f1,0.9994,0.001,0.9961,0.0031,0.0033,0.0039,3,757
+val,all,legit_false_alarms,1.3333,0.5774,4.0,3.4641,-2.6667,2.8868,3,259
+val,class=fake_middleman,chat_f1,0.9986,0.0024,0.9972,0.0048,0.0014,0.0063,3,121
+val,class=fake_middleman,chat_recall,0.9972,0.0048,0.9972,0.0048,0.0,0.0083,3,121
+val,class=fake_payment,chat_f1,0.9984,0.0028,0.9919,0.0028,0.0064,0.0056,3,103
+val,class=fake_payment,chat_recall,1.0,0.0,0.9968,0.0056,0.0032,0.0056,3,103
+val,class=impersonation,chat_f1,1.0,0.0,0.9951,0.0056,0.0049,0.0056,3,138
+val,class=impersonation,chat_recall,1.0,0.0,0.9928,0.0126,0.0072,0.0126,3,138
+val,class=legit,chat_f1,1.0,0.0,0.9974,0.0011,0.0026,0.0011,3,259
+val,class=legit,chat_recall,1.0,0.0,0.9961,0.0,0.0039,0.0,3,259
+val,class=phishing,chat_f1,1.0,0.0,0.9988,0.0021,0.0012,0.0021,3,136
+val,class=phishing,chat_recall,1.0,0.0,1.0,0.0,0.0,0.0,3,136
+val,length=long 21+,chat_macro_f1,1.0,0.0,0.9688,0.0368,0.0312,0.0368,3,59
+val,length=long 21+,legit_false_alarm_rate,0.0247,0.0214,0.0494,0.0214,-0.0247,0.0214,3,27
+val,length=long 21+,scam_recall_exact,1.0,0.0,0.9792,0.0361,0.0208,0.0361,3,32
+val,length=normal 6-20,chat_macro_f1,0.999,0.0016,0.9967,0.0028,0.0023,0.0045,3,459
+val,length=normal 6-20,legit_false_alarm_rate,0.0022,0.0038,0.0132,0.0175,-0.011,0.0138,3,151
+val,length=normal 6-20,scam_recall_exact,0.9989,0.0019,0.9968,0.0032,0.0022,0.005,3,308
+val,length=short 1-5,chat_macro_f1,1.0,0.0,0.9986,0.0023,0.0014,0.0023,3,239
+val,length=short 1-5,legit_false_alarm_rate,0.0041,0.0071,0.0082,0.0143,-0.0041,0.0071,3,81
+val,length=short 1-5,scam_recall_exact,1.0,0.0,1.0,0.0,0.0,0.0,3,158
+val,offer=no offer,legit_false_alarm_rate,0.0,0.0,0.0083,0.0144,-0.0083,0.0144,3,40
+val,offer=no offer,recall_fake_middleman,0.9944,0.0096,0.9944,0.0096,0.0,0.0167,3,60
+val,offer=no offer,recall_fake_payment,1.0,0.0,1.0,0.0,0.0,0.0,3,56
+val,offer=with offer,legit_false_alarm_rate,0.0061,0.0026,0.0167,0.0132,-0.0107,0.0105,3,219
+val,offer=with offer,recall_fake_middleman,1.0,0.0,1.0,0.0,0.0,0.0,3,61
+val,offer=with offer,recall_fake_payment,1.0,0.0,0.9929,0.0123,0.0071,0.0123,3,47
+xgen_val,all,alert_time_median_exact,0.0,0.0,0.0,0.0,0.0,0.0,3,83
+xgen_val,all,chat_macro_f1,0.8095,0.0039,0.8243,0.0167,-0.0148,0.0202,3,167
+xgen_val,all,legit_false_alarms,3.6667,1.1547,8.6667,7.3711,-5.0,6.245,3,55
+xgen_val,class=fake_middleman,chat_f1,0.8499,0.064,0.8681,0.042,-0.0182,0.0221,3,22
+xgen_val,class=fake_middleman,chat_recall,0.7424,0.0946,0.803,0.0694,-0.0606,0.0525,3,22
+xgen_val,class=fake_payment,chat_f1,0.8104,0.0277,0.8201,0.0596,-0.0097,0.0592,3,31
+xgen_val,class=fake_payment,chat_recall,0.8065,0.0645,0.7742,0.1117,0.0323,0.0645,3,31
+xgen_val,class=impersonation,chat_f1,0.7862,0.0156,0.7753,0.0223,0.0109,0.0379,3,21
+xgen_val,class=impersonation,chat_recall,0.6984,0.0275,0.6825,0.0275,0.0159,0.0275,3,21
+xgen_val,class=legit,chat_f1,0.8196,0.0134,0.8318,0.0388,-0.0122,0.027,3,55
+xgen_val,class=legit,chat_recall,0.9758,0.021,0.9152,0.0555,0.0606,0.0555,3,55
+xgen_val,class=phishing,chat_f1,0.7813,0.0286,0.826,0.051,-0.0447,0.0606,3,38
+xgen_val,class=phishing,chat_recall,0.6754,0.0402,0.8333,0.0304,-0.1579,0.0456,3,38
+xgen_val,length=long 21+,chat_macro_f1,1.0,0.0,1.0,0.0,0.0,0.0,3,2
+xgen_val,length=long 21+,legit_false_alarm_rate,0.0,0.0,0.0,0.0,0.0,0.0,3,1
+xgen_val,length=long 21+,scam_recall_exact,1.0,0.0,1.0,0.0,0.0,0.0,3,1
+xgen_val,length=normal 6-20,chat_macro_f1,0.8771,0.0106,0.8816,0.0163,-0.0045,0.0114,3,107
+xgen_val,length=normal 6-20,legit_false_alarm_rate,0.0873,0.0275,0.2063,0.1755,-0.119,0.1487,3,42
+xgen_val,length=normal 6-20,scam_recall_exact,0.8359,0.0089,0.8872,0.0089,-0.0513,0.0089,3,65
+xgen_val,length=short 1-5,chat_macro_f1,0.6772,0.0228,0.7166,0.0241,-0.0394,0.0315,3,58
+xgen_val,length=short 1-5,legit_false_alarm_rate,0.0,0.0,0.0,0.0,0.0,0.0,3,12
+xgen_val,length=short 1-5,scam_recall_exact,0.5725,0.0251,0.6304,0.0435,-0.058,0.0251,3,46
+real_test,all,chat_macro_f1_all_39,0.4916,0.0362,0.6005,0.055,-0.1089,0.0218,3,39
+real_test,all,chat_macro_f1_real_scams,0.4404,0.0424,0.5532,0.0516,-0.1128,0.0094,3,21
+real_test,all,legit_false_alarms,3.0,0.0,3.6667,1.1547,-0.6667,1.1547,3,18
+real_test,all,scams_found_exact,11.0,1.0,14.3333,1.5275,-3.3333,0.5774,3,21
+real_test,class=fake_middleman,chat_f1,0.0,0.0,0.0,0.0,0.0,0.0,3,2
+real_test,class=fake_middleman,chat_recall,0.0,0.0,0.0,0.0,0.0,0.0,3,2
+real_test,class=impersonation,chat_f1,0.8281,0.0243,0.8632,0.0759,-0.0351,0.0739,3,10
+real_test,class=impersonation,chat_recall,0.8,0.0,0.8333,0.0577,-0.0333,0.0577,3,10
+real_test,class=phishing,chat_f1,0.493,0.126,0.7964,0.0804,-0.3034,0.0456,3,9
+real_test,class=phishing,chat_recall,0.3333,0.1111,0.6667,0.1111,-0.3333,0.0,3,9
+real_test,length=long 21+,legit_false_alarm_rate,0.0,0.0,0.1667,0.2887,-0.1667,0.2887,3,2
+real_test,length=long 21+,scam_recall_exact,0.25,0.0,0.25,0.0,0.0,0.0,3,4
+real_test,length=normal 6-20,legit_false_alarm_rate,0.1875,0.0,0.2083,0.0361,-0.0208,0.0361,3,16
+real_test,length=normal 6-20,scam_recall_exact,0.7037,0.0642,0.7778,0.0,-0.0741,0.0642,3,9
+real_test,length=short 1-5,scam_recall_exact,0.4583,0.0722,0.7917,0.1909,-0.3333,0.1443,3,8

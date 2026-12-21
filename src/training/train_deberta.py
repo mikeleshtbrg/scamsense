@@ -19,6 +19,9 @@ Options in the config (all optional, old configs still run):
     save_checkpoints: true         save at every evaluation (keeps the best and the last), reload the best at the end
     early_stopping_patience: N     stop after N evaluations without a better val chat macro-F1 (needs save_checkpoints)
     save_model: true               keep the best weights in outputs/<run>/final/ (checkpoints are deleted afterwards)
+    drop_events: true              remove every [EVENT] line from the train prefixes and from every evaluation set
+                                   ("chat only" arm of the events ablation). The prefixes stay the same rows (same
+                                   chat_id and k, k never counted events), so alert times stay comparable.
 
 Usage (from the repo root):
     python -m src.training.train_deberta --config configs/deberta.yaml
@@ -42,6 +45,7 @@ from sklearn.metrics import f1_score, recall_score
 from transformers import (AutoModelForSequenceClassification, AutoTokenizer, DataCollatorWithPadding,
                           EarlyStoppingCallback, Trainer, TrainingArguments)
 
+from src.data.events import is_event_line
 from src.evaluation.evaluate import LABELS, save_metrics
 from src.models.baselines import load_split, write_report
 from src.utils.seed import set_seed
@@ -93,6 +97,13 @@ class WeightedTrainer(SequentialEvalTrainer):
         logits = outputs.logits.float()
         loss = torch.nn.functional.cross_entropy(logits, labels, weight=self.class_weights.to(logits.device))
         return (loss, outputs) if return_outputs else loss
+
+
+def strip_events(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+    """The same prefixes with every [EVENT] line removed; returns the new frame and how many prefixes changed."""
+    new = ["\n".join(l for l in t.split("\n") if not is_event_line(l)) for t in df["text"]]
+    changed = sum(a != b for a, b in zip(df["text"], new))
+    return df.assign(text=new), changed
 
 
 def class_weight_vector(train: pd.DataFrame) -> torch.Tensor:
@@ -223,6 +234,13 @@ def main() -> None:
         train = train.sample(40, random_state=seed)
         evals = {s: d[d["chat_id"].isin(d["chat_id"].drop_duplicates().sample(3, random_state=seed))]
                  for s, d in evals.items()}
+    events_removed = None
+    if cfg.get("drop_events"):
+        train, n_tr = strip_events(train)
+        events_removed = {"train": n_tr}
+        for s in list(evals):
+            evals[s], events_removed[s] = strip_events(evals[s])
+        print("[EVENT] lines removed; prefixes changed per set:", events_removed)
     print(f"train prefixes: {len(train)} (of {n_all}); per class:", train["y_true"].value_counts().to_dict())
 
     tok = AutoTokenizer.from_pretrained(cfg["model"])
@@ -281,7 +299,8 @@ def main() -> None:
         config = {"model": cfg["model"], "eval_set": set_name, "seed": seed, **{k: cfg[k] for k in (
             "drop_pre_hook_scam_from_train", "max_length", "truncation_side", "epochs", "learning_rate",
             "class_weights")}, "early_stopping_patience": cfg.get("early_stopping_patience"),
-            "best": best, "train_prefixes": int(len(train))}
+            "best": best, "train_prefixes": int(len(train)), "drop_events": bool(cfg.get("drop_events")),
+            "prefixes_changed_by_event_removal": events_removed}
         path = save_metrics(d[COLS], name, metric_dir, config)
         write_report(d[COLS], metric_dir / f"{name}_report.txt")
         m = json.loads(path.read_text(encoding="utf-8"))["metrics"]
@@ -304,6 +323,8 @@ def main() -> None:
         "data": {"train_prefixes_all": n_all, "train_prefixes_used": int(len(train)),
                  "train_per_class": train["y_true"].value_counts().to_dict(),
                  "train_at_token_limit": int(n_cut),
+                 "drop_events": bool(cfg.get("drop_events")),
+                 "prefixes_changed_by_event_removal": events_removed,
                  "eval_prefixes": {s: int(len(d)) for s, d in evals.items()}},
         "timing": {"gpu": gpu, "n_gpu": torch.cuda.device_count(), "train_sec_total": round(train_sec, 1),
                    "train_min_per_epoch": round(train_sec / 60 / max(cfg["epochs"], 1), 1),
