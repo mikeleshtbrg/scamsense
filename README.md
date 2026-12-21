@@ -21,7 +21,7 @@ scamsense/
 │   ├── models/              # keyword rules, TF-IDF, MiniLM baselines; zero-shot LLM
 │   ├── training/            # DeBERTa-v3 fine-tuning
 │   ├── evaluation/          # macro-F1, false alarms, alert time, label agreement, defect rate
-│   └── utils/               # seeding, logging, compute budget, API checks
+│   └── utils/               # seeding, logging, compute budget, API checks, README figures
 ├── notebooks/               # 01 EDA, 02 baselines, 03 experiments, 04 LLM judge, 05 zero-shot Llama, 06 error analysis
 ├── data/
 │   ├── raw/                 # synthetic/ (generated, not committed); real/ is never committed
@@ -29,7 +29,7 @@ scamsense/
 │   └── samples/             # small anonymized samples (see §6)
 ├── configs/                 # attribute space, sampled configs, prompts, few-shots, splits, model configs
 ├── results/                 # metrics/, predictions/, experiment_logs/, error_analysis/, figures/
-├── visuals/                 # visual abstract, result_figures/
+├── visuals/                 # visual_abstract.png, pipeline.png, result_figures/, fonts/
 └── tests/
 ```
 
@@ -71,9 +71,9 @@ The chat gives 6 prefixes ($`k = 1 \dots 6`$). The gold label of every prefix is
 
 ## 5. Visual Abstract
 
-![ScamSense visual abstract](visuals/visual_abstract.png)
+![ScamSense visual abstract: input chat prefix, DeBERTa-v3 model, 5-class output and early warning, with the synthetic training data and the synthetic and real evaluation sets](visuals/visual_abstract.png)
 
-From a sampled config (label, game, tactic, hook position) GPT-5-mini writes a chat; code checks, near-duplicate removal and an LLM judge filter it; chats are split by scenario group and cut into prefixes; DeBERTa-v3 classifies every prefix, and we measure macro-F1, false alarms and alert time on synthetic and real chats.
+ScamSense reads a trading chat message by message (with its trade events) and gives one of 5 classes for every prefix, so the player can be warned at or before the harmful request (the hook). The main model, DeBERTa-v3-base, is trained only on synthetic chats: GPT-5-mini writes each chat from a sampled config, and code checks, near-duplicate removal and an LLM judge filter it (dataset v1.0, 5,081 chats). Every model is scored with the same code on synthetic chats, on chats from 4 other LLMs and on real scam chats from public reports, with macro-F1, false alarms on legit chats and alert time.
 
 ## 6. Datasets
 
@@ -141,6 +141,12 @@ Names, accounts and links are replaced in real and synthetic chats alike:
 - Synthetic chats repeat some phrases and openers, which a classifier can learn as shortcuts (see §11).
 
 ## 7. Models and Pipeline
+
+![ScamSense pipeline: synthetic data steps, real test chats, the six models and the shared evaluation](visuals/pipeline.png)
+
+The pipeline has four parts. **A.** Synthetic data: sample a config, build trade events in code, generate the chat with GPT-5-mini, run code checks, filters and near-duplicate removal, keep the chats the LLM judge agrees with, freeze dataset v1.0 and split it by scenario group into prefixes. **B.** Real chats, used only for testing: collected from public scam reports, anonymized and labeled blind by two annotators. **C.** Six models classify every prefix. **D.** One evaluation script scores all of them on the same sets.
+
+Both figures are drawn by [`src/utils/make_readme_figures.py`](src/utils/make_readme_figures.py) (`python -m src.utils.make_readme_figures`); the numbers in them are constants at the top of the script, and the font (Carlito, SIL Open Font License) is in `visuals/fonts/`.
 
 All models classify every prefix into the 5 classes and are scored with the same code (§10).
 
