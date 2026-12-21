@@ -1,0 +1,205 @@
+{
+  "name": "deberta_v1_lr2e5_s42_typo20_xgen_val",
+  "config": {
+    "model": "microsoft/deberta-v3-base",
+    "weights_of": "deberta_v1_lr2e5_s42",
+    "eval_set": "xgen_val",
+    "variant": "typo20",
+    "eval_input": "data/processed/robustness/typo20/xgen_val_prefixes.jsonl",
+    "eval_input_sha256": "2666e6cd290fe5f2",
+    "max_length": 512,
+    "truncation_side": "left"
+  },
+  "metrics": {
+    "all": {
+      "prefix_level": {
+        "n": 1528,
+        "macro_f1": 0.5753147530534168,
+        "classes_in_macro": [
+          "legit",
+          "fake_middleman",
+          "fake_payment",
+          "phishing",
+          "impersonation"
+        ],
+        "per_class_f1": {
+          "legit": 0.7001166861143524,
+          "fake_middleman": 0.456,
+          "fake_payment": 0.5833333333333334,
+          "phishing": 0.5217391304347826,
+          "impersonation": 0.6153846153846154
+        }
+      },
+      "chat_level": {
+        "n": 167,
+        "macro_f1": 0.7240193988042979,
+        "classes_in_macro": [
+          "legit",
+          "fake_middleman",
+          "fake_payment",
+          "phishing",
+          "impersonation"
+        ],
+        "per_class_f1": {
+          "legit": 0.7714285714285715,
+          "fake_middleman": 0.6666666666666666,
+          "fake_payment": 0.7,
+          "phishing": 0.7761194029850746,
+          "impersonation": 0.7058823529411765
+        }
+      },
+      "false_alarms": {
+        "n_legit_chats": 55,
+        "prefix_rate": 0.008264462809917356,
+        "chat_rate": 0.03636363636363636
+      },
+      "alert_time": {
+        "exact": {
+          "n_chats": 112,
+          "detected": 70,
+          "detection_rate": 0.625,
+          "mean": 0.3,
+          "median": 0.0,
+          "share_at_or_before_hook": 0.7285714285714285
+        },
+        "any_scam": {
+          "n_chats": 112,
+          "detected": 81,
+          "detection_rate": 0.7232142857142857,
+          "mean": 0.345679012345679,
+          "median": 0.0,
+          "share_at_or_before_hook": 0.7037037037037037
+        },
+        "exact_per_class": {
+          "fake_middleman": {
+            "n_chats": 22,
+            "detected": 11,
+            "detection_rate": 0.5,
+            "mean": 3.5454545454545454,
+            "median": 3.0,
+            "share_at_or_before_hook": 0.18181818181818182
+          },
+          "fake_payment": {
+            "n_chats": 31,
+            "detected": 21,
+            "detection_rate": 0.6774193548387096,
+            "mean": -0.2857142857142857,
+            "median": 0.0,
+            "share_at_or_before_hook": 0.7619047619047619
+          },
+          "phishing": {
+            "n_chats": 38,
+            "detected": 26,
+            "detection_rate": 0.6842105263157895,
+            "mean": 0.38461538461538464,
+            "median": 0.0,
+            "share_at_or_before_hook": 0.8076923076923077
+          },
+          "impersonation": {
+            "n_chats": 21,
+            "detected": 12,
+            "detection_rate": 0.5714285714285714,
+            "mean": -1.8333333333333333,
+            "median": -1.0,
+            "share_at_or_before_hook": 1.0
+          }
+        }
+      }
+    },
+    "synthetic_other": {
+      "prefix_level": {
+        "n": 1528,
+        "macro_f1": 0.5753147530534168,
+        "classes_in_macro": [
+          "legit",
+          "fake_middleman",
+          "fake_payment",
+          "phishing",
+          "impersonation"
+        ],
+        "per_class_f1": {
+          "legit": 0.7001166861143524,
+          "fake_middleman": 0.456,
+          "fake_payment": 0.5833333333333334,
+          "phishing": 0.5217391304347826,
+          "impersonation": 0.6153846153846154
+        }
+      },
+      "chat_level": {
+        "n": 167,
+        "macro_f1": 0.7240193988042979,
+        "classes_in_macro": [
+          "legit",
+          "fake_middleman",
+          "fake_payment",
+          "phishing",
+          "impersonation"
+        ],
+        "per_class_f1": {
+          "legit": 0.7714285714285715,
+          "fake_middleman": 0.6666666666666666,
+          "fake_payment": 0.7,
+          "phishing": 0.7761194029850746,
+          "impersonation": 0.7058823529411765
+        }
+      },
+      "false_alarms": {
+        "n_legit_chats": 55,
+        "prefix_rate": 0.008264462809917356,
+        "chat_rate": 0.03636363636363636
+      },
+      "alert_time": {
+        "exact": {
+          "n_chats": 112,
+          "detected": 70,
+          "detection_rate": 0.625,
+          "mean": 0.3,
+          "median": 0.0,
+          "share_at_or_before_hook": 0.7285714285714285
+        },
+        "any_scam": {
+          "n_chats": 112,
+          "detected": 81,
+          "detection_rate": 0.7232142857142857,
+          "mean": 0.345679012345679,
+          "median": 0.0,
+          "share_at_or_before_hook": 0.7037037037037037
+        },
+        "exact_per_class": {
+          "fake_middleman": {
+            "n_chats": 22,
+            "detected": 11,
+            "detection_rate": 0.5,
+            "mean": 3.5454545454545454,
+            "median": 3.0,
+            "share_at_or_before_hook": 0.18181818181818182
+          },
+          "fake_payment": {
+            "n_chats": 31,
+            "detected": 21,
+            "detection_rate": 0.6774193548387096,
+            "mean": -0.2857142857142857,
+            "median": 0.0,
+            "share_at_or_before_hook": 0.7619047619047619
+          },
+          "phishing": {
+            "n_chats": 38,
+            "detected": 26,
+            "detection_rate": 0.6842105263157895,
+            "mean": 0.38461538461538464,
+            "median": 0.0,
+            "share_at_or_before_hook": 0.8076923076923077
+          },
+          "impersonation": {
+            "n_chats": 21,
+            "detected": 12,
+            "detection_rate": 0.5714285714285714,
+            "mean": -1.8333333333333333,
+            "median": -1.0,
+            "share_at_or_before_hook": 1.0
+          }
+        }
+      }
+    }
+  }
+}
