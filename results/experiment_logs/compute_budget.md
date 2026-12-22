@@ -48,7 +48,7 @@ Total: 6.5 + 1 + 6 ≈ 13.5 h; with 30% for setup, downloads and idle time **abo
 
 ## 4. Still to measure
 
-- The real Azure cost of batch 1, taken from Cost Management. Update section 1.
+- The real Azure cost of batch 1, taken from Cost Management. Update section 1. (Batches 2 and 3 are checked, see section 6.)
 - Model access on Hugging Face: Llama 3.1 is gated (accept the license), while Gemma 4 is under Apache 2.0. Access worked for the zero-shot run (2026-12-03).
 - Judge speed measured in the judge tests (2026-12-01), see `judge/README.md`.
 
@@ -67,3 +67,35 @@ Each run covers val (2,959 prefixes), the real test set (782) and xgen_val (1,52
 
 Price on 2026-12-17: $0.02 / $0.04 per 1M input / output tokens. 6 calls in parallel: a full run of 3,741 prefixes takes about 6 minutes.
 Exact numbers: `results/experiment_logs/llm_api/<run>/<run>_run.json`.
+
+## 6. What dataset v1.0 and its runs really used (2026-12-22)
+
+| item | used | source |
+|---|---|---|
+| Generation, batch 2 (GPT-5-mini) | $3.81 | logged tokens, `docs/dataset_v1_decisions.md` |
+| Generation, batch 3 (GPT-5-mini) | $8.08 | logged tokens, `docs/dataset_v1_decisions.md` |
+| Generation, batches 2 and 3 together | **$11.89** | matches the charge in Azure on 2026-12-20 (a separate Azure account from batch 1) |
+| LLM judge on the new batches (Gemma 4 12B, Kaggle 2×T4) | about 6.5 GPU hours | Kaggle session times |
+| DeBERTa-v3-base on v1.0, up to 3 epochs | 27–52 min per run on one T4; 11 runs, 7.8 hours of training in total | `deberta/*_train_log.json` |
+| Qwen2.5-0.5B + LoRA, one epoch on 20,000 prefixes | 24.5 min training + 5.7 min prediction on one T4 | `qwen_lora/README.md` |
+| Kaggle overhead (queue, setup, model download) | about 15–20 min per notebook version | observed |
+| Llama zero-shot v2 on the v1.0 val (8,231 prefixes) | $0.174, and $0.173 without `[EVENT]` lines | `llm_api/llama_zs_v2_v1*/` |
+| Llama zero-shot v2 for the robustness checks (typos, slang, no "scam") | $0.110 | `llm_api/llama_zs_v2_{typo20,slang,noscam}/` |
+| All Llama runs through OpenRouter so far | **$1.31** | every `llm_api/*/*_run.json` |
+| DeBERTa robustness (inference on the perturbed inputs) | one Kaggle notebook version on 2×T4 | `notebooks/10_deberta_robustness.ipynb` |
+
+## 7. Response time and cost of using each model
+
+Measured on one Kaggle T4 with `notebooks/13_latency.ipynb` and `src/evaluation/latency.py`.
+The table and how it was measured: `latency/latency_table.md`.
+
+| model | measured on | ms per prefix, mean | median | p95 | ms per prefix in batches of 32 | $ per 1,000 chats, one at a time | $ per 1,000 chats, batches |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Keyword rules | Kaggle Tesla T4 machine, CPU | 0.1 | 0.1 | 0.2 | 0.1 | 0.0001 | 0.0001 |
+| TF-IDF + LR | Kaggle Tesla T4 machine, CPU | 1.5 | 1.5 | 1.9 | 0.2 | 0.0024 | 0.0004 |
+| MiniLM embeddings + LR | Kaggle Tesla T4 machine, GPU | 7.7 | 7.6 | 9.8 | 6.2 | 0.0122 | 0.0098 |
+| DeBERTa-v3-base (fine-tuned) | Kaggle Tesla T4 machine, GPU | 27.4 | 27.2 | 29.1 | 19.0 | 0.0435 | 0.0302 |
+| Qwen2.5-0.5B + LoRA (fine-tuned) | Kaggle Tesla T4 machine, GPU | 202.2 | 186.4 | 258.9 | 49.1 | 0.3212 | 0.0781 |
+| Llama-3.1-8B zero-shot | API (DeepInfra, fp8) | 505.6 | – | – | – | 0.2232 | – |
+| Llama-3.1-8B few-shot (1 per class) | API (DeepInfra, fp8) | 449.0 | – | – | – | 0.5097 | – |
+| Llama-3.1-8B few-shot (2 per class) | API (DeepInfra, fp8) | 431.1 | – | – | – | 0.9755 | – |

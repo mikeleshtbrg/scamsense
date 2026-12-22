@@ -1,0 +1,9 @@
+model,measured_on,ms_mean,ms_median,ms_p95,ms_batched,usd_1000_chats,usd_1000_chats_batched
+Keyword rules,"Kaggle Tesla T4 machine, CPU",0.0891,0.0756,0.2236,0.0891,0.0001,0.0001
+TF-IDF + LR,"Kaggle Tesla T4 machine, CPU",1.5305,1.5191,1.8919,0.228,0.0024,0.0004
+MiniLM embeddings + LR,"Kaggle Tesla T4 machine, GPU",7.7066,7.5891,9.8467,6.1841,0.0122,0.0098
+DeBERTa-v3-base (fine-tuned),"Kaggle Tesla T4 machine, GPU",27.3516,27.2495,29.074,18.9931,0.0435,0.0302
+Qwen2.5-0.5B + LoRA (fine-tuned),"Kaggle Tesla T4 machine, GPU",202.1637,186.3767,258.9231,49.1482,0.3212,0.0781
+Llama-3.1-8B zero-shot,"API (DeepInfra, fp8)",505.5832,,,,0.2232,
+Llama-3.1-8B few-shot (1 per class),"API (DeepInfra, fp8)",448.9649,,,,0.5097,
+Llama-3.1-8B few-shot (2 per class),"API (DeepInfra, fp8)",431.0734,,,,0.9755,

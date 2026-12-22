@@ -1,0 +1,40 @@
+200 val prefixes, 10.87 prefixes per chat | GPU: Tesla T4
+rules    CPU | one at a time: mean 0.09 ms, median 0.08, p95 0.22 | batches of 32: 0.09 ms per prefix | labels equal to gold 57%
+tfidf    CPU | one at a time: mean 1.53 ms, median 1.52, p95 1.89 | batches of 32: 0.23 ms per prefix | labels equal to gold 78%
+sbert    GPU | one at a time: mean 7.71 ms, median 7.59, p95 9.85 | batches of 32: 6.18 ms per prefix | labels equal to gold 76%
+deberta  GPU | one at a time: mean 27.35 ms, median 27.25, p95 29.07 | batches of 32: 18.99 ms per prefix | labels equal to gold 79%
+qwen     GPU | one at a time: mean 202.16 ms, median 186.38, p95 258.92 | batches of 32: 49.15 ms per prefix | labels equal to gold 79%
+measured: ['rules', 'tfidf', 'sbert', 'deberta', 'qwen'] | skipped: []
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2869.80it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (513 > 512). Running this sequence through the model will result in indexing errors
+
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]
+Loading weights:   9%|▉         | 18/202 [00:00<00:02, 84.72it/s]
+Loading weights:  13%|█▎        | 27/202 [00:00<00:02, 69.68it/s]
+Loading weights:  28%|██▊       | 57/202 [00:00<00:01, 89.96it/s]
+Loading weights:  34%|███▎      | 68/202 [00:00<00:01, 93.45it/s]
+Loading weights:  39%|███▊      | 78/202 [00:00<00:01, 72.50it/s]
+Loading weights:  43%|████▎     | 86/202 [00:01<00:02, 57.44it/s]
+Loading weights:  47%|████▋     | 95/202 [00:01<00:01, 60.70it/s]
+Loading weights:  50%|█████     | 102/202 [00:01<00:02, 49.21it/s]
+Loading weights:  54%|█████▍    | 109/202 [00:01<00:01, 52.75it/s]
+Loading weights:  57%|█████▋    | 116/202 [00:01<00:01, 51.50it/s]
+Loading weights:  60%|██████    | 122/202 [00:01<00:01, 48.70it/s]
+Loading weights:  66%|██████▋   | 134/202 [00:02<00:01, 61.08it/s]
+Loading weights:  70%|███████   | 142/202 [00:02<00:01, 59.59it/s]
+Loading weights:  74%|███████▍  | 149/202 [00:03<00:02, 20.99it/s]
+Loading weights:  81%|████████  | 163/202 [00:03<00:01, 26.74it/s]
+Loading weights:  83%|████████▎ | 168/202 [00:03<00:01, 25.48it/s]
+Loading weights:  86%|████████▌ | 174/202 [00:03<00:00, 29.25it/s]
+Loading weights:  93%|█████████▎| 187/202 [00:04<00:00, 40.79it/s]
+Loading weights:  96%|█████████▌| 193/202 [00:04<00:00, 42.58it/s]
+Loading weights: 100%|██████████| 202/202 [00:04<00:00, 48.77it/s]
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/290 [00:00<01:03,  4.55it/s]
+Loading weights:  59%|█████▉    | 172/290 [00:00<00:00, 660.61it/s]
+Loading weights:  92%|█████████▏| 267/290 [00:00<00:00, 705.69it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 617.08it/s]
