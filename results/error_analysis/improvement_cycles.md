@@ -29,7 +29,8 @@ Notes:
 ## What the last error analysis adds
 
 Full tables: `round2_error_table.md`; the chats: `round2_chats.md`. The categories in `round2_categories.csv` were
-checked against the prediction after every message and against the train chats; they are final once both team members confirm them.
+checked against the prediction after every message and against the train chats; the 15 dev chats were
+then read by a team member, who confirmed their categories (22.12.2026). The other 30 chats were not read by hand again.
 
 1. **The three legit chats that every seed flags have a story that is almost only in impersonation chats in train.**
    In two of them the player says his old account was locked or hacked, and the alert starts at that message in 5 of 6
