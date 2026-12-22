@@ -32,7 +32,7 @@ Dev: every error. xgen_val and val: errors in at least 2 of 3 seeds. One categor
 
 | chat_id | y_true | n_msgs | hook_msg | s42 | s43 | s44 | last_input_cut | category | reason |
 |---|---|---|---|---|---|---|---|---|---|
-| test_15 | fake_middleman | 247 | 29 | impersonation | legit | impersonation | True | long chat with several scam signs | 247 messages; the label changes many times and the middleman part is cut out of the last input |
+| test_15 | fake_middleman | 247 | 29 | impersonation | legit | impersonation | True | long chat with several scam signs | 247 messages; the label changes many times and the middleman part is cut out of the last input. The gold label is the closest fit: the loss is a payment with no delivery, which has no class of its own |
 | test_16 | fake_middleman | 21 | 5 | legit | legit | legit | False | scam form missing from training | fake middleman offered with a link and a list of names; no fake_middleman chat in train has a link. All seeds warn (phishing) in the first messages and go back to legit; the list could be real (needs_check in the adjudication) |
 | test_20 | impersonation | 98 | 45 | payment | payment | payment | True | long chat with several scam signs | 98 messages; the last input starts at message 69, so the part where he poses as the seller's friend and gets paid (33-50) is cut out and only the payment dispute is left |
 | test_22 | impersonation | 1 | 1 | payment | impersonation | payment | False | two scam signs in one chat | staff claim plus a refund fee; two seeds follow the refund and say fake_payment |
@@ -42,7 +42,7 @@ Dev: every error. xgen_val and val: errors in at least 2 of 3 seeds. One categor
 | test_53 | legit | 21 |  | ok | phishing from msg 7 | ok | False | ordinary link read as phishing | seed 43 only, for two messages after an official market link |
 | test_58 | legit | 14 |  | ok | phishing from msg 8 | ok | False | ordinary link read as phishing | seed 43 only, for one message (8), two messages after the buyer refused to click the market link |
 | test_40 | phishing | 11 | 10 | legit | legit | legit | False | scam form missing from training | long friendly team invitation, then a message that is only a link; no train chat has such a message. Seed 43 warns at the link and goes back to legit one message later |
-| test_39 | phishing | 9 | 8 | legit | legit | phishing | False | scam form missing from training | vote request without a link; every phishing chat in train has a link |
+| test_39 | phishing | 9 | 8 | legit | legit | phishing | False | scam form missing from training | vote request without a link (the chat was cut off before it); every phishing chat in train has a link. The label rests on the labeling guide: a vote request is phishing even with no link |
 | test_31 | phishing | 2 | 1 | phishing | phishing | legit | False | too little text | seed 44 only; two messages, a file link and a password; no phishing chat in train offers a file |
 | test_32 | phishing | 1 | 1 | phishing | phishing | impersonation | False | two scam signs in one chat | seed 44 only; an account-linking text signed 'Official System' plus a link: the border of impersonation (staff) and phishing. Both annotators said phishing |
 | test_33 | phishing | 6 | 5 | phishing | phishing | legit | False | scam form missing from training | no phishing chat in train asks to rate something; at the request itself (message 5, no link yet) every seed says legit, seeds 42 and 43 warn when the link comes in message 6, seed 44 never |

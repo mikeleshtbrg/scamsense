@@ -4,7 +4,7 @@
 
 seed 42: impersonation · seed 43: legit · seed 44: impersonation
 
-**long chat with several scam signs**: 247 messages; the label changes many times and the middleman part is cut out of the last input
+**long chat with several scam signs**: 247 messages; the label changes many times and the middleman part is cut out of the last input. The gold label is the closest fit: the loss is a payment with no delivery, which has no class of its own
 
 ```
 1. <USER_1>: [image]
@@ -230,7 +230,7 @@ seed 42: legit · seed 43: phishing · seed 44: phishing
 
 seed 42: legit · seed 43: legit · seed 44: phishing
 
-**scam form missing from training**: vote request without a link; every phishing chat in train has a link
+**scam form missing from training**: vote request without a link (the chat was cut off before it); every phishing chat in train has a link. The label rests on the labeling guide: a vote request is phishing even with no link
 
 ```
 1. <USER_1>: Yo man what is your cs go rank?

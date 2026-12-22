@@ -53,6 +53,17 @@ checked against the prediction after every message and against the train chats; 
    In both long chats that fail (test_15, test_20) the part that decides the type is no longer in the last 512 tokens.
 6. **Synthetic val has almost nothing left to learn from:** no scam chat is wrong in more than one seed.
 
+## Gold labels that are open to debate
+
+The labels of the dev set stay as they were settled before training; changing them after seeing the errors would bend the
+test to the model. Two of the 15 were questioned again when the chats were read:
+
+- **test_39** (phishing): read on its own it looks like an ordinary chat, and one annotator said legit in the blind round
+  too. It is phishing by the guide (a vote request counts even before the link). Two of three seeds also say legit.
+- **test_15** (fake_middleman): several scam signs, and the seller disappears after the payment.
+
+Without these two chats: right type 14.3 of 21 -> 14.0 of 19, real F1 0.553 -> 0.571. The conclusions do not change.
+
 ## Three examples for the slides
 
 | Chat | True label | Model says | What it shows |
