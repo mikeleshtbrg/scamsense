@@ -42,3 +42,16 @@ untouched for the final run.
 
 Script: `src/evaluation/deberta_threshold.py` (`predict` on the GPU, `analyze` on the CPU).
 Notebook: `notebooks/09_deberta_threshold.ipynb`.
+
+## Addendum: the chat-only runs
+
+Added after the rule above was applied to the chat + events runs and before any class probability of the chat-only
+runs was computed. The DeBERTa that continues is now chat only (`deberta_v1_lr2e5_noev_s42` / `_s43` / `_s44`), so the
+same rule is applied to it with nothing changed: the same grid, the same two caps, `tau` chosen per run on val and
+xgen_val legit chats only. The `[EVENT]` lines are removed from every set first, as in training.
+
+The threshold is used in the final run only if it lowers the mean number of real legit alerts by at least 1 of 18 (from
+3.7 to 2.7 or less) and the mean number of real scams found does not drop by more than 1 of 21. Otherwise the plain
+prediction (argmax) is used. A smaller drop in alerts is less than one chat and is treated as noise.
+
+Tables: `threshold_noev_curve.csv`, `threshold_noev_runs.csv`, `threshold_noev_summary.csv`.

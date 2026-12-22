@@ -26,6 +26,8 @@ Usage (repo root):
         deberta_v1_lr2e5_s44 --weights-root /kaggle/input
     python -m src.evaluation.deberta_threshold analyze --runs deberta_v1_lr2e5_s42 deberta_v1_lr2e5_s43 \
         deberta_v1_lr2e5_s44
+    For the chat-only runs (drop_events: true in the config) predict removes the [EVENT] lines first, as in training.
+    analyze --tag noev writes threshold_noev_*.csv, so the tables of the chat + events runs stay as they are.
 """
 
 from __future__ import annotations
@@ -41,6 +43,7 @@ import numpy as np
 import pandas as pd
 
 from src.evaluation.evaluate import LABELS, SCAM_LABELS, save_metrics
+from src.evaluation.perturb import is_event_line
 
 PREDS = Path("results/predictions")
 METRICS = Path("results/metrics")
@@ -91,7 +94,10 @@ def predict(runs: list[str], weights_root: str, batch_size: int) -> None:
         collate = DataCollatorWithPadding(tok)
         for s, d in data.items():
             t0 = time.time()
-            enc = tok(d["text"].tolist(), truncation=True, max_length=cfg["max_length"])
+            texts = d["text"].tolist()
+            if cfg.get("drop_events"):                      # trained without [EVENT] lines: never show it one
+                texts = ["\n".join(l for l in t.split("\n") if not is_event_line(l)) for t in texts]
+            enc = tok(texts, truncation=True, max_length=cfg["max_length"])
             order = np.argsort([len(x) for x in enc["input_ids"]])        # similar lengths in one batch
             probs = np.zeros((len(d), len(LABELS)), dtype=np.float32)
             with torch.no_grad():
@@ -184,7 +190,8 @@ def numbers(name: str) -> dict:
     }
 
 
-def analyze(runs: list[str]) -> None:
+def analyze(runs: list[str], tag: str = "") -> None:
+    stem = f"threshold_{tag}" if tag else "threshold"
     LOGS.mkdir(parents=True, exist_ok=True)
     curve, rows = [], []
     for run in runs:
@@ -203,9 +210,9 @@ def analyze(runs: list[str]) -> None:
                  "rule_met": met if mode == "threshold" else None, **numbers(name)}
             rows.append(r)
         print(f"{run}: tau = {tau}{'' if met else ' (no tau on the grid meets the rule)'}")
-    pd.DataFrame(curve).to_csv(LOGS / "threshold_curve.csv", index=False)
+    pd.DataFrame(curve).to_csv(LOGS / f"{stem}_curve.csv", index=False)
     runs_df = pd.DataFrame(rows)
-    runs_df.to_csv(LOGS / "threshold_runs.csv", index=False)
+    runs_df.to_csv(LOGS / f"{stem}_runs.csv", index=False)
 
     num = ["tau", "val_alerts", "xgen_f1", "xgen_alerts", "real_f1", "real_found", "real_legit_alerts",
            "short_found", "alert_time_median", "alert_time_mean", "xgen_alert_time_median"]
@@ -217,7 +224,7 @@ def analyze(runs: list[str]) -> None:
             d[f"{k}_mean"], d[f"{k}_sd"] = round(v.mean(), 4), round(v.std(ddof=1), 4)
         summ.append(d)
     summ = pd.DataFrame(summ)
-    summ.to_csv(LOGS / "threshold_summary.csv", index=False)
+    summ.to_csv(LOGS / f"{stem}_summary.csv", index=False)
 
     ref = numbers(REFERENCE) if (METRICS / f"{REFERENCE}_xgen_val.json").exists() else None
     print("\nper seed:")
@@ -241,7 +248,7 @@ def analyze(runs: list[str]) -> None:
     if ref:
         print(f"| Llama zero-shot v2 (one run) | - | {ref['xgen_f1']:.3f} | {ref['xgen_alerts']} | {ref['real_f1']:.3f} "
               f"| {ref['real_found']} | {ref['real_legit_alerts']} | {ref['short_found']} | {ref['alert_time_median']} |")
-    print(f"\nsaved {LOGS / 'threshold_runs.csv'}, {LOGS / 'threshold_summary.csv'}, {LOGS / 'threshold_curve.csv'}")
+    print(f"\nsaved {LOGS / f'{stem}_runs.csv'}, {LOGS / f'{stem}_summary.csv'}, {LOGS / f'{stem}_curve.csv'}")
 
 
 def main() -> None:
@@ -253,11 +260,12 @@ def main() -> None:
     p.add_argument("--batch-size", type=int, default=32)
     a = sub.add_parser("analyze")
     a.add_argument("--runs", nargs="+", required=True)
+    a.add_argument("--tag", default="", help="added to the names of the three threshold_*.csv tables, e.g. noev")
     args = ap.parse_args()
     if args.cmd == "predict":
         predict(args.runs, args.weights_root, args.batch_size)
     else:
-        analyze(args.runs)
+        analyze(args.runs, args.tag)
 
 
 if __name__ == "__main__":
