@@ -113,8 +113,8 @@ def visual_abstract(path):
     ws = [0.225, 0.225, 0.21, 0.18]
 
     card(ax, xs[0], y0, ws[0], h, "Input", None,
-         "Messages 1..k of a trading chat on\nSteam, Roblox or Discord, plus\n"
-         "[EVENT] lines in time order", body_size=12.5)
+         "Messages 1..k of a trading chat on\nSteam, Roblox or Discord, read\n"
+         "again after every new message", body_size=12.5)
     # example chat
     cx, cy = xs[0] + 0.012, y0 + 0.02
     rect(ax, cx, cy, ws[0] - 0.024, 0.2, fill=BG, edge=BORDER, lw=1, z=3)
@@ -123,7 +123,7 @@ def visual_abstract(path):
         ("<USER_WARN>: ", "yeah, 150 keys", TEXT),
         ("<USER_1>: ", "add <USER_2> and send", RED),
         ("", "  the hat to them first", RED),
-        ("[EVENT] ", "friend_request, new acc", MUTED),
+        ("<USER_WARN>: ", "why first?", MUTED),
     ]
     for i, (who, msg, col) in enumerate(lines):
         yy = cy + 0.175 - i * 0.034
@@ -146,8 +146,8 @@ def visual_abstract(path):
     for i, (c, col) in enumerate(classes):
         ax.text(xs[2] + 0.022, ty - 0.055 - i * 0.04, "\u25cf  " + c, color=col, fontsize=13,
                 va="top", zorder=3)
-    ax.text(xs[2] + 0.014, y0 + 0.07, "Alert only when the scam probability\n"
-            "passes a threshold set on validation", fontsize=11, color=MUTED, va="top",
+    ax.text(xs[2] + 0.014, y0 + 0.07, "The player is warned at the first\n"
+            "prefix that gets a scam class", fontsize=11, color=MUTED, va="top",
             zorder=3, linespacing=1.35)
 
     card(ax, xs[3], y0, ws[3], h, "Use", None,
@@ -235,7 +235,7 @@ def pipeline(path):
         ("Baseline", "MiniLM + LR", "frozen sentence\nembeddings"),
         ("No training", "Llama-3.1-8B", "zero-shot and few-shot\nprompts (OpenRouter)"),
         ("Ours \u00b7 fine-tuned", "DeBERTa-v3-base", f"{N_SEEDS} seeds, mean \u00b1 sd;\n"
-                                                     "alert threshold \u03c4"),
+                                                     "reads chat messages only"),
         ("Fine-tuned \u00b7 LoRA", "Qwen2.5-0.5B", "generative; answers\nwith the class name"),
     ]
     gap = (0.95 - 0.035 - len(models) * mw) / (len(models) - 1)

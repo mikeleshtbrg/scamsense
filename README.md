@@ -4,9 +4,9 @@ LLM4NLP course project · Vered Shaulov, Mikele Shteinberg
 
 ## 1. Overview
 
-Players trade skins and items on Steam, Roblox and Discord, and scams look like normal trades that build up over several messages. ScamSense reads the first messages and trade events of a chat and predicts **legit** or one of **4 scam types** (fake middleman, fake payment, phishing link, impersonation of a known person or of official staff). The goal is to warn the player before they act. The main model is DeBERTa-v3-base, fine-tuned on synthetic chats and evaluated on real public scam chats. All data is in English.
+Players trade skins and items on Steam, Roblox and Discord, and scams look like normal trades that build up over several messages. ScamSense reads the first messages of a chat and predicts **legit** or one of **4 scam types** (fake middleman, fake payment, phishing link, impersonation of a known person or of official staff). The goal is to warn the player before they act. The main model is DeBERTa-v3-base, fine-tuned on synthetic chats and evaluated on real public scam chats. All data is in English.
 
-**Status (interim release, 09.12.2026):** batch 1 of the synthetic data is generated and filtered (2,000 generated, 1,581 kept), four baselines and a first DeBERTa-v3 run are evaluated. So far the models do much better on synthetic chats than on real ones, and simple keyword rules are still the best model on the real scam chats. Results are in [§11](#11-results).
+**Status (22.12.2026):** dataset v1.0 is frozen (5,081 synthetic chats), and the models are trained on it and compared on synthetic chats, on chats from 4 other LLMs and on the real dev set. The models still do much better on synthetic chats than on real ones; DeBERTa trained on the chat messages alone finds the right type in about 14 of 21 real scams. The final test on 21 new real chats runs once, after everything is frozen. Results are in [§11](#11-results).
 
 ## 2. Repository Structure
 
@@ -15,14 +15,15 @@ scamsense/
 ├── README.md, requirements.txt, requirements-generation.txt,
 │   environment.yml, LICENSE, .env.example, .gitignore
 ├── slides/                  # 01_proposal, 02_interim (PPTX + PDF); final added at the end
-├── docs/                    # labeling guide and its change log, event format
+├── docs/                    # labeling guide and its change log, event format, dataset v1.0 decisions
 ├── src/
 │   ├── data/                # config sampling, generation, filters, dedup, judge input, splits, prefixes
-│   ├── models/              # keyword rules, TF-IDF, MiniLM baselines; zero-shot LLM
-│   ├── training/            # DeBERTa-v3 fine-tuning
-│   ├── evaluation/          # macro-F1, false alarms, alert time, label agreement, defect rate
+│   ├── models/              # keyword rules, TF-IDF, MiniLM baselines; zero-shot and few-shot LLM
+│   ├── training/            # DeBERTa-v3 fine-tuning, Qwen2.5 + LoRA
+│   ├── evaluation/          # metrics, label agreement, defect rate, seeds, events ablation, robustness
 │   └── utils/               # seeding, logging, compute budget, API checks, README figures
-├── notebooks/               # 01 EDA, 02 baselines, 03 experiments, 04 LLM judge, 05 zero-shot Llama, 06 error analysis
+├── notebooks/               # 01 EDA, 04 LLM judge, 05 zero-shot Llama, 06 error analysis, 07-09 DeBERTa grid,
+│                            #   seeds and threshold, 10 robustness, 11 events ablation, 12 Qwen + LoRA
 ├── data/
 │   ├── raw/                 # synthetic/ (generated, not committed); real/ is never committed
 │   ├── processed/           # filtered chats and splits (not committed, rebuilt from logs)
@@ -45,7 +46,7 @@ ScamSense aims to warn the player **during** the chat, at or before the message 
 
 ## 4. Problem Statement
 
-**Input.** A chat between two players (sometimes a third account joins) on a game or trading platform. The chat is a list of messages $`m_1, \dots, m_n`$, with trade events (friend request, trade offer, account age) as `[EVENT]` lines in time order. The model sees a **prefix**: messages $`m_1, \dots, m_k`$ and the events up to message $`k`$, never anything after it.
+**Input.** A chat between two players (sometimes a third account joins) on a game or trading platform. The chat is a list of messages $`m_1, \dots, m_n`$, with trade events (friend request, trade offer, account age) as `[EVENT]` lines in time order. The model sees a **prefix**: messages $`m_1, \dots, m_k`$, never anything after it. The baselines also read the events up to message $`k`$; the chosen DeBERTa reads the messages only, because training with events made it worse on real chats, which have none (§11).
 
 **Output.** One of 5 classes for every prefix: `legit`, `fake_middleman`, `fake_payment`, `phishing`, `impersonation`.
 
@@ -73,50 +74,85 @@ The chat gives 6 prefixes ($`k = 1 \dots 6`$). The gold label of every prefix is
 
 ![ScamSense visual abstract: input chat prefix, DeBERTa-v3 model, 5-class output and early warning, with the synthetic training data and the synthetic and real evaluation sets](visuals/visual_abstract.png)
 
-ScamSense reads a trading chat message by message (with its trade events) and gives one of 5 classes for every prefix, so the player can be warned at or before the harmful request (the hook). The main model, DeBERTa-v3-base, is trained only on synthetic chats: GPT-5-mini writes each chat from a sampled config, and code checks, near-duplicate removal and an LLM judge filter it (dataset v1.0, 5,081 chats). Every model is scored with the same code on synthetic chats, on chats from 4 other LLMs and on real scam chats from public reports, with macro-F1, false alarms on legit chats and alert time.
+ScamSense reads a trading chat message by message and gives one of 5 classes for every prefix, so the player can be warned at or before the harmful request (the hook). The main model, DeBERTa-v3-base, is trained only on synthetic chats: GPT-5-mini writes each chat from a sampled config, and code checks, near-duplicate removal and an LLM judge filter it (dataset v1.0, 5,081 chats). Every model is scored with the same code on synthetic chats, on chats from 4 other LLMs and on real scam chats from public reports, with macro-F1, false alarms on legit chats and alert time.
 
 ## 6. Datasets
 
 | Dataset | Source | Size | In the repo | Use |
 |---|---|---|---|---|
-| Synthetic batch 1 | Generated by us with GPT-5-mini (Azure OpenAI) | 2,000 generated → 1,581 kept | Generation log only: [`results/experiment_logs/generation_log_batch1.jsonl`](results/experiment_logs/generation_log_batch1.jsonl) | Train / val / test |
-| Real seed chats | Public scam reports (Reddit, Steam Community, EpicNPC, Discord screenshots) | 8 chats, scam only | [`data/samples/seeds/seeds_v1.jsonl`](data/samples/seeds/seeds_v1.jsonl) | Starting examples for the few-shot bootstrapping |
-| Dev set (real scams + other-LLM legit) | 21 real scam chats from public reports + 18 legit chats written by Claude and Gemini | 39 chats, 782 prefixes | [`data/samples/real_test/real_test_v2.jsonl`](data/samples/real_test/real_test_v2.jsonl) (file name from before it became a dev set) | Synthetic → real evaluation |
-| Judge validation set | Pilot and few-shot rounds, rated by hand | 290 chats | [`data/samples/judge_eval.jsonl`](data/samples/judge_eval.jsonl) | Validating the LLM judge |
+| **Synthetic dataset v1.0** | Generated by us with GPT-5-mini (Azure OpenAI) | 6,251 generated → 5,081 kept | Generation logs and filter decisions; rebuilt with one block of commands (see Reproducibility) | Train / val / test |
+| Other-LLM chats | DeepSeek-V3.2, Qwen3-235B, Mistral Small 3.2, Gemma 3 27B (OpenRouter), read one by one | 223 read → 167 kept (55 legit, 112 scam) | [`data/samples/xgen_val/`](data/samples/xgen_val/) | Choosing models and settings |
+| Real dev set | 21 real scam chats from public reports + 18 legit chats written by Claude and Gemini | 39 chats, 782 prefixes | [`real_test_v2.jsonl`](data/samples/real_test/real_test_v2.jsonl) (file name from before it became a dev set) | Synthetic → real evaluation during development |
+| Real final test set | New real chats from public reports | 21 chats | [`final_test_v1.jsonl`](data/samples/real_test/final_test_v1.jsonl) | Used once, after the models are frozen |
+| Real seed chats | Public scam reports (Reddit, Steam Community, EpicNPC, Discord screenshots) | 8 chats, scam only | [`seeds_v1.jsonl`](data/samples/seeds/seeds_v1.jsonl) | Starting examples for the few-shot bootstrapping |
+| Judge validation set | Pilot and few-shot rounds, rated by hand | 290 chats | [`judge_eval.jsonl`](data/samples/judge_eval.jsonl) | Validating the LLM judge |
 | Manual prompt test | One chat per class written with the first prompt in Claude / Gemini | 5 chats | [`data/samples/manual/`](data/samples/manual/) | Shows the prompt works |
 
 **Classes.** 5 classes: `legit`, `fake_middleman`, `fake_payment`, `phishing`, `impersonation` (a known person or official staff). Definitions, the hook rule and edge cases are in [`docs/labeling_guide.md`](docs/labeling_guide.md) (current version v0.6; changes in [`docs/labeling_guide_changelog.md`](docs/labeling_guide_changelog.md)).
 
-### Synthetic batch 1
+### Synthetic dataset v1.0
 
-- **How it is made.** 6,000 configs are sampled with seed 42 from [`configs/attribute_space.yaml`](configs/attribute_space.yaml) (40% legit, 15% per scam class). Each config fixes the label and the hook message before any text is written. GPT-5-mini writes the chat from the config with generation prompt v8 and 2 few-shot chats per class. Details in §8.
-- **Fields.** Every chat keeps its `config_id`, `label`, `hook_msg`, sampled attributes (game, tactic, victim reaction, item value, style, length), `events` and `messages`. Every generation request is logged with its prompt, model, raw output, seed and token usage.
-- **Filtering.** 2,000 generated → 1,998 after filters 1–3 (schema, consistency, text) → 1,940 after near-duplicate removal (SBERT cosine > 0.9 in the same class) → 1,581 after the LLM judge (Gemma 4 12B). Counts per class: [`results/experiment_logs/batch1/funnel_batch1.csv`](results/experiment_logs/batch1/funnel_batch1.csv).
-- **Class balance after filtering.** legit 671, fake_middleman 219, fake_payment 207, phishing 245, impersonation 239.
-- **Splits.** Split by scenario group (label + game + tactic, plus legit subtype or person/staff), so the same scenario never appears in two splits. 144 groups, target 70/15/15. Then every chat is cut into prefixes; prefixes over 512 DeBERTa-v3 tokens keep the newest 512 (738 prefixes cut).
+- **How it is made.** Each chat starts from a sampled config that fixes the label and the hook message before any text is written (40% legit, 15% per scam class). GPT-5-mini writes the chat from the config and 2 few-shot chats per class. Details in §8.
+- **Four batches.** Batch 1 uses prompt v8. The later batches use prompt v9, with varied openers and with short and long chats, which batch 1 does not have. Why the batches are joined and how each choice was made: [`docs/dataset_v1_decisions.md`](docs/dataset_v1_decisions.md).
+
+| batch | prompt | length mix (1–5 / 6–20 / 21–35 messages) | generated | after filters 1–3 | after near-duplicate removal | kept by the LLM judge |
+|---|---|---|---:|---:|---:|---:|
+| batch 1 | v8 | 6–20 only | 2,000 | 1,998 | 1,940 | 1,581 |
+| generator comparison | v9 | 30 / 60 / 10% | 472 | 472 | 472 | 396 |
+| batch 2 | v9 | 45 / 40 / 15% | 1,292 | 1,238 | 1,236 | 1,030 |
+| batch 3 | v9 | 45 / 40 / 15% | 2,487 | 2,487 | 2,456 | 2,074 |
+| **total** | | | **6,251** | **6,195** | **6,104** | **5,081** |
+
+  Source: `results/experiment_logs/<batch>/funnel_<batch>.csv`. The manifest with counts and hashes: [`manifest_v1.0.json`](results/experiment_logs/datasets/manifest_v1.0.json).
+- **Class balance.** legit 2,100 (41%), phishing 825, impersonation 744, fake_middleman 709, fake_payment 703.
+- **Length.** 31.5% of the chats have 1–5 messages, 60.1% have 6–20 and 8.5% have 21 or more.
+- **Splits.** Split by scenario group (label + game + tactic, plus legit subtype or person/staff), so the same scenario never appears in two splits ([`tests/test_leakage.py`](tests/test_leakage.py)). 144 groups, target 70/15/15. Then every chat is cut into prefixes; a prefix over 512 DeBERTa-v3 tokens keeps the newest 512 (3,906 prefixes cut).
 
 | split | legit | fake_middleman | fake_payment | phishing | impersonation | total |
 |---|---:|---:|---:|---:|---:|---:|
-| train (chats) | 489 | 159 | 150 | 163 | 153 | 1,114 |
-| val (chats) | 81 | 27 | 27 | 48 | 48 | 231 |
-| test (chats) | 101 | 33 | 30 | 34 | 38 | 236 |
-| train (prefixes) | 6,371 | 1,809 | 1,838 | 2,166 | 1,906 | 14,090 |
-| val (prefixes) | 1,047 | 347 | 339 | 645 | 581 | 2,959 |
-| test (prefixes) | 1,285 | 466 | 370 | 399 | 457 | 2,977 |
+| train (chats) | 1,490 | 466 | 480 | 558 | 470 | 3,464 |
+| val (chats) | 259 | 121 | 103 | 136 | 138 | 757 |
+| test (chats) | 351 | 122 | 120 | 131 | 136 | 860 |
+| train (prefixes) | 17,500 | 4,489 | 4,829 | 6,060 | 4,833 | 37,711 |
+| val (prefixes) | 2,948 | 1,212 | 1,045 | 1,668 | 1,358 | 8,231 |
+| test (prefixes) | 4,124 | 1,400 | 1,209 | 1,381 | 1,265 | 9,379 |
 
-  Source: [`results/experiment_logs/splits/split_sizes.md`](results/experiment_logs/splits/split_sizes.md). DeBERTa trains on all legit prefixes and on scam prefixes from the hook onward (9,890 prefixes); val and test keep every prefix.
-- **Access.** The chats files in `data/raw/` and `data/processed/` are not committed. `python -m src.data.rebuild_batch` rebuilds them, with no API call, from the committed generation log and the filter, near-duplicate and judge decisions in `results/experiment_logs/batch1/` (see Reproducibility).
-- **Judge check.** On 50 chats rated for realism (1–5) by both of us, the two human raters agree moderately (Spearman 0.49, 90% within one point), but the LLM judge does not follow either of us (Spearman 0.06 and 0.07) and gives almost every chat a 5. So the judge is used for the label and hook checks, not as a measure of quality ([`results/metrics/judge_validation.json`](results/metrics/judge_validation.json)).
-- **EDA.** All plots and the decision taken after each one are in [`notebooks/01_data_exploration.ipynb`](notebooks/01_data_exploration.ipynb); the figures are in [`results/figures/`](results/figures/).
+  Source: [`split_sizes_v1.0.md`](results/experiment_logs/splits/split_sizes_v1.0.md). The synthetic test split stays closed until the final run.
+- **Fields.** Every chat keeps its `config_id`, `label`, `hook_msg`, `events` and `messages`; the sampled attributes (game, tactic, victim reaction, item value, style, length) are in the config with the same `config_id`. Every generation request is logged with its prompt, model, raw output, seed and token usage.
+- **Label check.** Both of us labeled 150 chats blind (30 per class: 70 from batch 1, 80 from the v9 batches, balanced over the length bands). Cohen's κ = 0.95 (95% CI 0.91–0.98), and after settling the disagreements the generator's label was right in all 150. The hardest border is staff impersonation with a link vs phishing. Files: [`label_check_150_kappa.json`](results/metrics/label_check_150_kappa.json), [`label_check_batch1_kappa.json`](results/metrics/label_check_batch1_kappa.json), [`label_check_v1_kappa.json`](results/metrics/label_check_v1_kappa.json).
+- **Defect check.** In the same 150 chats we marked defective ones (wrong items or game mechanics, prices far off, roles that flip): 17% in batch 1 (95% CI 10–28%) and 24% in the v9 batches (16–34%), above our target of 10%. The labels are reliable, the realism is not perfect. What counts as defective is subjective: the two raters agree only weakly on it (κ = 0.17 on the v9 chats). Files: [`defect_rate_batch1.json`](results/metrics/defect_rate_batch1.json), [`defect_rate_v1.json`](results/metrics/defect_rate_v1.json).
+- **Judge check.** On 50 chats rated for realism (1–5) by both of us, the two human raters agree moderately (Spearman 0.49, 90% within one point), but the LLM judge does not follow either of us (Spearman 0.06 and 0.07) and gives almost every chat a 5. So the judge is used for the label and hook checks, not as a measure of quality ([`judge_validation.json`](results/metrics/judge_validation.json)).
+- **EDA.** Findings per generator and for the whole dataset, with the commands: [`results/experiment_logs/eda_v1/README.md`](results/experiment_logs/eda_v1/README.md). Notebook: [`notebooks/01_data_exploration.ipynb`](notebooks/01_data_exploration.ipynb) (the environment variable `EDA_SUBSET` picks the part of the dataset); figures: [`results/figures/eda_v1/`](results/figures/eda_v1/).
+- **Access.** The chats files in `data/raw/` and `data/processed/` are not committed. They are rebuilt with no API call from the committed generation logs and the filter, near-duplicate and judge decisions (see Reproducibility).
 - **License.** Generated by us; released with the repository under the MIT license.
 
-### Real chats (seeds and dev set)
+### Other-LLM chats
+
+The synthetic val split is too easy: TF-IDF already scores 0.99 on it. So models and settings are compared on chats from four LLM families that wrote none of the training data, with a prompt that shares nothing with ours ([`xgen_val_prompt.md`](configs/prompts/xgen_val_prompt.md)). We read all 223 chats by hand, rejected 56 and corrected labels and hooks by the labeling guide. Kept: legit 55, phishing 38, fake_payment 31, fake_middleman 22, impersonation 21. They have no `[EVENT]` lines.
+
+### Real chats
 
 - **Source.** Scam reports that players posted publicly (screenshots and quoted chats). Transcribed by hand and anonymized; raw transcripts are never committed (`data/raw/real/` is in `.gitignore`).
-- **Seeds** (`seeds_v1.jsonl`, 8 chats): fake_middleman 3, fake_payment 1, phishing 2, impersonation 2 (staff). Scam only: the chats that looked legit in the reports turned out to be scam attempts, so all legit examples are generated.
-- **Dev set** (`real_test_v2.jsonl`, 39 chats): real phishing 9, impersonation 10, fake_middleman 2, fake_payment 0; plus 18 legit chats written by other LLMs (`source = synthetic_other`) and read one by one. No dev chat is a seed or a few-shot example. Labels and hooks were set by blind double labeling (Cohen's κ = 0.31 on the 21 real chats, see [`results/metrics/real_kappa.json`](results/metrics/real_kappa.json)) and adjudication ([`real_test_v2_adjudication.csv`](data/samples/real_test/real_test_v2_adjudication.csv)).
-- **License.** The real chats are short, anonymized excerpts of scam reports that players posted publicly. They are shared for research and teaching only and are not covered by the repository's MIT license; the original posts belong to their authors.
+- **Seeds** (8 chats): fake_middleman 3, fake_payment 1, phishing 2, impersonation 2 (staff). Scam only: the chats that looked legit in the reports turned out to be scam attempts, so all legit training examples are generated.
+- **Dev and final test.** No chat of these sets is a seed or a few-shot example. Every choice is made on the dev set and the other-LLM chats; the final set is scored once and reported separately. Both together are in [`real_test_v3.jsonl`](data/samples/real_test/real_test_v3.jsonl) (60 chats):
+
+| set | source | legit | fake_middleman | fake_payment | phishing | impersonation | total |
+|---|---|---:|---:|---:|---:|---:|---:|
+| dev | real | 0 | 2 | 0 | 9 | 10 | 21 |
+| dev | other LLMs (`synthetic_other`) | 18 | 0 | 0 | 0 | 0 | 18 |
+| final test | real | 6 | 12 | 3 | 0 | 0 | 21 |
+| **both** | | **24** | **14** | **3** | **9** | **10** | **60** |
+
+- **Labeling.** Both of us labeled every chat blind (text only, new ids, a different order for each), then settled the disagreements with the guide.
+
+| set | Cohen's κ | agreement | files |
+|---|---:|---:|---|
+| dev, 21 real chats | 0.31 | 48% | [`real_kappa.json`](results/metrics/real_kappa.json), [`real_test_v2_adjudication.csv`](data/samples/real_test/real_test_v2_adjudication.csv) |
+| final test, 21 real chats | 0.69 (95% CI 0.38–0.92) | 81% | [`real_kappa_final_test_v1.json`](results/metrics/real_kappa_final_test_v1.json), [`final_test_v1_adjudication.csv`](data/samples/real_test/final_test_v1_adjudication.csv) |
+
+  Both numbers are optimistic: in each set one of us had collected and transcribed the real chats before labeling. Scripts, in order: [`make_blind_annotation.py`](src/data/make_blind_annotation.py) → [`annotation_agreement.py`](src/evaluation/annotation_agreement.py) → [`apply_adjudication.py`](src/data/apply_adjudication.py). The synthetic label check adds [`make_label_check_sample.py`](src/data/make_label_check_sample.py) before them and [`combine_kappa.py`](src/evaluation/combine_kappa.py) and [`defect_rate.py`](src/evaluation/defect_rate.py) after.
 - **Fields.** `id`, `source`, `platform`, `label`, `legit_subtype`, `impersonated` (person / staff), `hook_msg`, `notes`, `chat`. Real chats have no `[EVENT]` lines, because the reports show no events.
+- **License.** The real chats are short, anonymized excerpts of scam reports that players posted publicly. They are shared for research and teaching only and are not covered by the repository's MIT license; the original posts belong to their authors.
 
 ### Placeholders
 
@@ -129,16 +165,19 @@ Names, accounts and links are replaced in real and synthetic chats alike:
 | `<LINK_OFFICIAL>` | A real official site, listing or staff profile |
 | `<LINK_LOOKALIKE>` | A link that imitates an official one |
 | `<LINK_CHECK>` | A link we could not verify (real chats only) |
+| `<LINK>` | What the models see: every link placeholder becomes `<LINK>` in the prefixes, so the link type cannot give the class away |
 | `<REDACTED>` | Personal data removed from a real chat: emails, account names, IDs, other contact details |
 | `[image]` | A picture was sent here (screenshot, item photo, receipt); the content is not transcribed |
 | `[EVENT] …` | A trade event on its own line, e.g. `[EVENT] friend_request sender=other account_age=new` ([`docs/event_format.md`](docs/event_format.md)) |
 
 ### Limitations
 
-- The real set is small (21 scam chats, 3 of 4 scam types, no fake_payment, 2 fake_middleman) and it guided the EDA, so it is used as a dev set. The final test uses new real chats that stay unseen until the model is frozen.
-- No real legit trade chat was found, so false alarms are measured on generated legit chats only.
-- After the judge, 17% of batch 1 chats are still defective in a blind audit of 70 chats (95% CI 10–28%, target under 10%): mostly wrong items or prices and roles that flip ([`results/metrics/defect_rate_batch1.json`](results/metrics/defect_rate_batch1.json)).
-- Synthetic chats repeat some phrases and openers, which a classifier can learn as shortcuts (see §11).
+- **The real sets are small.** Dev has 21 scam chats of 3 types (2 fake_middleman, no fake_payment); the final set has 15 scam chats of 2 types and 6 legit chats. A difference of 1–2 chats is within noise.
+- **False alarms on real legit chats** can be measured on 6 chats only. During development they are measured on legit chats written by other LLMs.
+- **Realism.** 17–24% of the kept synthetic chats still have a defect (see the defect check), and the judge keeps long chats less often than short ones.
+- **Style shortcuts.** Synthetic chats repeat phrases and openers. Prompt v9 removed most of the habits of batch 1 (its template phrases fell from 26–64% of a scam class to 0–7%), but about a third of v1.0 is batch 1, and TF-IDF still scores 0.99 on synthetic val.
+- **Hook position on real chats** is hard to agree on: in the final set the two annotators marked the same message in 25% of the chats before settling.
+- **Truncation.** In 2.9% of the synthetic scam chats, keeping the newest 512 tokens cuts the hook out of the last prefix.
 
 ## 7. Models and Pipeline
 
@@ -155,30 +194,53 @@ All models classify every prefix into the 5 classes and are scored with the same
 | Keyword rules | none | One regex per class; first match wins, otherwise legit |
 | TF-IDF + LR | train prefixes | Word 1–2-grams, sublinear TF, logistic regression (C = 1) |
 | MiniLM + LR | train prefixes | Frozen `all-MiniLM-L6-v2` sentence embeddings + logistic regression |
-| Llama-3.1-8B zero-shot | none | Instruct model, 4-bit NF4, greedy decoding; prompt with the 5 class definitions, answer as JSON |
-| **DeBERTa-v3-base (ours)** | train prefixes | Full fine-tuning with a 5-class head ([`src/training/train_deberta.py`](src/training/train_deberta.py), [`configs/deberta.yaml`](configs/deberta.yaml)) |
+| Llama-3.1-8B zero-shot / few-shot | none | Instruct model through OpenRouter (DeepInfra, fp8), greedy decoding; prompt with the 5 class definitions, answer as JSON; few-shot adds 2 training chats per class ([`src/models/llm_api_eval.py`](src/models/llm_api_eval.py)) |
+| **DeBERTa-v3-base (ours)** | train prefixes, chat only | Full fine-tuning with a 5-class head, 3 seeds ([`src/training/train_deberta.py`](src/training/train_deberta.py), [`configs/deberta_v1/`](configs/deberta_v1/)) |
+| Qwen2.5-0.5B + LoRA | 20,000 train prefixes, chat only | Generative: writes the class name; LoRA r = 16 on the attention layers ([`src/training/train_qwen_lora.py`](src/training/train_qwen_lora.py), [`configs/qwen_lora/`](configs/qwen_lora/)) |
 
-**Why these models.** Each one answers a different question. The keyword rules ask whether a simple filter is enough. TF-IDF asks whether the words alone separate the classes, and shows when the model learns the generator's wording. MiniLM asks whether frozen sentence embeddings are enough without fine-tuning. Llama zero-shot asks how far a general instruction model gets without our data: it is not fine-tuned on our synthetic chats. DeBERTa-v3 is an encoder, which suits a classification task better than a generative model, and it is small enough to fine-tune on one free GPU; it asks whether training on our synthetic chats helps. Checkpoints: `microsoft/deberta-v3-base`, `sentence-transformers/all-MiniLM-L6-v2`, `meta-llama/Llama-3.1-8B-Instruct`. The comparison with previous work is in the interim slides ([PDF](slides/02_interim.pdf)).
+**Why these models.** Each one answers a different question. The keyword rules ask whether a simple filter is enough. TF-IDF asks whether the words alone separate the classes, and shows when the model learns the generator's wording. MiniLM asks whether frozen sentence embeddings are enough without fine-tuning. Llama asks how far a general instruction model gets without training on our data. DeBERTa-v3 is an encoder, which suits a classification task better than a generative model, and it is small enough to fine-tune on one free GPU; it asks whether training on our synthetic chats helps. Qwen + LoRA asks whether a small generative model that writes the class name can reach the encoder. Checkpoints: `microsoft/deberta-v3-base`, `sentence-transformers/all-MiniLM-L6-v2`, `meta-llama/Llama-3.1-8B-Instruct`, `Qwen/Qwen2.5-0.5B-Instruct`. The comparison with previous work is in the interim slides ([PDF](slides/02_interim.pdf)).
 
 ## 8. Data Augmentation and Generation
 
-1. **Sample a config** ([`src/data/sample_configs.py`](src/data/sample_configs.py)): label, game / platform (CS2, Dota 2, TF2, Rust, Roblox, Discord), tactic, victim reaction, item value, style, length (1–5, 6–20 or 21–35 messages, the same shares in every class), hook position (from message 1), image, and for some classes a pretext or a story.
+1. **Sample a config** ([`src/data/sample_configs.py`](src/data/sample_configs.py)): label, game / platform (CS2, Dota 2, TF2, Rust, Roblox, Discord), tactic, victim reaction, item value, style, length, hook position, image, and for some classes a pretext or a story. 6,000 configs per seed: seed 42 (batch 1, 6–20 messages) and seed 43 (generator comparison) from [`configs/attribute_space.yaml`](configs/attribute_space.yaml), seed 44 (batches 2–3) from [`configs/attribute_space_v2.yaml`](configs/attribute_space_v2.yaml), which has more short and long chats.
 2. **Build trade events in code** (friend request, trade offer, account age).
-3. **Fill the generation prompt** (v8: [`configs/prompts/generation_prompt.md`](configs/prompts/generation_prompt.md); earlier versions in the same folder) with the config and 2 few-shot chats per class ([`configs/fewshots_v2.json`](configs/fewshots_v2.json)). The few-shots were picked by bootstrapping from the real seeds over 3 rounds. The class name is never in the prompt.
-4. **GPT-5-mini writes the chat** through Azure OpenAI with Curator ([`src/data/generate.py`](src/data/generate.py)); about $5 for 2,000 chats.
-5. **Code checks** (schema, placeholders, events, length ±1) with up to 3 retries; every request and answer is logged.
-6. **Filters**: filters 1–3 ([`src/data/filters.py`](src/data/filters.py)), near-duplicate removal ([`src/data/dedup.py`](src/data/dedup.py)), then an LLM judge (Gemma 4 12B, 4-bit, on Kaggle) that never sees the label: a chat is kept if the judge gives the same label and hook, realism ≥ 4, and code checks pass.
+3. **Fill the generation prompt** with the config and 2 few-shot chats per class: prompt v8 with [`fewshots_v2.json`](configs/fewshots_v2.json) for batch 1, prompt v9 ([`generation_prompt.md`](configs/prompts/generation_prompt.md)) with [`fewshots_v3.json`](configs/fewshots_v3.json) for the rest. Earlier prompt versions are in the same folder. The few-shots were picked by bootstrapping from the real seeds over 3 rounds. The class name is never in the prompt.
+4. **GPT-5-mini writes the chat** through Azure OpenAI with Curator ([`src/data/generate.py`](src/data/generate.py)). Cost: about $5 for batch 1 and $11.89 for batches 2–3.
+5. **Code checks** (schema, placeholders, events, the hook is written by the other side, length ±1 message or ±20% for long chats) with up to 3 attempts; every request and answer is logged.
+6. **Filters**: filters 1–3 ([`src/data/filters.py`](src/data/filters.py)), near-duplicate removal (SBERT cosine > 0.9 in the same class, [`src/data/dedup.py`](src/data/dedup.py)), then an LLM judge (Gemma 4 12B, 4-bit, on Kaggle) that never sees the label: a chat is kept if the judge gives the same label and hook, realism ≥ 4, and code checks pass.
+
+**Old vs new generator.** Before generating the rest we compared 500 configs of the new generator with the same number of batch 1 chats, with a rule written before the runs. DeBERTa found 10.7 instead of 9.7 of the 21 real scams, below the +2 we had asked for, and false alarms went up, so batch 1 was kept and the new batches were added to it ([`results/experiment_logs/gate/README.md`](results/experiment_logs/gate/README.md)).
 
 ## 9. Training Process
 
-First DeBERTa-v3-base run (interim, preliminary): 1 epoch, learning rate 2e-5, batch 8 with gradient accumulation 2, fp16, max length 512 keeping the newest tokens, no class weights, seed 42, one T4 GPU on Kaggle (4.2 min per epoch). Optimizer AdamW (the Hugging Face Trainer default), weight decay 0.01, linear schedule with 10% warmup, cross-entropy loss. With one epoch there is no checkpoint selection: the model after the epoch is evaluated, and its weights are not saved. Trained on 9,890 prefixes: all legit prefixes and scam prefixes from the hook onward. The training log is in [`results/experiment_logs/deberta/`](results/experiment_logs/deberta/), the plan for the full runs in [`results/experiment_logs/training_plan.md`](results/experiment_logs/training_plan.md).
+**DeBERTa-v3-base.** Input: the chat prefix without `[EVENT]` lines, max length 512 keeping the newest tokens. Train prefixes: all legit prefixes and scam prefixes from the hook onward (27,736 of 37,711), so the model is not taught to guess a scam before there is any sign of one; the evaluation sets keep every prefix.
+
+| Setting | Value |
+|---|---|
+| Learning rate | 2e-5, linear schedule with 10% warmup |
+| Batch | 8 with gradient accumulation 2 (effective 16), grouped by length |
+| Optimizer, loss | AdamW (weight decay 0.01), cross-entropy without class weights |
+| Epochs | up to 3; val evaluated twice per epoch, early stopping after 2 evaluations without a better val chat macro-F1, best checkpoint reloaded |
+| Seeds | 42, 43, 44; results are mean ± sd |
+| Hardware | one T4 on Kaggle, fp16, 27–52 min per run |
+
+**How the setup was chosen.** Each comparison had a written rule before its runs:
+
+1. **Grid** (learning rate 2e-5 / 3e-5, with / without class weights, one seed): [`deberta_v1_choice.md`](results/experiment_logs/deberta/deberta_v1_choice.md).
+2. **Three seeds** for lr 2e-5: class weights looked best on one seed, but over 3 seeds they made the runs unstable (0.769 ± 0.072 on other-LLM chats, against 0.809 ± 0.004 without), so they were dropped: [`deberta_v1_seeds.md`](results/experiment_logs/deberta/deberta_v1_seeds.md).
+3. **Alert threshold**: warning only above a scam probability τ did not remove the false alarms, because the model is almost certain on the chats it gets wrong. The plain prediction is used: [`deberta_v1_threshold.md`](results/experiment_logs/deberta/deberta_v1_threshold.md).
+4. **Events ablation**: training without `[EVENT]` lines is better on real chats, so the chosen model reads the chat only: [`events_ablation_README.md`](results/experiment_logs/deberta/events_ablation_README.md).
+
+Training logs (loss and macro-F1 per evaluation): [`results/experiment_logs/deberta/`](results/experiment_logs/deberta/). Curves of the grid: [`deberta_v1_curves.png`](results/figures/deberta_v1_curves.png). Val loss rises while val macro-F1 stays flat, because val keeps the pre-hook scam prefixes that were removed from train.
+
+**Qwen2.5-0.5B + LoRA.** One epoch on 20,000 random train prefixes (same filter, chat only), LoRA r = 16, α = 32 on the attention layers, learning rate 2e-4, loss on the answer tokens only, seed 42. An answer that is not one of the 5 labels counts as an error. How the result will be read was written before the run: [`qwen_lora_rule.md`](results/experiment_logs/qwen_lora/qwen_lora_rule.md).
 
 ## 10. Evaluation and Metrics
 
 Every model writes one row per prefix (`chat_id`, `k`, `y_true`, `y_pred`, `hook_msg`, optional `source`) to `results/predictions/<run>.csv`. [`src/evaluation/evaluate.py`](src/evaluation/evaluate.py) computes the metrics below and saves them to `results/metrics/<run>.json` and `<run>_per_chat.csv`, overall and per source (`real`, `synthetic`, `synthetic_other`).
 
 - **`k`**: the number of messages in the prefix, counted from 1. `[EVENT]` lines are not counted, the same as `hook_msg`.
-- **Chat-level macro-F1 (headline).** The prediction on the last prefix of each chat, compared with the chat label. Macro-F1 averages only the classes that have gold examples in the evaluated data, so a small set is not punished for a class it does not contain. On the real scam chats this means the 3 scam types present (phishing, impersonation, fake_middleman).
+- **Chat-level macro-F1 (headline).** The prediction on the last prefix of each chat, compared with the chat label. Macro-F1 averages only the classes that have gold examples in the evaluated data, so a small set is not punished for a class it does not contain. On the real dev set this means the 3 scam types present (phishing, impersonation, fake_middleman).
 - **Prefix-level macro-F1.** The same over all prefixes of all chats.
 - **Per-class F1**, at chat level and at prefix level.
 - **False alarms.** For legit chats: the share of chats with at least one prefix predicted as a scam class (reported), and the share of prefixes predicted as a scam.
@@ -196,47 +258,46 @@ Every model writes one row per prefix (`chat_id`, `k`, `y_true`, `y_pred`, `hook
 Run it on a predictions file (from the repo root):
 
 ```bash
-python -m src.evaluation.evaluate --preds results/predictions/deberta_e1_val.csv --name deberta_e1_val --out results/check
+python -m src.evaluation.evaluate --preds results/predictions/deberta_v1_lr2e5_noev_s42_xgen_val.csv --name deberta_v1_lr2e5_noev_s42_xgen_val --out results/check
 ```
+
+**False-alarm cap.** A model is acceptable if it flags at most 10% of the val legit chats and at most 2 of the 18 other-LLM legit chats of the dev set. The cap was set after the baselines were run and before the DeBERTa runs on v1.0.
 
 ## 11. Results
 
-### Interim results (09.12.2026, preliminary)
+### Dataset v1.0, development sets (22.12.2026)
 
-Synthetic val = 231 chats from batch 1. Real = the 21 real scam chats of the dev set (3 scam types). "Found (type · any)" = real scam chats with the right type at the last prefix · warned with any scam type. False alarms = share of legit chats with any prefix flagged.
+These are development numbers: models and settings were chosen with the other-LLM chats and the real dev set, so they are optimistic. The final test (21 new real chats and the synthetic test split) runs once, after the freeze, and will be added here.
 
-| Model | Macro-F1 synthetic val | Macro-F1 real scams (3 types) | Real scams found (type · any) | False alarms val legit | False alarms other-LLM legit | Alert time median (val · real) |
-|---|---:|---:|---:|---:|---:|---:|
-| Keyword rules | 0.752 | **0.541** | 15 / 21 · 18 | 22% | 22% | 0 · 0 |
-| TF-IDF + LR, all prefixes | 0.997 | 0.286 | 9 / 21 · 11 | 17% | 28% | −5 · 0 |
-| TF-IDF + LR, no pre-hook scam prefixes | 0.997 | 0.196 | 5 / 21 · 7 | 0% | 0% | 0 · +1 |
-| MiniLM + LR, all prefixes | 0.919 | 0.488 | 14 / 21 · 21 | 49% | 78% | −3 · 0 |
-| Llama-3.1-8B zero-shot | 0.587 | 0.418 | 10 / 21 · 14 | 1% | 11% | +1 · 0 |
-| DeBERTa-v3 (ours), 1 epoch, no pre-hook scam prefixes | 0.922 | 0.286 | 9 / 21 · 11 | 2% | 6% | 0 · 0 |
+Synthetic val = 757 chats. Other LLMs = 167 chats. Real = the 21 real scam chats of the dev set (3 scam types). "Found (type · any)" = right type at the last prefix · any scam type at the last prefix. "In time" = right type at or before the hook. False alarms = legit chats with any prefix flagged.
 
-Files: `results/metrics/<run>_val.json` and `<run>_real_test.json` for the runs `rules`, `tfidf`, `tfidf_drop_prehook`, `sbert`, `llama_zs`, `deberta_e1`. Per-class F1: [`results/figures/baselines_per_class_f1.png`](results/figures/baselines_per_class_f1.png). Error analysis: [`results/error_analysis/error_table.md`](results/error_analysis/error_table.md).
+| Model | Macro-F1 synthetic val | Macro-F1 other LLMs | Macro-F1 real scams | Real scams found (type · any) | Real scams in time | False alarms val /259 | False alarms other LLMs /55 | False alarms dev legit /18 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Keyword rules | 0.677 | 0.654 | 0.267 | 8 · 11 | 6 | 50 | 9 | 4 |
+| TF-IDF + LR, all prefixes | 0.991 | 0.718 | 0.407 | 11 · 13 | 9 | 45 | 23 | 8 |
+| TF-IDF + LR, no pre-hook scam prefixes | 0.994 | 0.573 | 0.250 | 6 · 6 | 3 | 0 | 0 | 0 |
+| MiniLM + LR, all prefixes | 0.928 | 0.507 | 0.505 | 12 · 19 | 9 | 120 | 47 | 13 |
+| Llama-3.1-8B zero-shot | 0.502 | 0.732 | 0.446 | 11 · 15 | 9 | 5 | 2 | 1 |
+| Llama-3.1-8B few-shot (2 per class) | 0.819 * | 0.804 | **0.698** | 14 · 20 | 12 | 49 of 81 * | 36 | 8 |
+| DeBERTa-v3, chat + events (3 seeds) | 0.999 ± 0.001 | 0.809 ± 0.004 | 0.440 ± 0.042 | 11.0 · 14.3 | 9.7 | 1.3 | 3.7 | 3.0 |
+| **DeBERTa-v3, chat only (ours, 3 seeds)** | 0.996 ± 0.003 | **0.824 ± 0.017** | 0.553 ± 0.052 | **14.3 · 17.0** | **12.3** | 4.0 | 8.7 | 3.7 |
 
-![Per-class F1 of the baselines and the first DeBERTa run on synthetic val and on the real scam chats](results/figures/baselines_per_class_f1.png)
+\* On the 231 val chats of batch 1 only (81 legit). Qwen2.5 + LoRA is in training and will be added.
 
-**Timely detection** (share of all scam chats detected with the right class at or before the hook, §10; same runs and files as above):
+Files: `results/metrics/<run>_<set>.json` for the sets `val`, `xgen_val` (other LLMs) and `real_test` (dev), and the runs `v1_rules`, `v1_tfidf`, `tfidf_v1` (no pre-hook prefixes), `v1_sbert`, `llama_zs_v2` (val: `llama_zs_v2_v1`), `llama_fs2_v2`, `deberta_v1_lr2e5_s42/43/44` and `deberta_v1_lr2e5_noev_s42/43/44`.
 
-| Model | Synthetic val (150 scam chats) | Real scams (21 chats) |
-|---|---:|---:|
-| Keyword rules | 0.75 (113) | 0.57 (12) |
-| TF-IDF + LR, all prefixes | 0.99 (148) | 0.33 (7) |
-| TF-IDF + LR, no pre-hook scam prefixes | 0.95 (143) | 0.10 (2) |
-| MiniLM + LR, all prefixes | 0.83 (124) | 0.62 (13) |
-| Llama-3.1-8B zero-shot | 0.21 (31) | 0.43 (9) |
-| DeBERTa-v3 (ours), 1 epoch | 0.91 (137) | 0.29 (6) |
+**What we see**
 
-On real scams the ranking is close to the one by macro-F1: the rules and MiniLM warn in time most often, DeBERTa in 6 of 21 chats.
+- **Every trained model drops outside its own generator.** The chosen DeBERTa goes from 0.996 on synthetic val to 0.824 on other LLMs and 0.553 on real scams. Llama zero-shot is stable but average everywhere.
+- **Training on our synthetic chats helps.** DeBERTa is above Llama zero-shot on both new distributions (0.824 vs 0.732 on other LLMs; 14.3 vs 11 real scams with the right type), at the cost of more false alarms.
+- **Trade events hurt on real chats.** Trained with `[EVENT]` lines the model leans on them, and real chats have none: 0.440 with events, 0.553 without. The gain is mostly in phishing (3 → 6 of 9) and in short chats.
+- **False alarms are the open problem.** The chosen DeBERTa flags 3.7 of the 18 legit dev chats on average, above the cap of 2. Only Llama zero-shot and TF-IDF without pre-hook prefixes are under it. Few-shot Llama has the highest real F1 but flags 44–65% of the legit chats, depending on the set.
+- **Robustness.** Typos cost every trained model 0.06–0.08 macro-F1 on other-LLM chats, and no trained model depends on the word "scam". Tables and two examples: [`results/experiment_logs/robustness/README.md`](results/experiment_logs/robustness/README.md).
+- **Small numbers.** With 21 real scams, one or two chats decide a rank. fake_middleman has only 2 real dev chats and DeBERTa misses both.
 
-**What we see so far**
+### Interim results (09.12.2026)
 
-- **Strong on synthetic, weak on real.** TF-IDF reaches 0.997 on synthetic val and 0.286 on real chats, and misses all 9 real phishing chats: it learned the generator's wording ("sign in" is in 98% of synthetic phishing chats and in none of the real ones).
-- **Training without pre-hook scam prefixes** removes early guesses from the opening: TF-IDF false alarms drop from 17% to 0% on val and from 28% to 0% on other-LLM legit, and the median alert time moves from −5 to 0.
-- **DeBERTa after 1 epoch** warns at the hook with 2% false alarms on val, but on real chats it scores 0.286 (0 of 9 phishing) and finds the right type on 9 of 21. The keyword rules reach 0.541 only with the link type given; with a neutral `<LINK>` they score 0.267. Update 14.12: the bar is the best baseline that flags at most 8 of 81 val legit and 2 of 18 other-LLM legit, set after the baselines were run: Llama-3.1-8B zero-shot, 10 of 21 real scams with the right type (link types in its prompt; `results/metrics/bootstrap_real_dev_stratified.json`).
-- **Next:** generation prompt v9 with varied openers and phrases, the full dataset, and full DeBERTa runs. The goal for the final presentation is the right type on more new real scams than the bar, under the same false-alarm cap.
+The interim results on batch 1 (231 val chats) are in the interim slides ([PDF](slides/02_interim.pdf)), with the error analysis in [`results/error_analysis/error_table.md`](results/error_analysis/error_table.md). They are not comparable with the table above: the data is different, and the links still carried their type, which raised the keyword rules on real scams (0.541 then, 0.267 with a neutral `<LINK>`).
 
 ## Reproducibility
 
@@ -262,31 +323,53 @@ python src/utils/check_azure.py    # checks the Azure OpenAI connection
 
 Environment variables are listed in `.env.example`.
 
-**Check the interim results from the committed predictions** (no GPU and no API key needed). The prediction files of every run are in `results/predictions/`. This recomputes the metrics into a separate folder, so the committed metric files are not overwritten:
+**Check the results from the committed predictions** (no GPU and no API key needed). The prediction files of every run are in `results/predictions/`. This recomputes the metrics into a separate folder, so the committed metric files are not overwritten:
 
 ```bash
-python -m src.evaluation.evaluate --preds results/predictions/deberta_e1_val.csv --name deberta_e1_val --out results/check
-# expected: chat macro-F1 0.922 (same as results/metrics/deberta_e1_val.json)
-python -X utf8 -m src.evaluation.plot_baselines   # per-class F1 figure -> results/figures/
+python -m src.evaluation.evaluate --preds results/predictions/deberta_v1_lr2e5_noev_s42_xgen_val.csv --name deberta_v1_lr2e5_noev_s42_xgen_val --out results/check
+# expected: chat macro-F1 0.843 (same as results/metrics/deberta_v1_lr2e5_noev_s42_xgen_val.json)
 python -m pytest                                  # unit tests
 ```
+
+**Rebuild dataset v1.0** (no API call; Linux/macOS syntax):
+
+```bash
+S42=configs/sampled/configs_seed42_n6000.jsonl
+S43=configs/sampled/configs_seed43_n6000.jsonl
+S44=configs/sampled/configs_seed44_n6000.jsonl
+python -m src.data.rebuild_batch
+python -m src.data.rebuild_batch --batch gate_v9 --configs $S43
+python -m src.data.rebuild_batch --batch batch2 --configs $S44
+python -m src.data.rebuild_batch --batch batch3 --configs $S44
+python -m src.data.freeze_dataset --version v1.0 --batch batch1:v8:$S42 --batch gate_v9:v9:$S43 --batch batch2:v9:$S44 --batch batch3:v9:$S44
+# expected: 5,081 chats; the sha256 of data/processed/v1.0/chats.jsonl starts with 3cc477a1
+python -m src.data.split --chats data/processed/v1.0/chats.jsonl --configs $S42 $S43 $S44 --sizes-md results/experiment_logs/splits/split_sizes_v1.0.md
+python -X utf8 -m src.data.build_xgen_val         # the other-LLM chats
+python -m pytest -q tests/test_leakage.py         # no scenario in two splits
+```
+
+`freeze_dataset` also rewrites the creation time in `results/experiment_logs/datasets/manifest_v1.0.json`; everything else in the file stays the same.
 
 **Full pipeline** (from the repo root; each script's docstring has all its options):
 
 | Step | Command | Output |
 |---|---|---|
-| 1. Sample configs | `python -m src.data.sample_configs` | `configs/sampled/configs_seed42_n6000.jsonl` (committed) |
-| 2. Generate batch 1 (generation environment, Azure key, about $5) | `python -X utf8 -m src.data.generate --batch batch1 --count 2000 --chunk-size 500 --fewshots configs/fewshots_v2.json --log results/experiment_logs/generation_log_batch1.jsonl --expect-prompt v8 --expect-configs-sha 88a0779b` | `data/raw/synthetic/`, generation log |
-| 3. Filters 1–3 | `python -X utf8 -m src.data.filters --chats data/raw/synthetic/chats_seed42_<run>.jsonl` | `data/processed/filtered_f3.jsonl` |
+| 1. Sample configs | `python -m src.data.sample_configs` | `configs/sampled/configs_seed<seed>_n6000.jsonl` (committed) |
+| 2. Generate a batch (generation environment, Azure key) | `python -m src.data.generate` with the batch name, prompt version and few-shots; the options are in the docstring | `data/raw/synthetic/`, `results/experiment_logs/generation_log_<batch>.jsonl` |
+| 3. Filters 1–3 | `python -X utf8 -m src.data.filters --chats data/raw/synthetic/<chats file>` | `data/processed/filtered_f3.jsonl` |
 | 4. Near-duplicate removal | `python src/data/dedup.py --input data/processed/filtered_f3.jsonl` | `data/processed/filtered_f4_dedup.jsonl` |
-| 5. LLM judge (Kaggle GPU) | [`notebooks/04_llm_judge.ipynb`](notebooks/04_llm_judge.ipynb); counts with `python -m src.data.funnel --batch batch1` | `results/experiment_logs/batch1/kept_12b_batch1.csv`, `funnel_batch1.csv` |
-| 6. Rebuild the kept chats without the API | `python -m src.data.rebuild_batch` (`--stage generated`, `filtered` or `dedup` for the earlier stages) | `data/processed/batch1_judged.jsonl` (1,581 chats) |
-| 7. Split and prefixes | `python -m src.data.split --chats data/processed/batch1_judged.jsonl` | `data/processed/splits/`, `split_sizes.md` (the same sizes as §6) |
-| 8. Baselines | `python -m src.models.baselines --model rules` (also `tfidf`, `sbert`); zero-shot Llama: [`notebooks/05_zero_shot_llama.ipynb`](notebooks/05_zero_shot_llama.ipynb) on Kaggle, then `python -m src.models.zero_shot_eval --kaggle-csv <downloaded csv>` | `results/predictions/`, `results/metrics/` |
-| 9. Fine-tune DeBERTa-v3 (GPU) | `python -m src.training.train_deberta --config configs/deberta.yaml` (add `--smoke` for a 4-step test) | predictions, metrics, `results/experiment_logs/deberta/` |
-| 10. Evaluate any predictions file | `python -m src.evaluation.evaluate --preds <file.csv> --name <run>` | `results/metrics/<run>.json`, `<run>_per_chat.csv` |
+| 5. LLM judge (Kaggle GPU) | [`notebooks/04_llm_judge.ipynb`](notebooks/04_llm_judge.ipynb); counts with `python -m src.data.funnel --batch <batch>` | `results/experiment_logs/<batch>/` |
+| 6. Rebuild v1.0, split and prefixes | the block above | `data/processed/v1.0/`, `data/processed/splits/` |
+| 7. Baselines | `python -m src.models.baselines --model rules --name v1_rules` (also `tfidf` → `v1_tfidf`, `sbert` → `v1_sbert`); without pre-hook prefixes: `--model tfidf --config configs/baselines_v1.yaml --name tfidf_v1`. The other-LLM predictions of the `v1_` runs come from `python -m src.evaluation.robustness baselines` | `results/predictions/`, `results/metrics/` |
+| 8. Llama zero-shot / few-shot (OpenRouter key) | `python -X utf8 -m src.models.llm_api_eval`, then `python -m src.models.zero_shot_eval`; runs and settings in [`llm_api/README.md`](results/experiment_logs/llm_api/README.md) | predictions, metrics, `results/experiment_logs/llm_api/` |
+| 9. Fine-tune DeBERTa-v3 (GPU) | `python -m src.training.train_deberta --config configs/deberta_v1/deberta_v1_lr2e5_noev_s42.yaml` (also `s43`, `s44`; `--smoke` for a 4-step test) | predictions, metrics, `results/experiment_logs/deberta/`, weights in `outputs/` |
+| 10. Fine-tune Qwen2.5 + LoRA (GPU) | `python -m src.training.train_qwen_lora --config configs/qwen_lora/qwen25_05b_lora_noev_s42.yaml` (`--speed-test` for a short run) | predictions, metrics, `results/experiment_logs/qwen_lora/` |
+| 11. Evaluate any predictions file | `python -m src.evaluation.evaluate --preds <file.csv> --name <run>` | `results/metrics/<run>.json`, `<run>_per_chat.csv` |
+| 12. Events ablation and robustness tables | `python -m src.evaluation.events_ablation_table`, `python -m src.evaluation.robustness table` | `results/experiment_logs/deberta/events_ablation.md`, `results/experiment_logs/robustness/` |
 
-**Inference on a new chat** is not available yet: the interim DeBERTa run does not save its weights. A script that takes a new chat and returns a prediction for every prefix will come with the final model.
+On Kaggle the GPU steps run from the notebooks (`07`–`12`), with the zip made by `python -m src.utils.make_kaggle_upload`.
+
+**Inference on a new chat** is not available yet. The trained weights (about 750 MB per run) are not in the repository.
 
 ## Team Members and Contributions
 
