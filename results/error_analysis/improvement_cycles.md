@@ -23,7 +23,9 @@ Notes:
   neutral link (0.422 -> 0.446, with a new prompt at the same time).
 - Row 3: the 45-47% in the gate README is the 50-chat pilot of prompt v9, not the old generator, and this number grows with
   the number of chats. The old generator was measured again on samples of 396 chats (3 samples: 66.1, 65.2, 65.7%).
-- Row 6 was measured before row 7, on the model with events. The threshold was not measured on the chosen chat-only model.
+- Row 6 was measured before row 7, on the model with events. Measured again on the chosen
+  chat-only model: legit alarms 3.7 -> 3.7 of 18, right type 14.3 -> 13.7 of 21, so still no threshold
+  (`results/experiment_logs/deberta/deberta_v1_threshold_noev.md`).
 - Rows 3, 6 and 8 did not improve the result and are kept on purpose.
 
 ## What the last error analysis adds

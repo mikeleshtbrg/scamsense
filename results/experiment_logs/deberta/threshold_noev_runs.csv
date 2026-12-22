@@ -1,0 +1,7 @@
+run,mode,tau,rule_met,val_alerts,xgen_f1,xgen_alerts,real_f1,real_found,real_scams,real_legit_alerts,short_found,short_scams,alert_time_median,alert_time_mean,xgen_alert_time_median
+deberta_v1_lr2e5_noev_s42,argmax,,,2,0.843,3,0.547,14,21,3,5,7,0.0,-1.86,0.0
+deberta_v1_lr2e5_noev_s42,threshold,0.98,True,1,0.841,2,0.519,13,21,3,4,7,0.0,-2.08,0.0
+deberta_v1_lr2e5_noev_s43,argmax,,,8,0.811,17,0.607,16,21,5,7,7,0.0,-1.62,0.0
+deberta_v1_lr2e5_noev_s43,threshold,0.99,False,7,0.785,15,0.588,15,21,5,6,7,0.0,-1.33,0.0
+deberta_v1_lr2e5_noev_s44,argmax,,,2,0.818,6,0.505,13,21,3,4,7,0.0,-2.15,0.0
+deberta_v1_lr2e5_noev_s44,threshold,0.99,False,2,0.819,5,0.505,13,21,3,4,7,0.0,-2.0,0.0
