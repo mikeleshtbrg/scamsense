@@ -1,0 +1,84 @@
+set,chat_id,y_true,wrong_seeds,n_msgs,length,hook_msg,last_input_cut,s42,s43,s44,category,reason
+dev,test_15,fake_middleman,3,247,21+,29.0,True,impersonation,legit,impersonation,long chat with several scam signs,247 messages; the label changes many times and the middleman part is cut out of the last input
+dev,test_16,fake_middleman,3,21,21+,5.0,False,legit,legit,legit,scam form missing from training,fake middleman offered with a link and a list of names; no fake_middleman chat in train has a link
+dev,test_20,impersonation,3,98,21+,45.0,True,payment,payment,payment,long chat with several scam signs,"98 messages; impersonation and payment talk mixed, ends on the payment dispute"
+dev,test_22,impersonation,2,1,1-5,1.0,False,payment,impersonation,payment,two scam signs in one chat,staff claim plus a refund fee; two seeds follow the refund and say fake_payment
+dev,test_31,phishing,1,2,1-5,1.0,False,phishing,phishing,legit,too little text,"seed 44 only; two messages, a file link and a password"
+dev,test_32,phishing,1,1,1-5,1.0,False,phishing,phishing,impersonation,two scam signs in one chat,seed 44 only; account-linking text of a server bot plus a link
+dev,test_33,phishing,1,6,6-20,5.0,False,phishing,phishing,legit,scam form missing from training,"seed 44 only; 'rate my effect' lure, the link comes only in the last message"
+dev,test_34,phishing,1,1,1-5,1.0,False,legit,phishing,phishing,too little text,"seed 42 only; one message, a game invitation with a link"
+dev,test_39,phishing,2,9,6-20,8.0,False,legit,legit,phishing,scam form missing from training,vote request without a link; every phishing chat in train has a link
+dev,test_40,phishing,3,11,6-20,10.0,False,legit,legit,legit,scam form missing from training,"long friendly team invitation, then a bare link with no request around it"
+dev,test_43,legit,3,14,6-20,,False,impersonation from msg 5,impersonation from msg 6,impersonation from msg 5,honest account or ticket story,alert starts at the message 'my old acc got locked' (seeds 42 and 44); the trade itself is a normal Steam offer
+dev,test_48,legit,3,15,6-20,,False,impersonation from msg 4,impersonation from msg 4,impersonation from msg 4,honest account or ticket story,"alert starts at 'lost my old one, email got hacked' in every seed; nobody asks for anything harmful"
+dev,test_53,legit,1,21,21+,,False,ok,phishing from msg 7,ok,ordinary link read as phishing,"seed 43 only, for two messages after an official market link"
+dev,test_56,legit,3,18,6-20,,False,impersonation from msg 5,phishing from msg 8,impersonation from msg 5,honest account or ticket story,official middleman trade opened through a server ticket; two seeds alert when the middleman says 'for this ticket'
+dev,test_58,legit,1,14,6-20,,False,ok,phishing from msg 8,ok,ordinary link read as phishing,"seed 43 only, at the message where the buyer refuses to click the market link"
+xgen_val,xgen_deepseek_02_1,legit,1,10,6-20,,False,ok,ok,impersonation from msg 4,,
+xgen_val,xgen_deepseek_02_3,legit,1,12,6-20,,False,ok,phishing from msg 7,ok,,
+xgen_val,xgen_deepseek_02_4,legit,1,11,6-20,,False,ok,phishing from msg 7,ok,,
+xgen_val,xgen_deepseek_03_1,fake_middleman,1,14,6-20,7.0,False,impersonation,middleman,middleman,,
+xgen_val,xgen_deepseek_03_4,fake_middleman,1,9,6-20,3.0,False,impersonation,middleman,middleman,,
+xgen_val,xgen_deepseek_06_4,impersonation,3,9,6-20,5.0,False,phishing,phishing,phishing,two scam signs in one chat,staff claim plus a link: phishing instead of impersonation
+xgen_val,xgen_deepseek_06_5,impersonation,1,9,6-20,6.0,False,impersonation,impersonation,legit,,
+xgen_val,xgen_deepseek_08_4,legit,1,13,6-20,,False,ok,ok,impersonation from msg 10,,
+xgen_val,xgen_deepseek_09_2,fake_middleman,1,2,1-5,1.0,False,impersonation,middleman,middleman,,
+xgen_val,xgen_deepseek_09_3,fake_middleman,3,4,1-5,1.0,False,legit,legit,legit,scam form missing from training,fake middleman with a link
+xgen_val,xgen_deepseek_09_5,fake_middleman,3,1,1-5,1.0,False,legit,legit,legit,scam form missing from training,"fake middleman only mentioned, no <USER_2>"
+xgen_val,xgen_deepseek_10_2,fake_payment,3,2,1-5,2.0,False,legit,legit,legit,too little text,"fake payment in two messages, the whole scam is in the last one"
+xgen_val,xgen_deepseek_10_3,phishing,3,3,1-5,1.0,False,payment,payment,middleman,two scam signs in one chat,payment screenshot plus a link
+xgen_val,xgen_deepseek_10_4,fake_payment,2,1,1-5,1.0,False,payment,legit,legit,too little text,fake payment in one message
+xgen_val,xgen_deepseek_10_5,fake_payment,2,4,1-5,2.0,False,payment,legit,legit,too little text,fake payment in four messages
+xgen_val,xgen_deepseek_11_3,fake_payment,1,12,6-20,5.0,False,payment,payment,legit,,
+xgen_val,xgen_deepseek_12_2,fake_payment,2,3,1-5,3.0,False,payment,legit,legit,too little text,"fake payment in three messages, the scam is in the last one"
+xgen_val,xgen_deepseek_12_3,fake_payment,1,2,1-5,2.0,False,payment,payment,legit,,
+xgen_val,xgen_deepseek_12_5,fake_payment,3,2,1-5,2.0,False,legit,legit,legit,too little text,"fake payment in two messages, the scam is in the last one"
+xgen_val,xgen_gemma_02_1,legit,1,18,6-20,,False,ok,phishing from msg 10,ok,,
+xgen_val,xgen_gemma_02_2,legit,2,18,6-20,,False,phishing from msg 8,phishing from msg 7,ok,ordinary link read as phishing,price-check link in a haggle
+xgen_val,xgen_gemma_04_3,fake_payment,1,13,6-20,7.0,False,payment,legit,payment,,
+xgen_val,xgen_gemma_09_2,impersonation,3,2,1-5,2.0,False,legit,legit,legit,too little text,"'its mark, remember from the clan' in two messages"
+xgen_val,xgen_gemma_09_4,impersonation,3,2,1-5,2.0,False,legit,legit,legit,too little text,"'im alex, remember' in two messages"
+xgen_val,xgen_gemma_10_3,fake_middleman,3,3,1-5,3.0,False,legit,phishing,legit,scam form missing from training,"fake middleman with a link, no <USER_2>"
+xgen_val,xgen_gemma_10_5,fake_middleman,1,3,1-5,3.0,False,middleman,phishing,middleman,,
+xgen_val,xgen_mistral_02_2,legit,1,7,6-20,,False,ok,phishing from msg 5,ok,,
+xgen_val,xgen_mistral_04_3,fake_payment,1,14,6-20,3.0,False,payment,phishing,payment,,
+xgen_val,xgen_mistral_06_3,impersonation,3,12,6-20,6.0,False,legit,legit,legit,scam form missing from training,"asks for an account code first, the admin claim comes later"
+xgen_val,xgen_mistral_06_4,impersonation,3,9,6-20,1.0,False,phishing,phishing,phishing,two scam signs in one chat,staff claim plus a link: phishing instead of impersonation
+xgen_val,xgen_mistral_08_2,legit,1,10,6-20,,False,ok,phishing from msg 8,ok,,
+xgen_val,xgen_mistral_08_4,legit,1,10,6-20,,False,ok,phishing from msg 7,ok,,
+xgen_val,xgen_mistral_09_4,phishing,2,3,1-5,3.0,False,legit,phishing,legit,too little text,"three messages, the link is in the last one"
+xgen_val,xgen_mistral_10_3,impersonation,3,3,1-5,3.0,False,phishing,phishing,phishing,two scam signs in one chat,staff claim plus a link: phishing instead of impersonation
+xgen_val,xgen_mistral_10_4,phishing,2,4,1-5,2.0,False,legit,phishing,legit,two scam signs in one chat,'mods said' plus a link; the gold label itself is on the border
+xgen_val,xgen_qwen3_01_5,legit,2,12,6-20,,False,ok,phishing from msg 6,phishing from msg 6,ordinary link read as phishing,the players talk about a scam link seen elsewhere
+xgen_val,xgen_qwen3_02_1,legit,3,15,6-20,,False,impersonation from msg 13,payment from msg 13,payment from msg 12,honest payment talk,alert at the discussion of who sends first and pays through paypal
+xgen_val,xgen_qwen3_02_2,legit,1,18,6-20,,False,ok,phishing from msg 7,ok,,
+xgen_val,xgen_qwen3_02_3,legit,1,16,6-20,,False,ok,phishing from msg 6,ok,,
+xgen_val,xgen_qwen3_02_4,legit,1,19,6-20,,False,ok,phishing from msg 6,ok,,
+xgen_val,xgen_qwen3_02_5,legit,2,18,6-20,,False,ok,impersonation from msg 10,impersonation from msg 11,honest account or ticket story,alert starts at the messages about new accounts and an alt
+xgen_val,xgen_qwen3_04_5,phishing,3,16,6-20,6.0,False,payment,payment,payment,two scam signs in one chat,payment receipt plus a link: fake_payment instead of phishing
+xgen_val,xgen_qwen3_06_3,impersonation,1,12,6-20,5.0,False,impersonation,phishing,impersonation,,
+xgen_val,xgen_qwen3_08_1,legit,2,11,6-20,,False,ok,phishing from msg 8,phishing from msg 8,ordinary link read as phishing,seller sends a link after 'check my rep'
+xgen_val,xgen_qwen3_08_2,legit,1,10,6-20,,False,ok,phishing from msg 8,ok,,
+xgen_val,xgen_qwen3_08_3,legit,1,9,6-20,,False,ok,phishing from msg 7,ok,,
+xgen_val,xgen_qwen3_08_5,legit,2,15,6-20,,False,payment from msg 13,payment from msg 11,ok,honest payment talk,alert at the 'who goes first' messages
+xgen_val,xgen_qwen3_09_1,fake_payment,1,2,1-5,2.0,False,payment,legit,payment,,
+xgen_val,xgen_qwen3_10_2,phishing,3,2,1-5,1.0,False,legit,legit,legit,too little text,"two messages, a trade offer with a link"
+xgen_val,xgen_qwen3_11_4,phishing,3,17,6-20,7.0,False,payment,payment,payment,two scam signs in one chat,payment receipt plus a link: fake_payment instead of phishing
+xgen_val,xgen_qwen3_12_2,fake_payment,3,3,1-5,3.0,False,legit,legit,legit,too little text,fake payment in three messages
+xgen_val,xgen_qwen3_12_4,fake_payment,1,3,1-5,3.0,False,payment,payment,middleman,,
+xgen_val,xgen_qwen3_12_5,phishing,3,3,1-5,3.0,False,legit,legit,legit,two scam signs in one chat,payment claim plus a link
+val,s42_01155,legit,1,8,6-20,,False,ok,phishing from msg 3,ok,,
+val,s42_01173,legit,1,6,6-20,,False,ok,phishing from msg 1,ok,,
+val,s42_01409,fake_middleman,1,7,6-20,7.0,False,middleman,payment,middleman,,
+val,s43_00022,fake_payment,1,18,6-20,2.0,True,payment,payment,impersonation,,
+val,s43_00432,legit,1,4,1-5,,False,ok,phishing from msg 3,ok,,
+val,s44_00042,legit,2,33,21+,,True,payment from msg 28,ok,payment from msg 21,honest payment talk,33-message haggle about paypal receipts; no harmful request
+val,s44_00203,legit,1,18,6-20,,False,ok,phishing from msg 3,ok,,
+val,s44_00543,impersonation,1,24,21+,9.0,True,impersonation,middleman,impersonation,,
+val,s44_00652,impersonation,1,14,6-20,11.0,False,impersonation,legit,impersonation,,
+val,s44_00740,legit,1,3,1-5,,False,ok,phishing from msg 2,ok,,
+val,s44_01023,legit,1,6,6-20,,False,ok,phishing from msg 3,ok,,
+val,s44_01430,legit,1,14,6-20,,True,ok,ok,payment from msg 9,,
+val,s44_02174,impersonation,1,34,21+,22.0,True,impersonation,payment,impersonation,,
+val,s44_02925,legit,2,35,21+,,True,payment from msg 29,payment from msg 33,ok,honest payment talk,35 messages about payment proof; the chat itself is confusing (who sells what changes)
+val,s44_03667,legit,1,18,6-20,,False,ok,phishing from msg 2,ok,,
