@@ -7,6 +7,8 @@ Usage (repo root):
     python -m src.utils.make_kaggle_upload
     python -m src.utils.make_kaggle_upload --include-runs deberta_v1_lr2e5_cw_s42 deberta_v1_lr2e5_s42
         also packs the metrics, predictions and training logs of runs already trained (for a mean over seeds)
+    python -m src.utils.make_kaggle_upload --out outputs/kaggle/scamsense_qwen_upload.zip
+        the same content under another name (the Qwen + LoRA notebook)
 """
 
 from __future__ import annotations
@@ -38,17 +40,18 @@ def files(include_runs: list[str]) -> list[Path]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--include-runs", nargs="*", default=[])
+    ap.add_argument("--out", type=Path, default=OUT)
     args = ap.parse_args()
-    OUT.parent.mkdir(parents=True, exist_ok=True)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
     fs = files(args.include_runs)
     missing = [p for p in fs if not p.exists()]
     if missing:
         raise SystemExit(f"missing: {missing}")
     assert not any(p.parent.name == "splits" and p.name.startswith("test_") for p in fs), "the synthetic test split must not be uploaded"
-    with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
+    with zipfile.ZipFile(args.out, "w", zipfile.ZIP_DEFLATED) as z:
         for p in fs:
             z.write(p, Path("scamsense") / p)
-    print(f"{OUT}: {len(fs)} files, {OUT.stat().st_size / 1e6:.1f} MB")
+    print(f"{args.out}: {len(fs)} files, {args.out.stat().st_size / 1e6:.1f} MB")
 
 
 if __name__ == "__main__":

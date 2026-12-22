@@ -18,6 +18,7 @@ tqdm>=4.66
 torch>=2.2
 transformers>=4.44
 accelerate>=0.33
+peft>=0.13
 sentencepiece>=0.2
 protobuf>=4.25
 sentence-transformers>=3.0

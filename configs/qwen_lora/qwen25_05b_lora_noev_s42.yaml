@@ -1,0 +1,40 @@
+# Qwen2.5-0.5B-Instruct + LoRA, generative classification: the model writes the name of the class.
+# Same input as the chosen DeBERTa (chat only, [EVENT] lines removed), same evaluation sets, same metrics.
+# Run (repo root, one GPU):
+#   CUDA_VISIBLE_DEVICES=0 python -m src.training.train_qwen_lora --config configs/qwen_lora/qwen25_05b_lora_noev_s42.yaml --speed-test
+#   CUDA_VISIBLE_DEVICES=0 python -m src.training.train_qwen_lora --config configs/qwen_lora/qwen25_05b_lora_noev_s42.yaml
+
+run_name: qwen25_05b_lora_noev_s42
+seed: 42
+model: Qwen/Qwen2.5-0.5B-Instruct
+prompt: configs/prompts/qwen_sft_prompt.md
+splits_dir: data/processed/splits      # dataset v1.0, neutral <LINK> placeholder in every prefix
+eval_sets: [val, xgen_val, real_test]  # never "test" before the final run
+
+# Data
+drop_pre_hook_scam_from_train: true    # train only on scam prefixes that already contain the hook
+drop_events: true                      # chat only, as in deberta_v1_lr2e5_noev
+train_sample: 20000                    # random prefixes out of the ones that are left (seed above)
+max_chat_tokens: 512                   # a longer chat keeps its newest tokens; the instruction is never cut
+
+# LoRA
+lora_r: 16
+lora_alpha: 32                         # the update is scaled by alpha / r = 2
+lora_dropout: 0.05
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj]   # the attention layers only
+
+# Training
+epochs: 1
+learning_rate: 2.0e-4
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 2         # effective batch 16, as in the DeBERTa runs
+weight_decay: 0.01
+warmup_ratio: 0.05
+lr_scheduler_type: linear
+fp16: true
+logging_steps: 25
+val_loss_prefixes: 500                 # val prefixes for the loss curve (same filter as train), 4 times in the epoch
+
+# Prediction
+predict_batch_size: 32
+max_new_tokens: 10                     # the longest label needs fewer tokens than this (checked in the script)
