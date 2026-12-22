@@ -20,10 +20,10 @@ scamsense/
 │   ├── data/                # config sampling, generation, filters, dedup, judge input, splits, prefixes
 │   ├── models/              # keyword rules, TF-IDF, MiniLM baselines; zero-shot and few-shot LLM
 │   ├── training/            # DeBERTa-v3 fine-tuning, Qwen2.5 + LoRA
-│   ├── evaluation/          # metrics, label agreement, defect rate, seeds, events ablation, robustness
+│   ├── evaluation/          # metrics, label agreement, defect rate, seeds, events ablation, robustness, latency
 │   └── utils/               # seeding, logging, compute budget, API checks, README figures
 ├── notebooks/               # 01 EDA, 04 LLM judge, 05 zero-shot Llama, 06 error analysis, 07-09 DeBERTa grid,
-│                            #   seeds and threshold, 10 robustness, 11 events ablation, 12 Qwen + LoRA
+│                            #   seeds and threshold, 10 robustness, 11 events ablation, 12 Qwen + LoRA, 13 response time
 ├── data/
 │   ├── raw/                 # synthetic/ (generated, not committed); real/ is never committed
 │   ├── processed/           # filtered chats and splits (not committed, rebuilt from logs)
@@ -281,19 +281,37 @@ Synthetic val = 757 chats. Other LLMs = 167 chats. Real = the 21 real scam chats
 | Llama-3.1-8B few-shot (2 per class) | 0.819 * | 0.804 | **0.698** | 14 · 20 | 12 | 49 of 81 * | 36 | 8 |
 | DeBERTa-v3, chat + events (3 seeds) | 0.999 ± 0.001 | 0.809 ± 0.004 | 0.440 ± 0.042 | 11.0 · 14.3 | 9.7 | 1.3 | 3.7 | 3.0 |
 | **DeBERTa-v3, chat only (ours, 3 seeds)** | 0.996 ± 0.003 | **0.824 ± 0.017** | 0.553 ± 0.052 | **14.3 · 17.0** | **12.3** | 4.0 | 8.7 | 3.7 |
+| Qwen2.5-0.5B + LoRA, chat only (1 seed) | 0.994 | 0.820 | 0.536 | 15 · 18 | 12 | 7 | 9 | 3 |
 
-\* On the 231 val chats of batch 1 only (81 legit). Qwen2.5 + LoRA is in training and will be added.
+\* On the 231 val chats of batch 1 only (81 legit).
 
-Files: `results/metrics/<run>_<set>.json` for the sets `val`, `xgen_val` (other LLMs) and `real_test` (dev), and the runs `v1_rules`, `v1_tfidf`, `tfidf_v1` (no pre-hook prefixes), `v1_sbert`, `llama_zs_v2` (val: `llama_zs_v2_v1`), `llama_fs2_v2`, `deberta_v1_lr2e5_s42/43/44` and `deberta_v1_lr2e5_noev_s42/43/44`.
+Files: `results/metrics/<run>_<set>.json` for the sets `val`, `xgen_val` (other LLMs) and `real_test` (dev), and the runs `v1_rules`, `v1_tfidf`, `tfidf_v1` (no pre-hook prefixes), `v1_sbert`, `llama_zs_v2` (val: `llama_zs_v2_v1`), `llama_fs2_v2`, `deberta_v1_lr2e5_s42/43/44`, `deberta_v1_lr2e5_noev_s42/43/44` and `qwen25_05b_lora_noev_s42`.
 
 **What we see**
 
 - **Every trained model drops outside its own generator.** The chosen DeBERTa goes from 0.996 on synthetic val to 0.824 on other LLMs and 0.553 on real scams. Llama zero-shot is stable but average everywhere.
 - **Training on our synthetic chats helps.** DeBERTa is above Llama zero-shot on both new distributions (0.824 vs 0.732 on other LLMs; 14.3 vs 11 real scams with the right type), at the cost of more false alarms.
 - **Trade events hurt on real chats.** Trained with `[EVENT]` lines the model leans on them, and real chats have none: 0.440 with events, 0.553 without. The gain is mostly in phishing (3 → 6 of 9) and in short chats.
-- **False alarms are the open problem.** The chosen DeBERTa flags 3.7 of the 18 legit dev chats on average, above the cap of 2. Only Llama zero-shot and TF-IDF without pre-hook prefixes are under it. Few-shot Llama has the highest real F1 but flags 44–65% of the legit chats, depending on the set.
+- **False alarms are the open problem.** The chosen DeBERTa flags 3.7 of the 18 legit dev chats on average, above the cap of 2. Qwen flags 3. Only Llama zero-shot and TF-IDF without pre-hook prefixes are under it. Few-shot Llama has the highest real F1 but flags 44–65% of the legit chats, depending on the set.
+- **A small generative model does as well.** Qwen2.5-0.5B + LoRA shows no clear difference from DeBERTa on any set: every F1 is inside mean ± 2 sd of the DeBERTa seeds. It has one seed, so its own spread is not known, and it is about 7 times slower ([`qwen_lora/README.md`](results/experiment_logs/qwen_lora/README.md)).
 - **Robustness.** Typos cost every trained model 0.06–0.08 macro-F1 on other-LLM chats, and no trained model depends on the word "scam". Tables and two examples: [`results/experiment_logs/robustness/README.md`](results/experiment_logs/robustness/README.md).
 - **Small numbers.** With 21 real scams, one or two chats decide a rank. fake_middleman has only 2 real dev chats and DeBERTa misses both.
+
+### Response time and cost
+
+Mean over 200 val prefixes, tokenization included, on one Kaggle T4. One chat is 10.9 prefixes on average, because the model reads the chat again after every message.
+
+| Model | Runs on | ms per prefix, one at a time | ms per prefix, batches of 32 | $ per 1,000 chats, one at a time | $ per 1,000 chats, batches |
+|---|---|---:|---:|---:|---:|
+| Keyword rules | CPU | 0.1 | 0.1 | 0.0001 | 0.0001 |
+| TF-IDF + LR | CPU | 1.5 | 0.2 | 0.0024 | 0.0004 |
+| MiniLM embeddings + LR | T4 | 7.7 | 6.2 | 0.0122 | 0.0098 |
+| DeBERTa-v3-base (fine-tuned) | T4 | 27.4 | 19.0 | 0.0435 | 0.0302 |
+| Qwen2.5-0.5B + LoRA (fine-tuned) | T4 | 202.2 | 49.1 | 0.3212 | 0.0781 |
+| Llama-3.1-8B zero-shot | API | 505.6 | – | 0.2232 | – |
+| Llama-3.1-8B few-shot (2 per class) | API | 431.1 | – | 0.9755 | – |
+
+DeBERTa answers in about 27 ms, so a player would not notice the wait. The T4 costs use $0.526 per hour (AWS g4dn.xlarge on demand, 22.12.2026) and assume a machine that is busy all the time; for the CPU models they are an upper bound. Llama ran through an API (DeepInfra), so its time includes the network and its cost is what the API charged. Details, median and p95: [`latency_table.md`](results/experiment_logs/latency/latency_table.md).
 
 ### Interim results (09.12.2026)
 
@@ -365,9 +383,10 @@ python -m pytest -q tests/test_leakage.py         # no scenario in two splits
 | 9. Fine-tune DeBERTa-v3 (GPU) | `python -m src.training.train_deberta --config configs/deberta_v1/deberta_v1_lr2e5_noev_s42.yaml` (also `s43`, `s44`; `--smoke` for a 4-step test) | predictions, metrics, `results/experiment_logs/deberta/`, weights in `outputs/` |
 | 10. Fine-tune Qwen2.5 + LoRA (GPU) | `python -m src.training.train_qwen_lora --config configs/qwen_lora/qwen25_05b_lora_noev_s42.yaml` (`--speed-test` for a short run) | predictions, metrics, `results/experiment_logs/qwen_lora/` |
 | 11. Evaluate any predictions file | `python -m src.evaluation.evaluate --preds <file.csv> --name <run>` | `results/metrics/<run>.json`, `<run>_per_chat.csv` |
-| 12. Events ablation and robustness tables | `python -m src.evaluation.events_ablation_table`, `python -m src.evaluation.robustness table` | `results/experiment_logs/deberta/events_ablation.md`, `results/experiment_logs/robustness/` |
+| 12. Response time and cost | [`notebooks/13_latency.ipynb`](notebooks/13_latency.ipynb) on Kaggle, then `python -m src.evaluation.latency table` | `results/experiment_logs/latency/` |
+| 13. Events ablation and robustness tables | `python -m src.evaluation.events_ablation_table`, `python -m src.evaluation.robustness table` | `results/experiment_logs/deberta/events_ablation.md`, `results/experiment_logs/robustness/` |
 
-On Kaggle the GPU steps run from the notebooks (`07`–`12`), with the zip made by `python -m src.utils.make_kaggle_upload`.
+On Kaggle the GPU steps run from the notebooks (`07`–`13`), with the zip made by `python -m src.utils.make_kaggle_upload`.
 
 **Inference on a new chat** is not available yet. The trained weights (about 750 MB per run) are not in the repository.
 
