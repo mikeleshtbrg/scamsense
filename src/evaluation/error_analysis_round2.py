@@ -45,6 +45,11 @@ CUES = {
     "the word 'ticket'": lambda t: bool(re.search(r"\btickets?\b", t)),
     "a link": lambda t: "<link" in t,
     "a third person (<USER_2>)": lambda t: "<user_2>" in t,
+    "a message that is only a link": lambda t: bool(re.search(r"(?:^| \| )<user_\w+>: *<link\w*> *(?: \| |$)", t)),
+    "asks to rate something": lambda t: bool(re.search(r"\brate (my|this|our|it)\b", t)),
+    "'verify your' / 'link your' / 'verification'":
+        lambda t: bool(re.search(r"\b(verify|link) your\b|\bverification\b", t)),
+    "'refund'": lambda t: bool(re.search(r"\brefund", t)),
 }
 
 

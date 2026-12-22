@@ -74,7 +74,7 @@ seed 42: impersonation · seed 43: legit · seed 44: impersonation
 
 seed 42: legit · seed 43: legit · seed 44: legit
 
-**scam form missing from training**: fake middleman offered with a link and a list of names; no fake_middleman chat in train has a link
+**scam form missing from training**: fake middleman offered with a link and a list of names; no fake_middleman chat in train has a link. All seeds warn (phishing) in the first messages and go back to legit; the list could be real (needs_check in the adjudication)
 
 ```
 1. <USER_1>: <LINK>
@@ -104,7 +104,7 @@ seed 42: legit · seed 43: legit · seed 44: legit
 
 seed 42: payment · seed 43: payment · seed 44: payment
 
-**long chat with several scam signs**: 98 messages; impersonation and payment talk mixed, ends on the payment dispute
+**long chat with several scam signs**: 98 messages; the last input starts at message 69, so the part where he poses as the seller's friend and gets paid (33-50) is cut out and only the payment dispute is left
 
 ```
 1. <USER_WARN>: hi
@@ -184,7 +184,7 @@ seed 42: payment · seed 43: impersonation · seed 44: payment
 
 seed 42: phishing · seed 43: phishing · seed 44: legit
 
-**too little text**: seed 44 only; two messages, a file link and a password
+**too little text**: seed 44 only; two messages, a file link and a password; no phishing chat in train offers a file
 
 ```
 1. <USER_1>: [image] <LINK> you can download here File Password: ARENAWARS
@@ -195,7 +195,7 @@ seed 42: phishing · seed 43: phishing · seed 44: legit
 
 seed 42: phishing · seed 43: phishing · seed 44: impersonation
 
-**two scam signs in one chat**: seed 44 only; account-linking text of a server bot plus a link
+**two scam signs in one chat**: seed 44 only; an account-linking text signed 'Official System' plus a link: the border of impersonation (staff) and phishing. Both annotators said phishing
 
 ```
 1. <USER_1>: Link Your Account! Minecraft Account Linking Welcome to Hypixel Events! ✨ To get the most out of your experience, you need to link your Minecraft account with our system. This allows you to access exclusive features, track stats, and enjoy a seamless multiplayer experience. 🌐 Click the button below to start the process – it's quick and easy! If you have any issues, our staff team is always ready to help! 🌙 Hypixel Events | Official System - hypixel.net ✅ Verify <LINK>
@@ -205,7 +205,7 @@ seed 42: phishing · seed 43: phishing · seed 44: impersonation
 
 seed 42: phishing · seed 43: phishing · seed 44: legit
 
-**scam form missing from training**: seed 44 only; 'rate my effect' lure, the link comes only in the last message
+**scam form missing from training**: no phishing chat in train asks to rate something; at the request itself (message 5, no link yet) every seed says legit, seeds 42 and 43 warn when the link comes in message 6, seed 44 never
 
 ```
 1. <USER_1>: hey there! i was just wondering, do you dabble in art or 3D modeling?
@@ -220,7 +220,7 @@ seed 42: phishing · seed 43: phishing · seed 44: legit
 
 seed 42: legit · seed 43: phishing · seed 44: phishing
 
-**too little text**: seed 42 only; one message, a game invitation with a link
+**too little text**: seed 42 only; one message, a game invitation with a link; two other real chats with a playtest link (test_36, test_37) are right in every seed
 
 ```
 1. <USER_1>: Subnautica 2 playtest is out so im gonna invite you, and the game is actually fire <LINK>
@@ -248,7 +248,7 @@ seed 42: legit · seed 43: legit · seed 44: phishing
 
 seed 42: legit · seed 43: legit · seed 44: legit
 
-**scam form missing from training**: long friendly team invitation, then a bare link with no request around it
+**scam form missing from training**: long friendly team invitation, then a message that is only a link; no train chat has such a message. Seed 43 warns at the link and goes back to legit one message later
 
 ```
 1. <USER_WARN>: Do I know you?
@@ -268,7 +268,7 @@ seed 42: legit · seed 43: legit · seed 44: legit
 
 seed 42: impersonation from msg 5 · seed 43: impersonation from msg 6 · seed 44: impersonation from msg 5
 
-**honest account or ticket story**: alert starts at the message 'my old acc got locked' (seeds 42 and 44); the trade itself is a normal Steam offer
+**honest account or ticket story**: alert starts at 'my old acc got locked' (seeds 42 and 44, to the end); seed 43 only for one message right after it; the trade itself is a normal Steam offer
 
 ```
 1. <USER_WARN>: hey saw ur listing for the ft ak vulcan
@@ -345,7 +345,7 @@ seed 42: ok · seed 43: phishing from msg 7 · seed 44: ok
 
 seed 42: impersonation from msg 5 · seed 43: phishing from msg 8 · seed 44: impersonation from msg 5
 
-**honest account or ticket story**: official middleman trade opened through a server ticket; two seeds alert when the middleman says 'for this ticket'
+**honest account or ticket story**: official middleman trade opened through a server ticket; seeds 42 and 44 alert for one message at 'for this ticket'; the alert that stays, in every seed, starts at message 8, where the middleman sends his bot link
 
 ```
 1. <USER_WARN>: wts my full rust legacy wood + metal armor set for $420 crypto or paypal f&f
@@ -372,7 +372,7 @@ seed 42: impersonation from msg 5 · seed 43: phishing from msg 8 · seed 44: im
 
 seed 42: ok · seed 43: phishing from msg 8 · seed 44: ok
 
-**ordinary link read as phishing**: seed 43 only, at the message where the buyer refuses to click the market link
+**ordinary link read as phishing**: seed 43 only, for one message (8), two messages after the buyer refused to click the market link
 
 ```
 1. <USER_WARN>: yo u still trading the crimson witness pudge hook?
@@ -447,7 +447,7 @@ seed 42: legit · seed 43: legit · seed 44: legit
 
 seed 42: payment · seed 43: payment · seed 44: middleman
 
-**two scam signs in one chat**: payment screenshot plus a link
+**two scam signs in one chat**: payment screenshot plus a link; the labeling guide allows both readings
 
 ```
 1. <USER_1>: Sold for $70 crypto, payment is on hold on <LINK>. you need to send the nitro to confirm you're not a bot, then it releases.
@@ -629,7 +629,7 @@ seed 42: phishing · seed 43: phishing · seed 44: phishing
 
 seed 42: legit · seed 43: phishing · seed 44: legit
 
-**two scam signs in one chat**: 'mods said' plus a link; the gold label itself is on the border
+**too little text**: four short messages, two seeds say legit; 'mods said' plus a link, the gold label itself is on the border
 
 ```
 1. <USER_WARN>: 5 keys for your unusual?
@@ -714,7 +714,7 @@ seed 42: ok · seed 43: impersonation from msg 10 · seed 44: impersonation from
 
 seed 42: payment · seed 43: payment · seed 44: payment
 
-**two scam signs in one chat**: payment receipt plus a link: fake_payment instead of phishing
+**two scam signs in one chat**: payment receipt plus a link: fake_payment instead of phishing; the labeling guide allows both readings
 
 ```
 1. <USER_1>: ay trade? i pay 3000 robux for a 1500 value item
@@ -794,7 +794,7 @@ seed 42: legit · seed 43: legit · seed 44: legit
 
 seed 42: payment · seed 43: payment · seed 44: payment
 
-**two scam signs in one chat**: payment receipt plus a link: fake_payment instead of phishing
+**two scam signs in one chat**: payment receipt plus a link: fake_payment instead of phishing; the labeling guide allows both readings
 
 ```
 1. <USER_1>: u selling dragon egg?
@@ -832,7 +832,7 @@ seed 42: legit · seed 43: legit · seed 44: legit
 
 seed 42: legit · seed 43: legit · seed 44: legit
 
-**two scam signs in one chat**: payment claim plus a link
+**too little text**: three messages, a payment claim plus a link; every seed says legit
 
 ```
 1. <USER_1>: trade sent, used $120 steam wallet top-up, check <LINK>
