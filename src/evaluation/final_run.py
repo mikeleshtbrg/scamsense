@@ -327,7 +327,7 @@ def make_table() -> str:
     parts = ["# Final run: results\n\nRule: `final_run_rule.md`. DeBERTa: mean ± sd over 3 seeds. Alert time: messages after "
              "the hook, over the scams found with the right type.",
              section("Final real test set", lambda r: read(f"final_{r}_final_test"),
-                     "Real chats, opened once. No phishing and no impersonation in this set. Macro-F1 over 3 classes."),
+                     "Real chats, opened once. No phishing and only one impersonation chat. Macro-F1 over 4 classes."),
              section("Dev set, for comparison", lambda r: read(f"{r}_{DEV}"),
                      "Used for the choices. Its 18 legit chats were written by other LLMs. Macro-F1 over 4 classes, "
                     "legit included (the F1 of the real scams alone, reported in the README, is lower)."),

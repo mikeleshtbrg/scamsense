@@ -1,7 +1,7 @@
 # Final run: rule written before the run
 
 Written on 22-23.12.2026. No model has predicted the final real test set (`final_test_v1`) before this file.
-**Status: draft. It counts from the commit in which both team members have confirmed it.**
+**Status: confirmed by both team members on 23.12.2026, before the run.**
 
 ## What is frozen
 
@@ -41,31 +41,33 @@ computer moves a few prefixes. A model that fails the check does not predict the
 
 ## What the final set can and cannot show
 
-12 fake_middleman, 3 fake_payment, 6 legit. **No phishing and no impersonation.** All chats are long (34-225
-messages), 20 of 21 are from Steam. So:
+11 fake_middleman, 3 fake_payment, 1 impersonation, 6 legit. **No phishing.** All chats are long (34-225 messages),
+20 of 21 are from Steam. So:
 
-- It does not test phishing and impersonation. For these two types the only real numbers are from the dev set, which
-  was used to choose the model, and this is written next to them.
+- It does not test phishing, and one impersonation chat is not a test either. For these two types the real numbers are
+  from the dev set, which was used to choose the model, and this is written next to them.
 - The dev set has 2 fake_middleman and no fake_payment, so the two sets test different types. A lower or higher score
   on the final set is not by itself a sign of overfitting to the dev set.
-- fake_payment has 3 chats: counts only, no conclusion.
+- fake_payment has 3 chats and impersonation 1: counts only, no conclusion. Macro-F1 gives the one impersonation chat
+  the weight of a whole class (it moves by up to 0.25), so the counts are read first.
 - It has the first 6 real legit chats, so the first false-alarm number on real chats.
 
-## Open before the run: two gold labels
+## Two gold labels settled before the run
 
-Both were left in doubt when the set was labeled, and are settled by both team members before any model runs.
-The decision is written here, also if nothing changes.
+Both were left in doubt when the set was labeled. Both team members settled them on 23.12.2026, before any model
+predicted this set. The kappa of the blind labeling does not change.
 
-- `final_10` (now fake_middleman, hook 14): the "agent" says the account is glitched and asks for a deposit to a "clean
-  bot". The labeling guide says that staff who fix an account problem is impersonation. **Decision: open.**
-- `final_12` (now fake_payment, hook 22): the roles look reversed. **Decision: open.**
+- `final_10`: **changed from fake_middleman to impersonation (staff)**, hook 14 stays. The "agent" says the account is
+  glitched and asks for a deposit to a "clean bot". The labeling guide says that staff who fix an account problem is
+  impersonation.
+- `final_12`: **stays fake_payment**, hook 22. It is borderline, because the roles look reversed.
 
 ## Reporting
 
 - Final and dev in separate columns. The two together (42 real chats) may be shown as well, marked as such.
 - On the final set, in this order: scams with the right type (of 15), scams warned as any type (of 15), legit chats
   with at least one false alarm (of 6), legit chats wrong at the last message (of 6), alert time against the hook,
-  macro-F1 over the 3 classes present.
+  macro-F1 over the 4 classes present.
 - Counts next to every percentage. DeBERTa as mean ± sd over the 3 seeds.
 - A false alarm counts if any prefix of the chat is flagged, so a long chat has more chances to be flagged. This is why
   the last-message number is reported next to it.

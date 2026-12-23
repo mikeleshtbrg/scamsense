@@ -140,8 +140,8 @@ The synthetic val split is too easy: TF-IDF already scores 0.99 on it. So models
 |---|---|---:|---:|---:|---:|---:|---:|
 | dev | real | 0 | 2 | 0 | 9 | 10 | 21 |
 | dev | other LLMs (`synthetic_other`) | 18 | 0 | 0 | 0 | 0 | 18 |
-| final test | real | 6 | 12 | 3 | 0 | 0 | 21 |
-| **both** | | **24** | **14** | **3** | **9** | **10** | **60** |
+| final test | real | 6 | 11 | 3 | 0 | 1 | 21 |
+| **both** | | **24** | **13** | **3** | **9** | **11** | **60** |
 
 - **Labeling.** Both of us labeled every chat blind (text only, new ids, a different order for each), then settled the disagreements with the guide.
 
@@ -172,7 +172,7 @@ Names, accounts and links are replaced in real and synthetic chats alike:
 
 ### Limitations
 
-- **The real sets are small.** Dev has 21 scam chats of 3 types (2 fake_middleman, no fake_payment); the final set has 15 scam chats of 2 types and 6 legit chats. A difference of 1–2 chats is within noise.
+- **The real sets are small.** Dev has 21 scam chats of 3 types (2 fake_middleman, no fake_payment); the final set has 15 scam chats of 3 types (no phishing, 1 impersonation) and 6 legit chats. A difference of 1–2 chats is within noise.
 - **False alarms on real legit chats** can be measured on 6 chats only. During development they are measured on legit chats written by other LLMs.
 - **Realism.** 17–24% of the kept synthetic chats still have a defect (see the defect check), and the judge keeps long chats less often than short ones.
 - **Style shortcuts.** Synthetic chats repeat phrases and openers. Prompt v9 removed most of the habits of batch 1 (its template phrases fell from 26–64% of a scam class to 0–7%), but about a third of v1.0 is batch 1, and TF-IDF still scores 0.99 on synthetic val.
