@@ -39,6 +39,7 @@ PROVIDER = "deepinfra"
 QUANTIZATION = "fp8"
 PROMPT = "configs/prompts/zero_shot_prompt_v2.md"
 PREFIX_DIR = "data/processed/splits"
+FINAL_SETS = {"test", "final_test"}   # opened once, with --final-run
 LOG_DIR = ROOT / "results" / "experiment_logs" / "llm_api"
 PREFILL = '{"label": "'
 MAX_TOKENS = 12
@@ -155,9 +156,12 @@ def load_jsonl(path: str | Path) -> list[dict]:
 
 
 def load_rows(prefix_dir: str | Path, sets: list[str], val_chats: int | None = None,
-              limit: int | None = None) -> list[dict]:
-    if "test" in sets:
-        raise SystemExit("the synthetic test split is kept for the final run")
+              limit: int | None = None, final_run: bool = False) -> list[dict]:
+    if set(sets) & FINAL_SETS:
+        if not final_run:
+            raise SystemExit("test and final_test are kept for the final run (--final-run)")
+        if limit is not None or set(sets) - FINAL_SETS:
+            raise SystemExit("--final-run is one full run on test / final_test only: no --limit, no other sets")
     rows = []
     for s in sets:
         for r in load_jsonl(Path(prefix_dir) / f"{s}_prefixes.jsonl"):
@@ -259,12 +263,17 @@ def run(args) -> None:
     system, user = read_prompt(ROOT / args.prompt, args.kaggle_parse)
     examples = []
     if args.shots:
-        train = load_jsonl(ROOT / args.train_chats)
-        examples = pick_examples(train, args.shots, args.example_seed, args.max_example_tokens)
+        if args.examples_json:                       # the same examples as an earlier run
+            examples = json.loads((ROOT / args.examples_json).read_text(encoding="utf-8"))
+            if len(examples) != args.shots * len(LABELS):
+                raise SystemExit(f"{args.examples_json} has {len(examples)} examples, not {args.shots} per class")
+        else:
+            examples = pick_examples(load_jsonl(ROOT / args.train_chats), args.shots, args.example_seed,
+                                     args.max_example_tokens)
         (out_dir / "examples.json").write_text(json.dumps(examples, indent=1, ensure_ascii=False), encoding="utf-8")
-        print(f"{len(examples)} examples from {args.train_chats}: " + ", ".join(e["chat_id"] for e in examples))
+        print(f"{len(examples)} examples from {args.examples_json or args.train_chats}: " + ", ".join(e["chat_id"] for e in examples))
 
-    rows = load_rows(ROOT / args.prefix_dir, args.sets, args.val_chats, args.limit)
+    rows = load_rows(ROOT / args.prefix_dir, args.sets, args.val_chats, args.limit, args.final_run)
     done = done_keys(answers)
     todo = [r for r in rows if key(r) not in done]
     print(f"{len(rows)} prefixes, {len(rows) - len(todo)} already answered, {len(todo)} to send "
@@ -340,7 +349,7 @@ def write_outputs(args, rows: list[dict], done: dict[str, dict], examples: list[
         "shots_per_class": args.shots,
         "examples": [{"chat_id": e["chat_id"], "label": e["label"]} for e in examples],
         "example_seed": args.example_seed if args.shots else None,
-        "examples_from": args.train_chats if args.shots else None,
+        "examples_from": (args.examples_json or args.train_chats) if args.shots else None,
         "n_prefixes": len(df),
         "cost_usd": round(float(df["cost"].fillna(0).sum()), 6),
         "mean_prompt_tokens": float(df["prompt_tokens"].mean()),
@@ -392,6 +401,8 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=None, help="cost probe: only the first N prefixes")
     ap.add_argument("--shots", type=int, default=0, help="training chats per class in the prompt (0 = zero-shot)")
     ap.add_argument("--train-chats", default=f"{PREFIX_DIR}/train_chats.jsonl")
+    ap.add_argument("--examples-json", default=None, help="reuse the examples.json of an earlier few-shot run")
+    ap.add_argument("--final-run", action="store_true", help="allow the sets test and final_test (once, at the end)")
     ap.add_argument("--example-seed", type=int, default=EXAMPLE_SEED)
     ap.add_argument("--max-example-tokens", type=int, default=MAX_EXAMPLE_TOKENS)
     ap.add_argument("--no-prefill", action="store_true", help="do not start the answer with {\"label\": \"")

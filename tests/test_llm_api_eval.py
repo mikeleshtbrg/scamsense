@@ -123,7 +123,7 @@ def test_run_resumes_and_writes_the_notebook_columns(tmp_path, monkeypatch):
                 "prompt_tokens": 1000, "completion_tokens": 3, "cost": 0.00002, "sec": 0.3, "attempts": 1}
 
     monkeypatch.setattr(m, "ask", fake_ask)
-    args = SimpleNamespace(name="t", prompt="p.md", kaggle_parse=False, shots=0, prefix_dir="splits",
+    args = SimpleNamespace(final_run=False, examples_json=None, name="t", prompt="p.md", kaggle_parse=False, shots=0, prefix_dir="splits",
                            sets=["val"], val_chats=None, limit=None, provider="deepinfra",
                            quantization="fp8", no_prefill=False, workers=1, model=m.MODEL,
                            train_chats="", example_seed=42, max_example_tokens=450)
