@@ -6,7 +6,7 @@ LLM4NLP course project · Vered Shaulov, Mikele Shteinberg
 
 Players trade skins and items on Steam, Roblox and Discord, and scams look like normal trades that build up over several messages. ScamSense reads the first messages of a chat and predicts **legit** or one of **4 scam types** (fake middleman, fake payment, phishing link, impersonation of a known person or of official staff). The goal is to warn the player before they act. The main model is DeBERTa-v3-base, fine-tuned on synthetic chats and evaluated on real public scam chats. All data is in English.
 
-**Status (22.12.2026):** dataset v1.0 is frozen (5,081 synthetic chats), and the models are trained on it and compared on synthetic chats, on chats from 4 other LLMs and on the real dev set. The models still do much better on synthetic chats than on real ones; DeBERTa trained on the chat messages alone finds the right type in about 14 of 21 real scams. The final test on 21 new real chats runs once, after everything is frozen. Results are in [§11](#11-results).
+**Status (23.12.2026):** the data, the models and the results are frozen. The final test ran once, on 21 new real chats and on the synthetic test split. On synthetic chats DeBERTa reaches macro-F1 0.996. On the new real chats, which are long and mostly fake middleman scams, it finds the right type in about 5 of 15 scams and raises a false alarm in almost every one of the 6 legit chats, so it is not ready to warn real players. On the real dev set it found about 14 of 21. Results are in [§11](#11-results).
 
 ## 2. Repository Structure
 
@@ -23,7 +23,8 @@ scamsense/
 │   ├── evaluation/          # metrics, label agreement, defect rate, seeds, events ablation, robustness, latency
 │   └── utils/               # seeding, logging, compute budget, API checks, README figures
 ├── notebooks/               # 01 EDA, 04 LLM judge, 05 zero-shot Llama, 06 error analysis, 07-09 DeBERTa grid,
-│                            #   seeds and threshold, 10 robustness, 11 events ablation, 12 Qwen + LoRA, 13 response time
+│                            #   seeds and threshold, 10 robustness, 11 events ablation, 12 Qwen + LoRA, 13 response time,
+│                            #   14 final run
 ├── data/
 │   ├── raw/                 # synthetic/ (generated, not committed); real/ is never committed
 │   ├── processed/           # filtered chats and splits (not committed, rebuilt from logs)
@@ -117,7 +118,7 @@ ScamSense reads a trading chat message by message and gives one of 5 classes for
 | val (prefixes) | 2,948 | 1,212 | 1,045 | 1,668 | 1,358 | 8,231 |
 | test (prefixes) | 4,124 | 1,400 | 1,209 | 1,381 | 1,265 | 9,379 |
 
-  Source: [`split_sizes_v1.0.md`](results/experiment_logs/splits/split_sizes_v1.0.md). The synthetic test split stays closed until the final run.
+  Source: [`split_sizes_v1.0.md`](results/experiment_logs/splits/split_sizes_v1.0.md). The synthetic test split was opened once, in the final run.
 - **Fields.** Every chat keeps its `config_id`, `label`, `hook_msg`, `events` and `messages`; the sampled attributes (game, tactic, victim reaction, item value, style, length) are in the config with the same `config_id`. Every generation request is logged with its prompt, model, raw output, seed and token usage.
 - **Label check.** Both of us labeled 150 chats blind (30 per class: 70 from batch 1, 80 from the v9 batches, balanced over the length bands). Cohen's κ = 0.95 (95% CI 0.91–0.98), and after settling the disagreements the generator's label was right in all 150. The hardest border is staff impersonation with a link vs phishing. Files: [`label_check_150_kappa.json`](results/metrics/label_check_150_kappa.json), [`label_check_batch1_kappa.json`](results/metrics/label_check_batch1_kappa.json), [`label_check_v1_kappa.json`](results/metrics/label_check_v1_kappa.json).
 - **Defect check.** In the same 150 chats we marked defective ones (wrong items or game mechanics, prices far off, roles that flip): 17% in batch 1 (95% CI 10–28%) and 24% in the v9 batches (16–34%), above our target of 10%. The labels are reliable, the realism is not perfect. What counts as defective is subjective: the two raters agree only weakly on it (κ = 0.17 on the v9 chats). Files: [`defect_rate_batch1.json`](results/metrics/defect_rate_batch1.json), [`defect_rate_v1.json`](results/metrics/defect_rate_v1.json).
@@ -173,7 +174,7 @@ Names, accounts and links are replaced in real and synthetic chats alike:
 ### Limitations
 
 - **The real sets are small.** Dev has 21 scam chats of 3 types (2 fake_middleman, no fake_payment); the final set has 15 scam chats of 3 types (no phishing, 1 impersonation) and 6 legit chats. A difference of 1–2 chats is within noise.
-- **False alarms on real legit chats** can be measured on 6 chats only. During development they are measured on legit chats written by other LLMs.
+- **False alarms on real legit chats** are measured on 6 chats only, all long. During development they were measured on legit chats written by other LLMs, which turned out to be too easy a check (3.7 of 18 there, 5.7 of 6 on the real ones).
 - **Realism.** 17–24% of the kept synthetic chats still have a defect (see the defect check), and the judge keeps long chats less often than short ones.
 - **Style shortcuts.** Synthetic chats repeat phrases and openers. Prompt v9 removed most of the habits of batch 1 (its template phrases fell from 26–64% of a scam class to 0–7%), but about a third of v1.0 is batch 1, and TF-IDF still scores 0.99 on synthetic val.
 - **Hook position on real chats** is hard to agree on: in the final set the two annotators marked the same message in 25% of the chats before settling.
@@ -265,9 +266,30 @@ python -m src.evaluation.evaluate --preds results/predictions/deberta_v1_lr2e5_n
 
 ## 11. Results
 
+### Final test (23.12.2026, run once)
+
+21 new real chats (11 fake_middleman, 3 fake_payment, 1 impersonation, 6 legit, no phishing) of 34–225 messages, and the 860 chats of the synthetic test split. The rule for reading the numbers was committed before the run: [`final_run_rule.md`](results/experiment_logs/final/final_run_rule.md). With one or three chats in a class, read the counts before the F1.
+
+| Model | Real scams, right type /15 | Real scams, any warning /15 | Real legit with a false alarm /6 | Real legit still flagged at the last message /6 | Macro-F1 final real (4 classes) | Macro-F1 synthetic test |
+|---|---:|---:|---:|---:|---:|---:|
+| Keyword rules | 1 | 8 | 4 | 3 | 0.194 | 0.642 |
+| TF-IDF + LR, all prefixes | 2 | 5 | 6 | 2 | 0.177 | 0.991 |
+| TF-IDF + LR, no pre-hook scam prefixes | 1 | 2 | 1 | 1 | 0.146 | 0.991 |
+| MiniLM + LR, all prefixes | 3 | 11 | 6 | 5 | 0.233 | 0.929 |
+| Llama-3.1-8B zero-shot | 3 | 3 | 3 | 0 | 0.232 | 0.575 |
+| Llama-3.1-8B few-shot (2 per class) | **9** | **14** | 6 | 4 | 0.438 | 0.825 |
+| **DeBERTa-v3, chat only (ours, 3 seeds)** | 5.3 ± 1.2 | 11.7 ± 2.5 | 5.7 ± 0.6 | 3.3 ± 0.6 | 0.432 ± 0.091 | 0.996 ± 0.002 |
+| Qwen2.5-0.5B + LoRA, chat only (1 seed) | 2 | 13 | 5 | 2 | 0.354 | **0.997** |
+
+- **The chosen model does not hold up on the new real chats.** It finds the right type in 5.3 of 15 scams (14.3 of 21 on dev) and raises a false alarm in 5.7 of the 6 legit chats. At the last message it warns on 78% of the scams and on 56% of the legit chats.
+- **No model solves this set.** Few-shot Llama finds the most scams and flags every legit chat. Zero-shot Llama ends with no wrong legit chat and finds 3 scams.
+- **The gap is synthetic to real, not val to test:** 0.996 on both synthetic sets.
+- **The set is harder than dev in two ways at once:** the chats are much longer than the training chats, and 11 of 15 scams are fake middleman, the type that dev could not measure (2 chats, both missed). It cannot tell which of the two causes the drop.
+- Nothing was changed after the run. Details, robustness on this set and limits: [`final/README.md`](results/experiment_logs/final/README.md).
+
 ### Dataset v1.0, development sets (22.12.2026)
 
-These are development numbers: models and settings were chosen with the other-LLM chats and the real dev set, so they are optimistic. The final test (21 new real chats and the synthetic test split) runs once, after the freeze, and will be added here.
+These are development numbers: models and settings were chosen with the other-LLM chats and the real dev set, so they are optimistic. The final test above shows by how much.
 
 Synthetic val = 757 chats. Other LLMs = 167 chats. Real = the 21 real scam chats of the dev set (3 scam types). "Found (type · any)" = right type at the last prefix · any scam type at the last prefix. "In time" = right type at or before the hook. False alarms = legit chats with any prefix flagged.
 
@@ -385,8 +407,9 @@ python -m pytest -q tests/test_leakage.py         # no scenario in two splits
 | 11. Evaluate any predictions file | `python -m src.evaluation.evaluate --preds <file.csv> --name <run>` | `results/metrics/<run>.json`, `<run>_per_chat.csv` |
 | 12. Response time and cost | [`notebooks/13_latency.ipynb`](notebooks/13_latency.ipynb) on Kaggle, then `python -m src.evaluation.latency table` | `results/experiment_logs/latency/` |
 | 13. Events ablation and robustness tables | `python -m src.evaluation.events_ablation_table`, `python -m src.evaluation.robustness table` | `results/experiment_logs/deberta/events_ablation.md`, `results/experiment_logs/robustness/` |
+| 14. Final run (once) | `python -m src.data.build_final_test`, [`notebooks/14_final_run.ipynb`](notebooks/14_final_run.ipynb) on Kaggle, `python -X utf8 -m src.models.llm_api_eval --final-run` for Llama, then `python -m src.evaluation.final_run table` | `results/predictions/final_*`, `results/metrics/final_*`, [`final_results.md`](results/experiment_logs/final/final_results.md) |
 
-On Kaggle the GPU steps run from the notebooks (`07`–`13`), with the zip made by `python -m src.utils.make_kaggle_upload`.
+On Kaggle the GPU steps run from the notebooks (`07`–`14`), with the zip made by `python -m src.utils.make_kaggle_upload`.
 
 **Inference on a new chat** is not available yet. The trained weights (about 750 MB per run) are not in the repository.
 

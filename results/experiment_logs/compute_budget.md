@@ -81,7 +81,9 @@ Exact numbers: `results/experiment_logs/llm_api/<run>/<run>_run.json`.
 | Kaggle overhead (queue, setup, model download) | about 15–20 min per notebook version | observed |
 | Llama zero-shot v2 on the v1.0 val (8,231 prefixes) | $0.174, and $0.173 without `[EVENT]` lines | `llm_api/llama_zs_v2_v1*/` |
 | Llama zero-shot v2 for the robustness checks (typos, slang, no "scam") | $0.110 | `llm_api/llama_zs_v2_{typo20,slang,noscam}/` |
-| All Llama runs through OpenRouter so far | **$1.31** | every `llm_api/*/*_run.json` |
+| Llama before the final run, all runs through OpenRouter | **$1.31** | every `llm_api/*/*_run.json` without `final_` |
+| Llama in the final run (11,270 prefixes each) | $0.244 zero-shot + $1.024 few-shot = **$1.27** | `llm_api/final_llama_*/` |
+| Final run of the other 8 runs, with the dev check and the robustness variants | 35 min on one T4 | `final/kaggle_logs/final_run_log.txt` |
 | DeBERTa robustness (inference on the perturbed inputs) | one Kaggle notebook version on 2×T4 | `notebooks/10_deberta_robustness.ipynb` |
 
 ## 7. Response time and cost of using each model
