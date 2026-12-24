@@ -1,0 +1,204 @@
+{
+ "Synthetic test, by chat length": [
+  {
+   "model": "DeBERTa (3 seeds)",
+   "messages": "1-5",
+   "scams": 171,
+   "right type": 170.7,
+   "share": "99.8%"
+  },
+  {
+   "model": "DeBERTa (3 seeds)",
+   "messages": "6-20",
+   "scams": 301,
+   "right type": 300.0,
+   "share": "99.7%"
+  },
+  {
+   "model": "DeBERTa (3 seeds)",
+   "messages": "21+",
+   "scams": 37,
+   "right type": 36.0,
+   "share": "97.3%"
+  },
+  {
+   "model": "Llama zero-shot",
+   "messages": "1-5",
+   "scams": 171,
+   "right type": 74.0,
+   "share": "43.3%"
+  },
+  {
+   "model": "Llama zero-shot",
+   "messages": "6-20",
+   "scams": 301,
+   "right type": 135.0,
+   "share": "44.9%"
+  },
+  {
+   "model": "Llama zero-shot",
+   "messages": "21+",
+   "scams": 37,
+   "right type": 12.0,
+   "share": "32.4%"
+  },
+  {
+   "model": "Llama few-shot",
+   "messages": "1-5",
+   "scams": 171,
+   "right type": 149.0,
+   "share": "87.1%"
+  },
+  {
+   "model": "Llama few-shot",
+   "messages": "6-20",
+   "scams": 301,
+   "right type": 259.0,
+   "share": "86.0%"
+  },
+  {
+   "model": "Llama few-shot",
+   "messages": "21+",
+   "scams": 37,
+   "right type": 27.0,
+   "share": "73.0%"
+  }
+ ],
+ "Is the hook message still in the input at the last message?": [
+  {
+   "model": "DeBERTa (3 seeds)",
+   "set": "synthetic test",
+   "hook at the last message": "in the input",
+   "scams": 492,
+   "right type": 490.7,
+   "share": "99.7%",
+   "any warning": 491.0
+  },
+  {
+   "model": "DeBERTa (3 seeds)",
+   "set": "synthetic test",
+   "hook at the last message": "outside the input",
+   "scams": 17,
+   "right type": 16.0,
+   "share": "94.1%",
+   "any warning": 17.0
+  },
+  {
+   "model": "DeBERTa (3 seeds)",
+   "set": "synthetic test",
+   "hook at the last message": "in the input, 21+ messages",
+   "scams": 22,
+   "right type": 22.0,
+   "share": "100.0%",
+   "any warning": 22.0
+  },
+  {
+   "model": "DeBERTa (3 seeds)",
+   "set": "final set",
+   "hook at the last message": "in the input",
+   "scams": 6,
+   "right type": 2.7,
+   "share": "44.4%",
+   "any warning": 4.7
+  },
+  {
+   "model": "DeBERTa (3 seeds)",
+   "set": "final set",
+   "hook at the last message": "outside the input",
+   "scams": 9,
+   "right type": 2.7,
+   "share": "29.6%",
+   "any warning": 7.0
+  },
+  {
+   "model": "Llama zero-shot",
+   "set": "synthetic test",
+   "hook at the last message": "in the input",
+   "scams": 492,
+   "right type": 219.0,
+   "share": "44.5%",
+   "any warning": 260.0
+  },
+  {
+   "model": "Llama zero-shot",
+   "set": "synthetic test",
+   "hook at the last message": "outside the input",
+   "scams": 17,
+   "right type": 2.0,
+   "share": "11.8%",
+   "any warning": 6.0
+  },
+  {
+   "model": "Llama zero-shot",
+   "set": "synthetic test",
+   "hook at the last message": "in the input, 21+ messages",
+   "scams": 22,
+   "right type": 11.0,
+   "share": "50.0%",
+   "any warning": 11.0
+  },
+  {
+   "model": "Llama zero-shot",
+   "set": "final set",
+   "hook at the last message": "in the input",
+   "scams": 6,
+   "right type": 1.0,
+   "share": "16.7%",
+   "any warning": 1.0
+  },
+  {
+   "model": "Llama zero-shot",
+   "set": "final set",
+   "hook at the last message": "outside the input",
+   "scams": 9,
+   "right type": 2.0,
+   "share": "22.2%",
+   "any warning": 2.0
+  },
+  {
+   "model": "Llama few-shot",
+   "set": "synthetic test",
+   "hook at the last message": "in the input",
+   "scams": 492,
+   "right type": 425.0,
+   "share": "86.4%",
+   "any warning": 478.0
+  },
+  {
+   "model": "Llama few-shot",
+   "set": "synthetic test",
+   "hook at the last message": "outside the input",
+   "scams": 17,
+   "right type": 10.0,
+   "share": "58.8%",
+   "any warning": 17.0
+  },
+  {
+   "model": "Llama few-shot",
+   "set": "synthetic test",
+   "hook at the last message": "in the input, 21+ messages",
+   "scams": 22,
+   "right type": 19.0,
+   "share": "86.4%",
+   "any warning": 21.0
+  },
+  {
+   "model": "Llama few-shot",
+   "set": "final set",
+   "hook at the last message": "in the input",
+   "scams": 6,
+   "right type": 4.0,
+   "share": "66.7%",
+   "any warning": 6.0
+  },
+  {
+   "model": "Llama few-shot",
+   "set": "final set",
+   "hook at the last message": "outside the input",
+   "scams": 9,
+   "right type": 5.0,
+   "share": "55.6%",
+   "any warning": 8.0
+  }
+ ]
+}

@@ -1,0 +1,340 @@
+{
+ "early": [
+  {
+   "model": "Keyword rules",
+   "set": "synthetic test",
+   "scams": 509,
+   "right type at or before the hook": 274.0,
+   "per seed": "274"
+  },
+  {
+   "model": "Keyword rules",
+   "set": "dev",
+   "scams": 21,
+   "right type at or before the hook": 6.0,
+   "per seed": "6"
+  },
+  {
+   "model": "Keyword rules",
+   "set": "final",
+   "scams": 15,
+   "right type at or before the hook": 1.0,
+   "per seed": "1"
+  },
+  {
+   "model": "TF-IDF + LR",
+   "set": "synthetic test",
+   "scams": 509,
+   "right type at or before the hook": 497.0,
+   "per seed": "497"
+  },
+  {
+   "model": "TF-IDF + LR",
+   "set": "dev",
+   "scams": 21,
+   "right type at or before the hook": 9.0,
+   "per seed": "9"
+  },
+  {
+   "model": "TF-IDF + LR",
+   "set": "final",
+   "scams": 15,
+   "right type at or before the hook": 0.0,
+   "per seed": "0"
+  },
+  {
+   "model": "TF-IDF + LR, no pre-hook",
+   "set": "synthetic test",
+   "scams": 509,
+   "right type at or before the hook": 483.0,
+   "per seed": "483"
+  },
+  {
+   "model": "TF-IDF + LR, no pre-hook",
+   "set": "dev",
+   "scams": 21,
+   "right type at or before the hook": 3.0,
+   "per seed": "3"
+  },
+  {
+   "model": "TF-IDF + LR, no pre-hook",
+   "set": "final",
+   "scams": 15,
+   "right type at or before the hook": 0.0,
+   "per seed": "0"
+  },
+  {
+   "model": "MiniLM + LR",
+   "set": "synthetic test",
+   "scams": 509,
+   "right type at or before the hook": 432.0,
+   "per seed": "432"
+  },
+  {
+   "model": "MiniLM + LR",
+   "set": "dev",
+   "scams": 21,
+   "right type at or before the hook": 9.0,
+   "per seed": "9"
+  },
+  {
+   "model": "MiniLM + LR",
+   "set": "final",
+   "scams": 15,
+   "right type at or before the hook": 0.0,
+   "per seed": "0"
+  },
+  {
+   "model": "Llama zero-shot",
+   "set": "synthetic test",
+   "scams": 509,
+   "right type at or before the hook": 109.0,
+   "per seed": "109"
+  },
+  {
+   "model": "Llama zero-shot",
+   "set": "dev",
+   "scams": 21,
+   "right type at or before the hook": 9.0,
+   "per seed": "9"
+  },
+  {
+   "model": "Llama zero-shot",
+   "set": "final",
+   "scams": 15,
+   "right type at or before the hook": 0.0,
+   "per seed": "0"
+  },
+  {
+   "model": "Llama few-shot",
+   "set": "synthetic test",
+   "scams": 509,
+   "right type at or before the hook": 380.0,
+   "per seed": "380"
+  },
+  {
+   "model": "Llama few-shot",
+   "set": "dev",
+   "scams": 21,
+   "right type at or before the hook": 12.0,
+   "per seed": "12"
+  },
+  {
+   "model": "Llama few-shot",
+   "set": "final",
+   "scams": 15,
+   "right type at or before the hook": 2.0,
+   "per seed": "2"
+  },
+  {
+   "model": "Qwen + LoRA",
+   "set": "synthetic test",
+   "scams": 509,
+   "right type at or before the hook": 505.0,
+   "per seed": "505"
+  },
+  {
+   "model": "Qwen + LoRA",
+   "set": "dev",
+   "scams": 21,
+   "right type at or before the hook": 12.0,
+   "per seed": "12"
+  },
+  {
+   "model": "Qwen + LoRA",
+   "set": "final",
+   "scams": 15,
+   "right type at or before the hook": 1.0,
+   "per seed": "1"
+  },
+  {
+   "model": "DeBERTa (3 seeds)",
+   "set": "synthetic test",
+   "scams": 509,
+   "right type at or before the hook": 504.3,
+   "per seed": "507, 499, 507"
+  },
+  {
+   "model": "DeBERTa (3 seeds)",
+   "set": "dev",
+   "scams": 21,
+   "right type at or before the hook": 12.3,
+   "per seed": "11, 14, 12"
+  },
+  {
+   "model": "DeBERTa (3 seeds)",
+   "set": "final",
+   "scams": 15,
+   "right type at or before the hook": 1.0,
+   "per seed": "1, 1, 1"
+  }
+ ],
+ "final_10": [
+  {
+   "model": "Keyword rules",
+   "right type /15": 1.0,
+   "per seed": "1",
+   "right type /15, old label": 1.0,
+   "macro-F1": 0.194,
+   "macro-F1 without final_10": 0.267,
+   "macro-F1, old label": 0.258
+  },
+  {
+   "model": "TF-IDF + LR",
+   "right type /15": 2.0,
+   "per seed": "2",
+   "right type /15, old label": 2.0,
+   "macro-F1": 0.177,
+   "macro-F1 without final_10": 0.243,
+   "macro-F1, old label": 0.229
+  },
+  {
+   "model": "TF-IDF + LR, no pre-hook",
+   "right type /15": 1.0,
+   "per seed": "1",
+   "right type /15, old label": 1.0,
+   "macro-F1": 0.146,
+   "macro-F1 without final_10": 0.2,
+   "macro-F1, old label": 0.19
+  },
+  {
+   "model": "MiniLM + LR",
+   "right type /15": 3.0,
+   "per seed": "3",
+   "right type /15, old label": 3.0,
+   "macro-F1": 0.233,
+   "macro-F1 without final_10": 0.311,
+   "macro-F1, old label": 0.306
+  },
+  {
+   "model": "Llama zero-shot",
+   "right type /15": 3.0,
+   "per seed": "3",
+   "right type /15, old label": 3.0,
+   "macro-F1": 0.232,
+   "macro-F1 without final_10": 0.317,
+   "macro-F1, old label": 0.3
+  },
+  {
+   "model": "Llama few-shot",
+   "right type /15": 9.0,
+   "per seed": "9",
+   "right type /15, old label": 9.0,
+   "macro-F1": 0.438,
+   "macro-F1 without final_10": 0.584,
+   "macro-F1, old label": 0.572
+  },
+  {
+   "model": "Qwen + LoRA",
+   "right type /15": 2.0,
+   "per seed": "2",
+   "right type /15, old label": 1.0,
+   "macro-F1": 0.354,
+   "macro-F1 without final_10": 0.389,
+   "macro-F1, old label": 0.389
+  },
+  {
+   "model": "DeBERTa (3 seeds)",
+   "right type /15": 5.3,
+   "per seed": "4, 6, 6",
+   "right type /15, old label": 4.3,
+   "macro-F1": 0.432,
+   "macro-F1 without final_10": 0.492,
+   "macro-F1, old label": 0.484
+  }
+ ],
+ "hook_request": [
+  {
+   "chat": "final_04",
+   "messages": 80,
+   "hook": 19,
+   "item request": 77,
+   "gap": 58,
+   "right type stays from (seeds 42, 43, 44)": "-, -, -",
+   "seeds in time for the request": 0
+  },
+  {
+   "chat": "final_06",
+   "messages": 117,
+   "hook": 28,
+   "item request": 67,
+   "gap": 39,
+   "right type stays from (seeds 42, 43, 44)": "112, 106, 62",
+   "seeds in time for the request": 1
+  },
+  {
+   "chat": "final_13",
+   "messages": 155,
+   "hook": 102,
+   "item request": 150,
+   "gap": 48,
+   "right type stays from (seeds 42, 43, 44)": "146, 141, 146",
+   "seeds in time for the request": 3
+  },
+  {
+   "chat": "final_16",
+   "messages": 75,
+   "hook": 10,
+   "item request": 58,
+   "gap": 48,
+   "right type stays from (seeds 42, 43, 44)": "-, -, -",
+   "seeds in time for the request": 0
+  },
+  {
+   "chat": "final_17",
+   "messages": 99,
+   "hook": 50,
+   "item request": 99,
+   "gap": 49,
+   "right type stays from (seeds 42, 43, 44)": "-, 83, 97",
+   "seeds in time for the request": 2
+  },
+  {
+   "chat": "final_20",
+   "messages": 121,
+   "hook": 34,
+   "item request": 114,
+   "gap": 80,
+   "right type stays from (seeds 42, 43, 44)": "-, -, -",
+   "seeds in time for the request": 0
+  }
+ ],
+ "ablation": {
+  "right type": {
+   "of": 21,
+   "with events, per seed": [
+    11,
+    12,
+    10
+   ],
+   "chat only, per seed": [
+    14,
+    16,
+    13
+   ],
+   "difference": 3.33,
+   "ci95": [
+    1.33,
+    5.33
+   ]
+  },
+  "false alarm": {
+   "of": 18,
+   "with events, per seed": [
+    3,
+    3,
+    3
+   ],
+   "chat only, per seed": [
+    3,
+    5,
+    3
+   ],
+   "difference": 0.67,
+   "ci95": [
+    0.0,
+    1.67
+   ]
+  }
+ }
+}

@@ -1,0 +1,195 @@
+{
+ "First message from which the right type stays (only scams that end with the right type)": [
+  {
+   "model": "DeBERTa (3 seeds)",
+   "set": "dev",
+   "scams": "all",
+   "n": 21,
+   "right type at the end": 14.3,
+   "median (messages after the hook)": 0.0,
+   "at or before the hook": 12.3
+  },
+  {
+   "model": "DeBERTa (3 seeds)",
+   "set": "dev",
+   "scams": "hook after message 1",
+   "n": 12,
+   "right type at the end": 7.0,
+   "median (messages after the hook)": 0.0,
+   "at or before the hook": 5.3
+  },
+  {
+   "model": "DeBERTa (3 seeds)",
+   "set": "final",
+   "scams": "all",
+   "n": 15,
+   "right type at the end": 5.3,
+   "median (messages after the hook)": 25.0,
+   "at or before the hook": 1.0
+  },
+  {
+   "model": "Llama zero-shot",
+   "set": "dev",
+   "scams": "all",
+   "n": 21,
+   "right type at the end": 11.0,
+   "median (messages after the hook)": 0.0,
+   "at or before the hook": 9.0
+  },
+  {
+   "model": "Llama zero-shot",
+   "set": "dev",
+   "scams": "hook after message 1",
+   "n": 12,
+   "right type at the end": 4.0,
+   "median (messages after the hook)": 0.0,
+   "at or before the hook": 3.0
+  },
+  {
+   "model": "Llama zero-shot",
+   "set": "final",
+   "scams": "all",
+   "n": 15,
+   "right type at the end": 3.0,
+   "median (messages after the hook)": 52.0,
+   "at or before the hook": 0.0
+  },
+  {
+   "model": "Llama few-shot",
+   "set": "dev",
+   "scams": "all",
+   "n": 21,
+   "right type at the end": 14.0,
+   "median (messages after the hook)": 0.0,
+   "at or before the hook": 12.0
+  },
+  {
+   "model": "Llama few-shot",
+   "set": "dev",
+   "scams": "hook after message 1",
+   "n": 12,
+   "right type at the end": 7.0,
+   "median (messages after the hook)": 0.0,
+   "at or before the hook": 6.0
+  },
+  {
+   "model": "Llama few-shot",
+   "set": "final",
+   "scams": "all",
+   "n": 15,
+   "right type at the end": 9.0,
+   "median (messages after the hook)": 11.0,
+   "at or before the hook": 2.0
+  }
+ ],
+ "First warning of any scam type, even if it later goes away or has the wrong type": [
+  {
+   "model": "DeBERTa (3 seeds)",
+   "set": "dev",
+   "scams": "all",
+   "n": 21,
+   "ever warned": 18.7,
+   "median (messages after the hook)": 0.0,
+   "before the hook": 6.0,
+   "at the hook": 11.3,
+   "after the hook": 1.3,
+   "never warned": 2.3
+  },
+  {
+   "model": "DeBERTa (3 seeds)",
+   "set": "dev",
+   "scams": "hook after message 1",
+   "n": 12,
+   "ever warned": 10.3,
+   "median (messages after the hook)": -3.0,
+   "before the hook": 6.0,
+   "at the hook": 3.3,
+   "after the hook": 1.0,
+   "never warned": 1.7
+  },
+  {
+   "model": "DeBERTa (3 seeds)",
+   "set": "final",
+   "scams": "all",
+   "n": 15,
+   "ever warned": 14.0,
+   "median (messages after the hook)": 1.8,
+   "before the hook": 4.7,
+   "at the hook": 1.7,
+   "after the hook": 7.7,
+   "never warned": 1.0
+  },
+  {
+   "model": "Llama zero-shot",
+   "set": "dev",
+   "scams": "all",
+   "n": 21,
+   "ever warned": 17.0,
+   "median (messages after the hook)": 0.0,
+   "before the hook": 3.0,
+   "at the hook": 11.0,
+   "after the hook": 3.0,
+   "never warned": 4.0
+  },
+  {
+   "model": "Llama zero-shot",
+   "set": "dev",
+   "scams": "hook after message 1",
+   "n": 12,
+   "ever warned": 9.0,
+   "median (messages after the hook)": 0.0,
+   "before the hook": 3.0,
+   "at the hook": 3.0,
+   "after the hook": 3.0,
+   "never warned": 3.0
+  },
+  {
+   "model": "Llama zero-shot",
+   "set": "final",
+   "scams": "all",
+   "n": 15,
+   "ever warned": 13.0,
+   "median (messages after the hook)": 10.0,
+   "before the hook": 2.0,
+   "at the hook": 0.0,
+   "after the hook": 11.0,
+   "never warned": 2.0
+  },
+  {
+   "model": "Llama few-shot",
+   "set": "dev",
+   "scams": "all",
+   "n": 21,
+   "ever warned": 20.0,
+   "median (messages after the hook)": 0.0,
+   "before the hook": 9.0,
+   "at the hook": 10.0,
+   "after the hook": 1.0,
+   "never warned": 1.0
+  },
+  {
+   "model": "Llama few-shot",
+   "set": "dev",
+   "scams": "hook after message 1",
+   "n": 12,
+   "ever warned": 11.0,
+   "median (messages after the hook)": -8.0,
+   "before the hook": 9.0,
+   "at the hook": 1.0,
+   "after the hook": 1.0,
+   "never warned": 1.0
+  },
+  {
+   "model": "Llama few-shot",
+   "set": "final",
+   "scams": "all",
+   "n": 15,
+   "ever warned": 15.0,
+   "median (messages after the hook)": -24.0,
+   "before the hook": 14.0,
+   "at the hook": 0.0,
+   "after the hook": 1.0,
+   "never warned": 0.0
+  }
+ ]
+}

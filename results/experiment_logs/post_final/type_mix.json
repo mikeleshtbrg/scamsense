@@ -1,0 +1,34 @@
+{
+ "Scams with the right type": [
+  {
+   "model": "DeBERTa (3 seeds)",
+   "fake_middleman": "99.5% of 122",
+   "fake_payment": "99.4% of 120",
+   "phishing": "99.7% of 131",
+   "impersonation": "99.5% of 136",
+   "synthetic test, own mix": "99.5%",
+   "synthetic test, final mix": "99.5%",
+   "final set": "35.6%"
+  },
+  {
+   "model": "Llama zero-shot",
+   "fake_middleman": "68.0% of 122",
+   "fake_payment": "46.7% of 120",
+   "phishing": "25.2% of 131",
+   "impersonation": "36.0% of 136",
+   "synthetic test, own mix": "43.4%",
+   "synthetic test, final mix": "61.6%",
+   "final set": "20.0%"
+  },
+  {
+   "model": "Llama few-shot",
+   "fake_middleman": "99.2% of 122",
+   "fake_payment": "95.0% of 120",
+   "phishing": "84.0% of 131",
+   "impersonation": "66.2% of 136",
+   "synthetic test, own mix": "85.5%",
+   "synthetic test, final mix": "96.1%",
+   "final set": "60.0%"
+  }
+ ]
+}

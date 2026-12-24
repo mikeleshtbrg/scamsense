@@ -1,0 +1,41 @@
+{
+ "annotators": {
+  "a": {
+   "right": 12,
+   "legit_called_scam": 0,
+   "different": {
+    "final_08": "legit",
+    "final_10": "fake_middleman",
+    "final_18": "impersonation"
+   }
+  },
+  "b": {
+   "right": 12,
+   "legit_called_scam": 0,
+   "different": {
+    "final_10": "fake_middleman",
+    "final_13": "legit",
+    "final_19": "legit"
+   }
+  }
+ },
+ "scams": 15,
+ "legit": 6,
+ "deberta_right": 5.3,
+ "deberta_legit_called_scam": 3.3,
+ "agreed_from_start": [
+  "final_01",
+  "final_03",
+  "final_04",
+  "final_06",
+  "final_12",
+  "final_15",
+  "final_16",
+  "final_17",
+  "final_20",
+  "final_21"
+ ],
+ "deberta_right_on_agreed": 2.7,
+ "both_called_scam": 12,
+ "same_hook_message": 3
+}

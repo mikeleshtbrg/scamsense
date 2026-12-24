@@ -1,0 +1,10 @@
+model,input,scam prefixes in train,val F1,val false alarms /259,other LLMs F1,other LLMs false alarms /55,dev right type /21,dev any warning /21,dev false alarms /18,dev F1 real scams,dev F1 all 39 chats
+TF-IDF + LR,chat + events,all,0.9913,45.0,0.7177,23.0,11.0,13.0,8.0,0.4069,0.4644
+TF-IDF + LR,chat + events,from the hook on,0.994,0.0,0.5727,0.0,6.0,6.0,0.0,0.25,0.364
+TF-IDF + LR,chat only,all,0.982,53.0,0.7136,19.0,11.0,13.0,6.0,0.4069,0.4644
+TF-IDF + LR,chat only,from the hook on,0.9928,1.0,0.6098,0.0,8.0,10.0,0.0,0.2667,0.3915
+MiniLM + LR,chat + events,all,0.928,120.0,0.5069,47.0,12.0,19.0,13.0,0.5051,0.4484
+MiniLM + LR,chat only,all,0.9,138.0,0.5515,45.0,13.0,21.0,12.0,0.4551,0.4444
+MiniLM + LR,chat only,from the hook on,0.9374,33.0,0.6476,15.0,11.0,13.0,7.0,0.4212,0.4339
+DeBERTa-v3 (3 seeds),chat + events,from the hook on,0.9994,1.3333,0.8095,3.6667,11.0,14.3333,3.0,0.4404,0.4916
+"**DeBERTa-v3 (3 seeds, chosen)**",chat only,from the hook on,0.9961,4.0,0.8243,8.6667,14.3333,17.0,3.6667,0.5532,0.6005

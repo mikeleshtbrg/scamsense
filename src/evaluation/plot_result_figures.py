@@ -348,8 +348,10 @@ def runs_of(labels: list[str]) -> list[tuple[int, int, str]]:
     return out
 
 
-def examples(name: str, title: str, which_of: dict, rows: list[tuple[str, bool, str, str]], note: str) -> None:
-    fig = figure(title, "DeBERTa, the prediction after every message of the chat, 3 seeds", note)
+def examples(name: str, title: str, which_of: dict, rows: list[tuple[str, bool | None, str, str]], note: str,
+             subtitle: str = "DeBERTa, the prediction after every message of the chat, 3 seeds", xlabel: str = "") -> None:
+    """rows: (chat, right?, heading, text). None instead of True or False = the right type, but late."""
+    fig = figure(title, subtitle, note)
     top, bottom = 0.785, 0.10 if len(rows) > 3 else 0.15
     step = (top - bottom) / len(rows)
     legend = [(SILENT, "no warning"), ("#2582A3", "warning, right type"), ("#C4474C", "false alarm or wrong type")]
@@ -362,8 +364,8 @@ def examples(name: str, title: str, which_of: dict, rows: list[tuple[str, bool, 
         y0 = top - (i + 1) * step
         frames = [d[d["chat_id"] == chat].sort_values("k") for d in deberta(which_of[chat])]
         gold, hook, n = frames[0]["y_true"].iloc[0], frames[0]["hook_msg"].iloc[0], len(frames[0])
-        fig.text(0.04, y0 + step * 0.88, "✓" if good else "✗", fontsize=19, fontweight="bold", va="top",
-                 color=CYAN if good else RED, family="DejaVu Sans")
+        fig.text(0.04, y0 + step * 0.88, "~" if good is None else "✓" if good else "✗", fontsize=19, fontweight="bold", va="top",
+                 color="#E0A030" if good is None else CYAN if good else RED, family="DejaVu Sans")
         fig.text(0.066, y0 + step * 0.88, chat, fontsize=15 if len(chat) < 12 else 12.5, fontweight="bold", va="top")
         fig.text(0.066, y0 + step * 0.88 - 0.034, f"gold: {NAMES[gold]}", fontsize=12.5, color=CYAN, va="top")
         fig.text(0.066, y0 + step * 0.88 - 0.061, f"{n} messages", fontsize=12, color=MUTED, va="top")
@@ -379,6 +381,8 @@ def examples(name: str, title: str, which_of: dict, rows: list[tuple[str, bool, 
         ax.set(xlim=(0.5, n + 0.5), ylim=(2.6, -0.6), yticks=range(3), xticks=[1, n] if pd.isna(hook) else sorted({1, int(hook), n}))
         ax.set_yticklabels([f"seed {s}" for s in SEEDS], fontsize=10.5, color=MUTED)
         ax.tick_params(axis="x", labelsize=10.5, colors=MUTED, pad=1)
+        if xlabel and i == len(rows) - 1:
+            ax.set_xlabel(xlabel, fontsize=11.5, color=MUTED, labelpad=0)
         fig.text(0.655, y0 + step * 0.88, head, fontsize=13.5, fontweight="bold", va="top")
         fig.text(0.655, y0 + step * 0.88 - 0.031, text, fontsize=12, color=TEXT, va="top", linespacing=1.3)
         print(f"  {chat}: gold {gold}, last prediction {[d['y_pred'].iloc[-1] for d in frames]}")
@@ -387,9 +391,9 @@ def examples(name: str, title: str, which_of: dict, rows: list[tuple[str, bool, 
 
 def examples_final() -> None:
     rows = [
-        ("final_06", True, "Right type in the end, but late",
-         "28: “Can we ask a help to an official admin from Steam”\n67: “Seller you can send me the item here : <LINK>”\n"
-         "The right type stays only from message 62, 106 or 112."),
+        ("final_13", None, "Late, but before the item request",
+         "102: “How about lets hire official middleman / steam officer”\n150: “Send the items here <LINK>”\n"
+         "The right type stays from message 146, 141 or 146."),
         ("final_18", False, "Middleman called impersonation",
          "32: “let him hold your unusaul for a sec?”\nThe holder is the scammer's second account.\nNobody claims to be staff."),
         ("final_03", False, "Middleman called impersonation",
@@ -400,9 +404,10 @@ def examples_final() -> None:
         ("final_05", False, "Honest payment link read as phishing",
          "35: the seller sends their own PayPal.Me link.\nEvery seed says phishing from here to the end."),
     ]
-    examples("examples_final", "Final set: what a success and four failures look like", {r[0]: "final" for r in rows}, rows,
+    examples("examples_final", "Final set: one late warning and four failures", {r[0]: "final" for r in rows}, rows,
              "All five chats end the same way in every seed. The reasons next to the chats are our reading of the text, not a "
-             "tested cause. Numbers on the axis: first message, hook, last message.")
+             "tested cause. Numbers on the axis: first message, hook, last message.",
+             subtitle="DeBERTa, the prediction after every message of the chat. One bar = one seed", xlabel="message number")
 
 
 def examples_dev() -> None:

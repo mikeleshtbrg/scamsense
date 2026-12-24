@@ -1,0 +1,92 @@
+[
+ {
+  "model": "DeBERTa (3 seeds)",
+  "set": "synthetic test",
+  "scams": 509,
+  "by the hook, and kept": 504.3,
+  "at the hook message": 506.3,
+  "scams with a hook after message 1": 426,
+  "right type one message before the hook": 129.7,
+  "any warning one message before the hook": 132.0
+ },
+ {
+  "model": "DeBERTa (3 seeds)",
+  "set": "dev",
+  "scams": 21,
+  "by the hook, and kept": 12.3,
+  "at the hook message": 13.0,
+  "scams with a hook after message 1": 12,
+  "right type one message before the hook": 3.3,
+  "any warning one message before the hook": 5.7
+ },
+ {
+  "model": "DeBERTa (3 seeds)",
+  "set": "final",
+  "scams": 15,
+  "by the hook, and kept": 1.0,
+  "at the hook message": 1.7,
+  "scams with a hook after message 1": 15,
+  "right type one message before the hook": 1.0,
+  "any warning one message before the hook": 2.3
+ },
+ {
+  "model": "Llama few-shot",
+  "set": "synthetic test",
+  "scams": 509,
+  "by the hook, and kept": 380.0,
+  "at the hook message": 457.0,
+  "scams with a hook after message 1": 426,
+  "right type one message before the hook": 83.0,
+  "any warning one message before the hook": 110.0
+ },
+ {
+  "model": "Llama few-shot",
+  "set": "dev",
+  "scams": 21,
+  "by the hook, and kept": 12.0,
+  "at the hook message": 15.0,
+  "scams with a hook after message 1": 12,
+  "right type one message before the hook": 2.0,
+  "any warning one message before the hook": 5.0
+ },
+ {
+  "model": "Llama few-shot",
+  "set": "final",
+  "scams": 15,
+  "by the hook, and kept": 2.0,
+  "at the hook message": 9.0,
+  "scams with a hook after message 1": 15,
+  "right type one message before the hook": 3.0,
+  "any warning one message before the hook": 10.0
+ },
+ {
+  "model": "TF-IDF + LR",
+  "set": "synthetic test",
+  "scams": 509,
+  "by the hook, and kept": 497.0,
+  "at the hook message": 498.0,
+  "scams with a hook after message 1": 426,
+  "right type one message before the hook": 278.0,
+  "any warning one message before the hook": 320.0
+ },
+ {
+  "model": "TF-IDF + LR",
+  "set": "dev",
+  "scams": 21,
+  "by the hook, and kept": 9.0,
+  "at the hook message": 10.0,
+  "scams with a hook after message 1": 12,
+  "right type one message before the hook": 4.0,
+  "any warning one message before the hook": 5.0
+ },
+ {
+  "model": "TF-IDF + LR",
+  "set": "final",
+  "scams": 15,
+  "by the hook, and kept": 0.0,
+  "at the hook message": 1.0,
+  "scams with a hook after message 1": 15,
+  "right type one message before the hook": 1.0,
+  "any warning one message before the hook": 4.0
+ }
+]
