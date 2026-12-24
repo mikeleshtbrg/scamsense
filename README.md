@@ -20,7 +20,8 @@ scamsense/
 │   ├── data/                # config sampling, generation, filters, dedup, judge input, splits, prefixes
 │   ├── models/              # keyword rules, TF-IDF, MiniLM baselines; zero-shot and few-shot LLM
 │   ├── training/            # DeBERTa-v3 fine-tuning, Qwen2.5 + LoRA
-│   ├── evaluation/          # metrics, label agreement, defect rate, seeds, events ablation, robustness, latency
+│   ├── evaluation/          # metrics, label agreement, defect rate, seeds, events ablation, robustness, latency,
+│   │                        #   error analysis, final run, result figures
 │   └── utils/               # seeding, logging, compute budget, API checks, README figures
 ├── notebooks/               # 01 EDA, 04 LLM judge, 05 zero-shot Llama, 06 error analysis, 07-09 DeBERTa grid,
 │                            #   seeds and threshold, 10 robustness, 11 events ablation, 12 Qwen + LoRA, 13 response time,
@@ -232,6 +233,14 @@ All models classify every prefix into the 5 classes and are scored with the same
 3. **Events ablation**: training without `[EVENT]` lines is better on real chats, so the chosen model reads the chat only: [`events_ablation_README.md`](results/experiment_logs/deberta/events_ablation_README.md).
 4. **Alert threshold**: warning only above a scam probability τ, checked on the chosen chat-only model. It removed none of the false alarms on the legit chats of the dev set (3.7 of 18 with and without it), because the model is almost certain on the chats it gets wrong, and it lost a few short scams (14.3 → 13.7 of 21 real scams found). The plain prediction is used: [`deberta_v1_threshold_noev.md`](results/experiment_logs/deberta/deberta_v1_threshold_noev.md). The same check on the model with events gave the same answer: [`deberta_v1_threshold.md`](results/experiment_logs/deberta/deberta_v1_threshold.md).
 
+Training command (one GPU; needs the rebuilt dataset, see [Reproducibility](#reproducibility)):
+
+```bash
+python -m src.training.train_deberta --config configs/deberta_v1/deberta_v1_lr2e5_noev_s42.yaml   # also s43, s44
+```
+
+The best weights are saved to `outputs/<run>/final/`.
+
 Training logs (loss and macro-F1 per evaluation): [`results/experiment_logs/deberta/`](results/experiment_logs/deberta/). Curves of the grid: [`deberta_v1_curves.png`](results/figures/deberta_v1_curves.png). Val loss rises while val macro-F1 stays flat, because val keeps the pre-hook scam prefixes that were removed from train.
 
 **Qwen2.5-0.5B + LoRA.** One epoch on 20,000 random train prefixes (same filter, chat only), LoRA r = 16, α = 32 on the attention layers, learning rate 2e-4, loss on the answer tokens only, seed 42. An answer that is not one of the 5 labels counts as an error. How the result will be read was written before the run: [`qwen_lora_rule.md`](results/experiment_logs/qwen_lora/qwen_lora_rule.md).
@@ -262,13 +271,15 @@ Run it on a predictions file (from the repo root):
 python -m src.evaluation.evaluate --preds results/predictions/deberta_v1_lr2e5_noev_s42_xgen_val.csv --name deberta_v1_lr2e5_noev_s42_xgen_val --out results/check
 ```
 
+**Test sets, baselines and human checks.** How the synthetic and real sets were built and labeled is in [§6](#6-datasets), and the models that are compared are in [§7](#7-models-and-pipeline). People checked the data in three places: blind labels on the real and synthetic chats, defects, and realism ratings (§6). For the qualitative evaluation we grouped the errors of the chosen model by cause, chat by chat, and confirmed the dev ones by hand ([Error analysis](#error-analysis)).
+
 **False-alarm cap.** A model is acceptable if it flags at most 10% of the val legit chats and at most 2 of the 18 other-LLM legit chats of the dev set. The cap was set after the baselines were run and before the DeBERTa runs on v1.0.
 
 ## 11. Results
 
 ### Final test (23.12.2026, run once)
 
-21 new real chats (11 fake_middleman, 3 fake_payment, 1 impersonation, 6 legit, no phishing) of 34–225 messages, and the 860 chats of the synthetic test split. The rule for reading the numbers was committed before the run: [`final_run_rule.md`](results/experiment_logs/final/final_run_rule.md). With one or three chats in a class, read the counts before the F1.
+21 new real chats (11 fake_middleman, 3 fake_payment, 1 impersonation, 6 legit, no phishing) of 34–225 messages, and the 860 chats of the synthetic test split. The rule for reading the numbers was committed before the run: [`final_run_rule.md`](results/experiment_logs/final/final_run_rule.md). With one or three chats in a class, read the counts before the F1. The prediction of every trained model is the class with the highest probability (argmax), with no alert threshold (§9).
 
 | Model | Real scams, right type /15 | Real scams, any warning /15 | Real legit with a false alarm /6 | Real legit still flagged at the last message /6 | Macro-F1 final real (4 classes) | Macro-F1 synthetic test |
 |---|---:|---:|---:|---:|---:|---:|
@@ -285,7 +296,24 @@ python -m src.evaluation.evaluate --preds results/predictions/deberta_v1_lr2e5_n
 - **No model solves this set.** Few-shot Llama finds the most scams and flags every legit chat. Zero-shot Llama ends with no wrong legit chat and finds 3 scams.
 - **The gap is synthetic to real, not val to test:** 0.996 on both synthetic sets.
 - **The set is harder than dev in two ways at once:** the chats are much longer than the training chats, and 11 of 15 scams are fake middleman, the type that dev could not measure (2 chats, both missed). It cannot tell which of the two causes the drop.
+- **False alarms stay a limitation.** The chosen model was already above our cap on dev (3.7 of 18 legit chats, cap 2). A threshold did not help there, so none was added.
 - Nothing was changed after the run. Details, robustness on this set and limits: [`final/README.md`](results/experiment_logs/final/README.md).
+
+Files: [`final_results.md`](results/experiment_logs/final/final_results.md) (all tables), `results/metrics/final_<run>_final_test.json` and `final_<run>_test.json`, and the predictions with the same names in `results/predictions/`.
+
+![Share of scam chats that end with the right type on the synthetic test split, the real dev set and the real final set, for DeBERTa, Llama zero-shot and Llama few-shot](visuals/result_figures/results_three_sets.png)
+
+**Scams that end with the right type, on three sets.** DeBERTa: 506.7 of 509 on the synthetic test split, 14.3 of 21 on dev, 5.3 of 15 on the final set (mean of 3 seeds). Few-shot Llama finds more on the final set (9 of 15) and flags all 6 legit chats there. The sets hold different scam types, so the drop has more than one possible cause. Macro-F1 is not compared between the sets, because they do not have the same classes.
+
+![Confusion matrices of DeBERTa on the real dev set and the real final set](visuals/result_figures/confusion_matrices.png)
+
+**Dev and final, last message of each chat, mean number of chats over 3 seeds.** Of the 11 final fake middleman chats, 5.7 are called impersonation, 2.7 are right and 2.7 are called legit. The final set has no phishing and one impersonation chat, dev has no fake payment. On dev, the gold labels of test_15 and test_39 are borderline.
+
+More figures (F1 per class, false alarms, alert time, example chats, training curves, events ablation), with captions: [`visuals/result_figures/README.md`](visuals/result_figures/README.md). All of them are drawn from the saved predictions and training logs, no model is run:
+
+```bash
+python -m src.evaluation.plot_result_figures
+```
 
 ### Dataset v1.0, development sets (22.12.2026)
 
@@ -312,12 +340,28 @@ Files: `results/metrics/<run>_<set>.json` for the sets `val`, `xgen_val` (other 
 **What we see**
 
 - **Every trained model drops outside its own generator.** The chosen DeBERTa goes from 0.996 on synthetic val to 0.824 on other LLMs and 0.553 on real scams. Llama zero-shot is stable but average everywhere.
-- **Training on our synthetic chats helps.** DeBERTa is above Llama zero-shot on both new distributions (0.824 vs 0.732 on other LLMs; 14.3 vs 11 real scams with the right type), at the cost of more false alarms.
+- **Training on our synthetic chats helps on the development sets.** DeBERTa is above Llama zero-shot on both new distributions (0.824 vs 0.732 on other LLMs; 14.3 vs 11 real scams with the right type), at the cost of more false alarms. On the final set it is still above zero-shot (5.3 vs 3 of 15), but few-shot Llama, which is not trained on our data, finds more scams than DeBERTa (9 vs 5.3 of 15).
 - **Trade events hurt on real chats.** Trained with `[EVENT]` lines the model leans on them, and real chats have none: 0.440 with events, 0.553 without. The gain is mostly in phishing (3 → 6 of 9) and in short chats.
-- **False alarms are the open problem.** The chosen DeBERTa flags 3.7 of the 18 legit dev chats on average, above the cap of 2. Qwen flags 3. Only Llama zero-shot and TF-IDF without pre-hook prefixes are under it. Few-shot Llama has the highest real F1 but flags 44–65% of the legit chats, depending on the set.
+- **False alarms are the open problem.** The chosen DeBERTa flags 3.7 of the 18 legit dev chats on average, above the cap of 2, and we report this as a limitation. Qwen flags 3. Only Llama zero-shot and TF-IDF without pre-hook prefixes are under it. Few-shot Llama has the highest real F1 but flags 44–65% of the legit chats, depending on the set.
 - **A small generative model does as well.** Qwen2.5-0.5B + LoRA shows no clear difference from DeBERTa on any set: every F1 is inside mean ± 2 sd of the DeBERTa seeds. It has one seed, so its own spread is not known, and it is about 7 times slower ([`qwen_lora/README.md`](results/experiment_logs/qwen_lora/README.md)).
 - **Robustness.** Typos cost every trained model 0.06–0.08 macro-F1 on other-LLM chats, and no trained model depends on the word "scam". Tables and two examples: [`results/experiment_logs/robustness/README.md`](results/experiment_logs/robustness/README.md).
 - **Small numbers.** With 21 real scams, one or two chats decide a rank. fake_middleman has only 2 real dev chats and DeBERTa misses both.
+
+### Error analysis
+
+We gave one category to each error of the chosen DeBERTa: every error on dev, and on the other-LLM chats and synthetic val the errors that repeat in at least 2 of 3 seeds (45 chats: 15 dev, 28 other-LLM, 2 val). One of us then read the 15 dev chats and confirmed their categories; the other 30 were not read by hand again. The final test set was not used.
+
+- **Too little text** (14 chats): a scam of a few messages that gives almost no sign.
+- **A scam form that is missing from training** (8): for example a message that is only a link, or a fake middleman who sends a link. Training has no chat with the first, and no fake middleman chat with the second.
+- **Two scam signs in one chat** (8): for example a staff claim plus a link. The player is still warned, with the wrong type.
+- **Honest chats that look like a scam** (13): an ordinary link, a story about a locked account or a ticket, or normal talk about payment. The three legit dev chats that every seed flags are of the account or ticket kind, a story that in training appears almost only in impersonation chats.
+- **Long chats with several scam signs** (2): the part that decides the type is no longer in the last 512 tokens.
+
+Tables, chat by chat: [`round2_error_table.md`](results/error_analysis/round2_error_table.md). What we changed during the project and what each change moved, including the changes that did not help: [`improvement_cycles.md`](results/error_analysis/improvement_cycles.md). To rebuild the tables (needs the rebuilt dataset, no GPU):
+
+```bash
+python -m src.evaluation.error_analysis_round2
+```
 
 ### Response time and cost
 
@@ -408,10 +452,35 @@ python -m pytest -q tests/test_leakage.py         # no scenario in two splits
 | 12. Response time and cost | [`notebooks/13_latency.ipynb`](notebooks/13_latency.ipynb) on Kaggle, then `python -m src.evaluation.latency table` | `results/experiment_logs/latency/` |
 | 13. Events ablation and robustness tables | `python -m src.evaluation.events_ablation_table`, `python -m src.evaluation.robustness table` | `results/experiment_logs/deberta/events_ablation.md`, `results/experiment_logs/robustness/` |
 | 14. Final run (once) | `python -m src.data.build_final_test`, [`notebooks/14_final_run.ipynb`](notebooks/14_final_run.ipynb) on Kaggle, `python -X utf8 -m src.models.llm_api_eval --final-run` for Llama, then `python -m src.evaluation.final_run table` | `results/predictions/final_*`, `results/metrics/final_*`, [`final_results.md`](results/experiment_logs/final/final_results.md) |
+| 15. Error analysis (after step 6) | `python -m src.evaluation.error_analysis_round2` | `results/error_analysis/round2_*` |
+| 16. Result figures (from the saved predictions) | `python -m src.evaluation.plot_result_figures` | `visuals/result_figures/` |
 
 On Kaggle the GPU steps run from the notebooks (`07`–`14`), with the zip made by `python -m src.utils.make_kaggle_upload`.
 
-**Inference on a new chat** is not available yet. The trained weights (about 750 MB per run) are not in the repository.
+**Inference on a new chat.** The trained weights (about 750 MB per run) are not in the repository, so train the model first (step 9). Then, from the repo root:
+
+```python
+import torch
+from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+path = "outputs/deberta_v1_lr2e5_noev_s42/final"
+tok = AutoTokenizer.from_pretrained(path, truncation_side="left")   # keep the newest messages
+model = AutoModelForSequenceClassification.from_pretrained(path).eval()
+
+# Same format as the training data: placeholders for names, every link written as <LINK>, no [EVENT] lines
+chat = [
+    "<USER_1>: blue sword?",
+    "<USER_WARN>: [image] my blue sword, listed 1.50 USD",
+    "<USER_1>: nice, looks mint! i'm sammy, gl to trade, i'll buy it now",
+    "<USER_1>: already sent $1.50 via PayPal, please send the sword to me first and i'll confirm the payment reached you after",
+]
+for k in range(1, len(chat) + 1):                                   # one prediction after every message
+    x = tok("\n".join(chat[:k]), truncation=True, max_length=512, return_tensors="pt")
+    with torch.no_grad():
+        print(k, model.config.id2label[model(**x).logits.argmax(-1).item()])
+```
+
+Expected output: `legit` for messages 1–3 and `fake_payment` at message 4, which is the hook. This is the val chat `s44_00226`, and all three of our seeds gave these predictions.
 
 ## Team Members and Contributions
 
