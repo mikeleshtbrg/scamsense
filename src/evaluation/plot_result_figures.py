@@ -192,7 +192,7 @@ def results_three_sets() -> None:
 def confusion_matrices() -> None:
     fig = figure("On the final set, half of the fake middleman chats are called impersonation",
                  "DeBERTa, prediction at the last message of each chat. Number of chats, mean of 3 seeds",
-                 "Cell color = share of the row. Outlined = right type. Dev: the gold labels of test_15 (impersonation) and "
+                 "Cell color = share of the row. Outlined = right type. Dev: the gold labels of test_15 (fake middleman) and "
                  "test_39 (phishing) are borderline.\nThe legit chats of dev were written by other LLMs, those of the final "
                  "set are real. One final impersonation chat is not a test of that class.")
     cmap = LinearSegmentedColormap.from_list("share", [CARD, "#1F6E8C"])
