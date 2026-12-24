@@ -396,6 +396,8 @@ cp .env.example .env   # then fill in the keys
 
 Locally with conda: `conda env create -f environment.yml && conda activate scamsense`.
 
+**Checked in a clean environment (24.12.2026).** On a new Kaggle session (Python 3.13, T4) we cloned the repository, installed `requirements.txt` and ran the evaluation, the dataset rebuild, the keyword and TF-IDF baselines and the unit tests. All the numbers came out the same as the committed ones. The DeBERTa training command was checked with a 4-step run (`--smoke`), not a full training. Log and script: [`clean_env/`](results/experiment_logs/clean_env/).
+
 **Generation environment** (synthetic chats with Curator). Curator pins older versions of pandas and datasets, so it runs in its own Python 3.12 environment:
 
 ```bash

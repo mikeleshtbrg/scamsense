@@ -1,0 +1,188 @@
+
+===== 1. Clone
+date: 2026-12-24 10:36 UTC | commit: cffb0fe README: result figures, error analysis, training command and inference example
+
+===== 2. Install requirements.txt
+[PASS] pip install
+python 3.13.16 | numpy 2.1.3 | pandas 2.3.3 | scikit-learn 1.6.1 | torch 2.11.0+cu130 | transformers 5.20.2
+GPU: Tesla T4
+
+===== 3. Evaluation command from the README (expected: chat macro-F1 0.843)
+saved results/check/deberta_v1_lr2e5_noev_s42_xgen_val.json
+chat macro-F1 0.843 | prefix macro-F1 0.656
+false alarms (chats) 0.05454545454545454
+alert time exact: median 0.0, detected 90/112
+[PASS] README evaluation command gives 0.843
+
+===== 4. Every committed predictions file: metrics computed again and compared with results/metrics
+277 metric files identical, 0 different []
+[PASS] all metric files identical
+
+===== 5. Alert threshold tables (expected real F1 / found / legit alerts: argmax 0.553, 14.3, 3.7; threshold 0.537, 13.7, 3.7)
+deberta_v1_lr2e5_noev_s42: tau = 0.98
+deberta_v1_lr2e5_noev_s43: tau = 0.99 (no tau on the grid meets the rule)
+deberta_v1_lr2e5_noev_s44: tau = 0.99 (no tau on the grid meets the rule)
+
+per seed:
+| run | mode | tau | val alerts /259 | xgen_val F1 | xgen alerts /55 | real F1 | real scams found /21 | real legit alerts /18 | short scams found /7 | alert time median (mean) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| deberta_v1_lr2e5_noev_s42 | argmax | - | 2 | 0.843 | 3 | 0.547 | 14 | 3 | 5 | 0.0 (-1.86) |
+| deberta_v1_lr2e5_noev_s42 | threshold | 0.98 | 1 | 0.841 | 2 | 0.519 | 13 | 3 | 4 | 0.0 (-2.08) |
+| deberta_v1_lr2e5_noev_s43 | argmax | - | 8 | 0.811 | 17 | 0.607 | 16 | 5 | 7 | 0.0 (-1.62) |
+| deberta_v1_lr2e5_noev_s43 | threshold | 0.99 | 7 | 0.785 | 15 | 0.588 | 15 | 5 | 6 | 0.0 (-1.33) |
+| deberta_v1_lr2e5_noev_s44 | argmax | - | 2 | 0.818 | 6 | 0.505 | 13 | 3 | 4 | 0.0 (-2.15) |
+| deberta_v1_lr2e5_noev_s44 | threshold | 0.99 | 2 | 0.819 | 5 | 0.505 | 13 | 3 | 4 | 0.0 (-2.0) |
+
+mean ± sd over the seeds:
+| mode | tau | xgen_val F1 | xgen alerts /55 | real F1 | real scams found /21 | real legit alerts /18 | short scams found /7 | alert time median |
+|---|---|---|---|---|---|---|---|---|
+| argmax | - | 0.824 ± 0.017 | 8.7 ± 7.4 | 0.553 ± 0.051 | 14.3 ± 1.5 | 3.7 ± 1.2 | 5.3 ± 1.5 | 0.0 ± 0.0 |
+| threshold | 0.99 ± 0.01 | 0.815 ± 0.028 | 7.3 ± 6.8 | 0.537 ± 0.044 | 13.7 ± 1.2 | 3.7 ± 1.2 | 4.7 ± 1.2 | 0.0 ± 0.0 |
+| Llama zero-shot v2 (one run) | - | 0.732 | 2 | 0.446 | 11 | 1 | 5 | 0.0 |
+
+saved results/experiment_logs/deberta/threshold_noev_runs.csv, results/experiment_logs/deberta/threshold_noev_summary.csv, results/experiment_logs/deberta/threshold_noev_curve.csv
+[PASS] threshold numbers
+
+[PASS] git status clean after the threshold tables
+
+===== 6. Final results table, rebuilt from the saved predictions
+[PASS] final_run table
+
+[PASS] git status clean after the final table
+
+===== 7. Rebuild dataset v1.0 (expected: 5,081 chats, sha256 starts with 3cc477a1)
+wrote 1581 chats to data/processed/batch1_judged.jsonl
+per class: {'fake_middleman': 219, 'fake_payment': 207, 'impersonation': 239, 'legit': 671, 'phishing': 245}
+wrote 396 chats to data/processed/gate_v9_judged.jsonl
+per class: {'fake_middleman': 59, 'fake_payment': 56, 'impersonation': 57, 'legit': 155, 'phishing': 69}
+wrote 1030 chats to data/processed/batch2_judged.jsonl
+per class: {'fake_middleman': 157, 'fake_payment': 136, 'impersonation': 143, 'legit': 421, 'phishing': 173}
+wrote 2074 chats to data/processed/batch3_judged.jsonl
+per class: {'fake_middleman': 274, 'fake_payment': 304, 'impersonation': 305, 'legit': 853, 'phishing': 338}
+5081 chats -> data/processed/v1.0/chats.jsonl (sha256 3cc477a1)
+per class: {'legit': 2100, 'fake_middleman': 709, 'fake_payment': 703, 'phishing': 825, 'impersonation': 744}
+per generator: {'v8': 1581, 'v9': 3500} | per length band: {'6-20 (one range)': 1581, 'long': 388, 'normal': 1512, 'short': 1600}
+manifest -> data/processed/v1.0/manifest.json and results/experiment_logs/datasets/manifest_v1.0.json
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Using the saved group mapping configs/splits/group_split_seed42.json
+5081 chats, 0 skipped (used before the batches)
+train: 3464 chats, 37711 prefixes
+val: 757 chats, 8231 prefixes
+test: 860 chats, 9379 prefixes
+real_test: 39 chats, 782 prefixes
+
+| split | fake_middleman | fake_payment | impersonation | legit | phishing | total |
+|---|---:|---:|---:|---:|---:|---:|
+| train (chats) | 466 | 480 | 470 | 1490 | 558 | 3464 |
+| val (chats) | 121 | 103 | 138 | 259 | 136 | 757 |
+| test (chats) | 122 | 120 | 136 | 351 | 131 | 860 |
+| train (prefixes) | 4489 | 4829 | 4833 | 17500 | 6060 | 37711 |
+| val (prefixes) | 1212 | 1045 | 1358 | 2948 | 1668 | 8231 |
+| test (prefixes) | 1400 | 1209 | 1265 | 4124 | 1381 | 9379 |
+223 chats parsed; read so far: 223/223; kept: 167; rejected: 56
+wrote data/processed/xgen_val.jsonl and 1528 prefixes; reading file: data/samples/xgen_val/to_read.md
+
+by label and generator (kept):
+                 total  deepseek-v  gemma-3-27  mistral-sm  qwen3-235b
+  fake_middleman    22  7           9           1           5         
+  fake_payment      31  19          2           3           7         
+  impersonation     21  5           8           5           3         
+  legit             55  19          6           12          18        
+  phishing          38  7           6           10          15        
+  length: 1-2: 18, 3-5: 40, 6-20: 107, 21+: 2
+  scam chats with the hook in message 1: 13/112
+
+left out, format problems (2):
+  mistral_08_legit_hard chat 3: raw link
+  gemma_05_phishing chat 5: HOOK 13 outside 1..11
+[PASS] rebuild commands
+3cc477a1ec6015d313dda201c7598510ddf88fae632a4190daa85dbf4c7058d5  data/processed/v1.0/chats.jsonl
+[PASS] dataset hash
+changed lines in the manifest (only created_utc is expected):
+-  "created_utc": "2026-12-20T08:30:24Z",
++  "created_utc": "2026-12-24T10:38:24Z",
+
+[PASS] git status clean after the rebuild (creation time put back)
+
+===== 8. Models run again: keyword rules (no training) and TF-IDF (trained from zero)
+
+== clean_rules_val (757 chats, 8231 prefixes)
+  [all] chat macro-F1 0.677 (classes: 5) | prefix macro-F1 0.530 | false alarms 19% | alert time median 0.0, detected 317/498
+  [synthetic] chat macro-F1 0.677 (classes: 5) | prefix macro-F1 0.530 | false alarms 19% | alert time median 0.0, detected 317/498
+
+== clean_rules_real_test (39 chats, 782 prefixes)
+  [all] chat macro-F1 0.333 (classes: 4) | prefix macro-F1 0.429 | false alarms 22% | alert time median 0.0, detected 8/21
+  [real] chat macro-F1 0.267 (classes: 3) | prefix macro-F1 0.394 | false alarms - | alert time median 0.0, detected 8/21
+  [synthetic_other] chat macro-F1 0.875 (classes: 1) | prefix macro-F1 0.895 | false alarms 22% | alert time median None, detected 0/0
+training tfidf on 27736 prefixes ...
+
+== clean_tfidf_val (757 chats, 8231 prefixes)
+  [all] chat macro-F1 0.994 (classes: 5) | prefix macro-F1 0.745 | false alarms 0% | alert time median 0.0, detected 493/498
+  [synthetic] chat macro-F1 0.994 (classes: 5) | prefix macro-F1 0.745 | false alarms 0% | alert time median 0.0, detected 493/498
+
+== clean_tfidf_xgen_val (167 chats, 1528 prefixes)
+  [all] chat macro-F1 0.573 (classes: 5) | prefix macro-F1 0.385 | false alarms 0% | alert time median 1.0, detected 44/112
+  [synthetic_other] chat macro-F1 0.573 (classes: 5) | prefix macro-F1 0.385 | false alarms 0% | alert time median 1.0, detected 44/112
+
+== clean_tfidf_real_test (39 chats, 782 prefixes)
+  [all] chat macro-F1 0.364 (classes: 4) | prefix macro-F1 0.244 | false alarms 0% | alert time median 2.5, detected 6/21
+  [real] chat macro-F1 0.250 (classes: 3) | prefix macro-F1 0.137 | false alarms - | alert time median 2.5, detected 6/21
+  [synthetic_other] chat macro-F1 1.000 (classes: 1) | prefix macro-F1 1.000 | false alarms 0% | alert time median None, detected 0/0
+[PASS] baseline commands
+v1_rules val: 0 of 8231 prefixes differ | chat macro-F1 now 0.677, saved 0.677
+v1_rules real_test: 0 of 782 prefixes differ | chat macro-F1 now 0.333, saved 0.333
+tfidf_v1 val: 0 of 8231 prefixes differ | chat macro-F1 now 0.994, saved 0.994
+tfidf_v1 xgen_val: 0 of 1528 prefixes differ | chat macro-F1 now 0.573, saved 0.573
+tfidf_v1 real_test: 0 of 782 prefixes differ | chat macro-F1 now 0.364, saved 0.364
+[PASS] rules identical, TF-IDF within 2% of the prefixes
+
+===== 9. DeBERTa training command, short run (4 steps, to check that it works; its scores mean nothing)
+  [deberta_v1_lr2e5_noev_s42_smoke_xgen_val / synthetic_other] chat macro-F1 0.167 | prefix macro-F1 0.167 | false alarms 100% | alert time median -2.0, detected 1/2
+
+  [deberta_v1_lr2e5_noev_s42_smoke_real_test / all] chat macro-F1 0.250 | prefix macro-F1 0.100 | false alarms - | alert time median 0.0, detected 1/3
+  [deberta_v1_lr2e5_noev_s42_smoke_real_test / real] chat macro-F1 0.250 | prefix macro-F1 0.100 | false alarms - | alert time median 0.0, detected 1/3
+
+training: 0.3 min on Tesla T4 x1, 0.1 min/epoch without val evals, None train examples/s
+per epoch: [
+ {
+  "epoch": 1,
+  "train_loss_mean": 2.800527334213257,
+  "train_loss_last_log": 1.7000634670257568,
+  "val_loss": 1.4413224458694458,
+  "val_prefix_macro_f1": 1.0,
+  "val_chat_macro_f1": 1.0
+ },
+ {
+  "epoch": 2,
+  "train_loss_mean": 3.2910194396972656,
+  "train_loss_last_log": 3.2910194396972656,
+  "val_loss": 1.4446688890457153,
+  "val_prefix_macro_f1": 1.0,
+  "val_chat_macro_f1": 1.0
+ }
+]
+saved outputs/smoke/results/experiment_logs/deberta/deberta_v1_lr2e5_noev_s42_smoke_train_log.json
+[PASS] DeBERTa training command
+
+[PASS] git status clean after the training check
+
+===== 10. Unit tests
+../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89
+../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89
+  /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+../../usr/local/lib/python3.13/dist-packages/matplotlib/_mathtext.py:45
+  /usr/local/lib/python3.13/dist-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+../../usr/local/lib/python3.13/dist-packages/torch/jit/_script.py:365: 14 warnings
+  /usr/local/lib/python3.13/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+197 passed, 28 warnings in 39.26s
+[PASS] pytest
+
+==================================================
+RESULT: ALL CHECKS PASSED
