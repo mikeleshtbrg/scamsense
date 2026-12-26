@@ -208,7 +208,7 @@ def pipeline(path):
         ("Sample\nconfigs", "label, game,\ntactic, length,\nhook position\n(seeds 42-44)"),
         ("Trade events\nin code", "friend request,\ntrade offer,\naccount age"),
         ("Generate\nchat", "GPT-5-mini\n(Azure OpenAI),\nprompt v8 / v9\n+ few-shot chats"),
-        ("Code\nchecks", "schema, place-\nholders, events,\nlength;\nup to 3 retries"),
+        ("Code\nchecks", "schema, place-\nholders, events,\nlength;\nup to 3 attempts"),
         ("Filters +\ndedup", "rule filters,\nnear-duplicate\nremoval"),
         ("LLM\njudge", "Gemma 4 12B,\n4-bit, Kaggle;\nlabel not shown;\nkeep if label\nand hook agree"),
         ("Dataset\nv1.0", f"{N_CHATS} chats,\nfrozen with a\nmanifest\n(counts, hashes)"),
