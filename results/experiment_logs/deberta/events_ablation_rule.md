@@ -6,7 +6,7 @@ Written on 21.12.2026, before the chat-only runs were trained.
 
 | arm | config | runs |
 |---|---|---|
-| chat + events | `deberta_v1_lr2e5` (lr 2e-5, no class weights, the config chosen in Q22) | seeds 42, 43, 44 from the seed study, not trained again |
+| chat + events | `deberta_v1_lr2e5` (lr 2e-5, no class weights, the config chosen after the grid and the seed study) | seeds 42, 43, 44 from the seed study, not trained again |
 | chat only | `deberta_v1_lr2e5_noev` (the same config with `drop_events: true`) | seeds 42, 43, 44, new |
 
 `drop_events: true` removes every `[EVENT]` line from the train prefixes and from every evaluation set inside
@@ -33,7 +33,7 @@ messages) and, where the set has events, for chats with and without a trade offe
 2. **Shortcut.** If chat + events is better than chat only on val (mean delta above its sd) but not on real_test,
    the gain is a shortcut of the generator configs (the events-only classifier reaches macro-F1 0.60 on v1.0), not
    a skill that transfers. This is reported as such in the final slides.
-3. **"No offer -> scam" (Q15 / B-15).** If, on val legit chats without a trade offer, the chat + events arm has a
+3. **"No offer -> scam" shortcut.** If, on val legit chats without a trade offer, the chat + events arm has a
    higher false-alarm rate than the chat-only arm (mean delta above its sd), the model uses the shortcut, and the
    trade_offer probabilities in `configs/attribute_space_v2.yaml` are revisited.
 4. No conclusion from a difference of one or two chats, or from a delta smaller than its sd.

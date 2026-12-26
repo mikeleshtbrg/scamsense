@@ -14,7 +14,7 @@ Reported separately for every evaluation set, because the real chats have no [EV
                is a shortcut of the generator configs, not a skill that transfers.
 
 Breakdowns
-    per class        chat-level F1 per class (B-15 / Q15: the shortcut "no trade offer -> scam")
+    per class        chat-level F1 per class (the shortcut "no trade offer -> scam")
     per length       short 1-5 / normal 6-20 / long 21+ messages (the bands of configs/attribute_space_v2.yaml)
     per trade offer  chats with / without a "[EVENT] trade_offer" line: legit false alarms and
                      fake_middleman / fake_payment recall in each group; the shortcut shows up as more
